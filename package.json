@@ -1,0 +1,25 @@
+{
+  "name": "oris",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Oris — statistical analysis for casino games. React + TanStack frontend.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @repo/client",
+    "build": "npm run build -w @repo/client",
+    "lint": "npm run lint -w @repo/client",
+    "typecheck": "npm run typecheck -w @repo/client",
+    "test": "npm run test -w @repo/client",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
