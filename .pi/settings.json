@@ -1,0 +1,6 @@
+{
+  "visionConfig": {
+    "provider": "deepseek",
+    "model": "deepseek-flash"
+  }
+}

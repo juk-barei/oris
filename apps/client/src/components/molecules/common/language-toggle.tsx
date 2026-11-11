@@ -14,7 +14,7 @@ function LanguageToggle({ language, onLanguageChange, className }: LanguageToggl
       role="group"
       aria-label="Language selection"
       className={cn(
-        "inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200/80 shadow-xs",
+        "inline-flex items-center rounded-sm border border-gray-200 bg-gray-100 p-1",
         className
       )}
     >
@@ -25,10 +25,10 @@ function LanguageToggle({ language, onLanguageChange, className }: LanguageToggl
         onClick={() => onLanguageChange("en")}
         aria-pressed={language === "en"}
         className={cn(
-          "rounded-lg px-2.5 py-1 text-xs font-semibold transition-all",
+          "rounded-sm px-2.5 py-1 text-xs font-semibold",
           language === "en"
-            ? "bg-white text-accent-700 shadow-xs"
-            : "text-slate-500 hover:text-slate-800"
+            ? "bg-white text-primary"
+            : "text-gray-500 hover:text-gray-800"
         )}
       >
         EN
@@ -40,10 +40,10 @@ function LanguageToggle({ language, onLanguageChange, className }: LanguageToggl
         onClick={() => onLanguageChange("km")}
         aria-pressed={language === "km"}
         className={cn(
-          "rounded-lg px-2.5 py-1 text-xs font-semibold transition-all",
+          "rounded-sm px-2.5 py-1 text-xs font-semibold",
           language === "km"
-            ? "bg-white text-accent-700 shadow-xs"
-            : "text-slate-500 hover:text-slate-800"
+            ? "bg-white text-primary"
+            : "text-gray-500 hover:text-gray-800"
         )}
       >
         ខ្មែរ

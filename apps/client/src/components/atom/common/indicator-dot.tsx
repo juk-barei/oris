@@ -15,7 +15,7 @@ const sizeClasses = {
 };
 
 export const IndicatorDot: React.FC<IndicatorDotProps> = ({
-  colorClass = 'bg-[#0d7c90]',
+  colorClass = 'bg-primary',
   size = 'default',
   className,
   ...props
