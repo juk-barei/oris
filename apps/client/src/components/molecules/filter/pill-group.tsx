@@ -46,7 +46,7 @@ export const FilterPillGroup: React.FC<FilterPillGroupProps> = ({
       {...props}
     >
       {label && (
-        <span className="mr-0.5 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-gray-500 select-none">
+        <span className="mr-0.5 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-ink-muted select-none">
           {label}
         </span>
       )}

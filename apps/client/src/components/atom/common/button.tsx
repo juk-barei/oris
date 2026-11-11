@@ -5,20 +5,20 @@ import {Slot} from "@radix-ui/react-slot"
 import { cn } from "cn";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-sm border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors duration-100 outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-sm border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors duration-100 outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-blue-700",
+        default: "bg-action text-on-action hover:bg-action-strong",
         outline:
-          "border-gray-300 bg-white text-gray-900 hover:bg-gray-50",
+          "border-line-strong bg-surface text-ink hover:bg-subtle",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-gray-200",
+          "bg-secondary text-secondary-foreground hover:bg-line",
         ghost:
-          "hover:bg-gray-100 hover:text-gray-900",
+          "hover:bg-subtle hover:text-ink",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:outline-destructive",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-action underline-offset-4 hover:underline",
       },
       size: {
         default:

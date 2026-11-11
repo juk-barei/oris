@@ -14,7 +14,7 @@ export function GameCard({ game }: GameCardProps) {
       to="/games/$gameSlug"
       params={{ gameSlug: game.slug }}
       data-slot="game-card"
-      className="group flex h-full flex-col rounded-sm border border-gray-200 bg-white p-5 text-gray-900 hover:border-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group flex h-full flex-col rounded-sm border border-line bg-surface p-5 text-ink hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
     >
       <div className="flex items-start justify-between gap-3">
         <Badge className="font-semibold uppercase tracking-wide">
@@ -24,20 +24,20 @@ export function GameCard({ game }: GameCardProps) {
       </div>
 
       <div className="mt-4 flex items-start justify-between gap-3">
-        <h3 className="text-base font-bold tracking-tight text-gray-900">
+        <h3 className="text-base font-bold tracking-tight text-ink">
           {game.name}
         </h3>
         <ArrowUpRight
           aria-hidden="true"
-          className="mt-0.5 h-4 w-4 shrink-0 text-gray-400"
+          className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle"
         />
       </div>
 
-      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-gray-600">
+      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-ink-muted">
         {game.description}
       </p>
 
-      <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-gray-200 pt-4">
+      <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-4">
         <Stat label="RTP" value={formatPercent(game.rtp)} />
         <Stat label="House edge" value={formatPercent(game.houseEdge)} />
         <Stat label="Rounds" value={formatCount(game.rounds)} />

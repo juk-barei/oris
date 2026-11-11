@@ -14,7 +14,7 @@ function LanguageToggle({ language, onLanguageChange, className }: LanguageToggl
       role="group"
       aria-label="Language selection"
       className={cn(
-        "inline-flex items-center rounded-sm border border-gray-200 bg-gray-100 p-1",
+        "inline-flex items-center rounded-sm border border-line bg-subtle p-1",
         className
       )}
     >
@@ -27,8 +27,8 @@ function LanguageToggle({ language, onLanguageChange, className }: LanguageToggl
         className={cn(
           "rounded-sm px-2.5 py-1 text-xs font-semibold",
           language === "en"
-            ? "bg-white text-primary"
-            : "text-gray-500 hover:text-gray-800"
+            ? "bg-surface text-action"
+            : "text-ink-muted hover:text-ink"
         )}
       >
         EN
@@ -42,8 +42,8 @@ function LanguageToggle({ language, onLanguageChange, className }: LanguageToggl
         className={cn(
           "rounded-sm px-2.5 py-1 text-xs font-semibold",
           language === "km"
-            ? "bg-white text-primary"
-            : "text-gray-500 hover:text-gray-800"
+            ? "bg-surface text-action"
+            : "text-ink-muted hover:text-ink"
         )}
       >
         ខ្មែរ

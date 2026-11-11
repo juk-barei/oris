@@ -26,7 +26,7 @@ export const ModalBackdrop: React.FC<ModalBackdropProps> = ({
       onClick={handleClick}
       role="presentation"
       className={cn(
-        'fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4',
+        'fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4',
         blur && 'backdrop-blur-xs',
         className
       )}

@@ -6,20 +6,20 @@ export interface SiteHeaderProps {
   className?: string;
 }
 
-const navLinkClassName = 'text-xs text-gray-600 hover:text-gray-900';
-const activeNavLinkClassName = 'text-xs font-semibold text-primary';
+const navLinkClassName = 'text-xs text-ink-muted hover:text-ink';
+const activeNavLinkClassName = 'text-xs font-semibold text-action';
 
 export function SiteHeader({ active = 'games', className }: SiteHeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-10 border-b border-gray-200 bg-white',
+        'sticky top-0 z-10 border-b border-line bg-surface',
         className,
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-primary text-sm font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-action text-sm font-bold text-on-action">
             O
           </span>
           <span className="text-sm font-bold tracking-tight">Oris</span>

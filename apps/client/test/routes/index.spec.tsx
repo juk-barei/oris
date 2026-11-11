@@ -19,7 +19,7 @@ function renderLanding() {
 }
 
 describe('LandingPage', () => {
-  it('renders the headline and the mock-data notice', async () => {
+  it('renders the headline and the preview badge', async () => {
     renderLanding()
 
     expect(
@@ -29,9 +29,7 @@ describe('LandingPage', () => {
       }),
     ).toBeTruthy()
     expect(
-      screen.getByText(
-        'Mock numbers. No live feed, accounts, or wagers are connected yet.',
-      ),
+      screen.getByText('See numbers before you go bankrupt'),
     ).toBeTruthy()
   })
 
@@ -48,15 +46,13 @@ describe('LandingPage', () => {
   it('links to the game catalog from the landing CTAs', async () => {
     renderLanding()
 
-    expect(
-      (await screen.findByRole('link', { name: /view sample data/i })).getAttribute(
-        'href',
-      ),
-    ).toBe('/games')
-    expect(
-      screen
-        .getByRole('link', { name: /explore sample data/i })
-        .getAttribute('href'),
-    ).toBe('/games')
+    const links = await screen.findAllByRole('link', {
+      name: /explore games/i,
+    })
+
+    expect(links.length).toBeGreaterThanOrEqual(2)
+    for (const link of links) {
+      expect(link.getAttribute('href')).toBe('/games')
+    }
   })
 })

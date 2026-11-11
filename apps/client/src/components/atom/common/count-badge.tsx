@@ -7,14 +7,14 @@ const countBadgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border-gray-300 bg-gray-100 text-gray-700',
-        primary: 'border-blue-200 bg-blue-50 text-blue-800',
-        secondary: 'border-gray-200 bg-gray-50 text-gray-600',
-        success: 'border-green-200 bg-green-50 text-green-800',
-        warning: 'border-amber-200 bg-amber-50 text-amber-800',
-        danger: 'border-red-200 bg-red-50 text-red-800',
-        info: 'border-blue-200 bg-blue-50 text-blue-800',
-        muted: 'border-gray-200 bg-transparent text-gray-500',
+        default: 'border-line-strong bg-subtle text-ink',
+        primary: 'border-action-line bg-action-soft text-action-strong',
+        secondary: 'border-line bg-subtle text-ink-muted',
+        success: 'border-positive-line bg-positive-soft text-positive',
+        warning: 'border-warning-line bg-warning-soft text-warning',
+        danger: 'border-negative-line bg-negative-soft text-negative',
+        info: 'border-action-line bg-action-soft text-action-strong',
+        muted: 'border-line bg-transparent text-ink-muted',
       },
       size: {
         default: 'px-2 py-0.5 text-xs',

@@ -79,7 +79,7 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
       >
         <Search
           className={cn(
-            'absolute pointer-events-none text-gray-400 shrink-0',
+            'absolute pointer-events-none text-ink-subtle shrink-0',
             sizeStyles.icon
           )}
         />
@@ -92,7 +92,7 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
           disabled={disabled}
           data-slot="search-bar-input"
           className={cn(
-            'w-full rounded-sm border border-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-primary disabled:cursor-not-allowed disabled:bg-gray-50 disabled:opacity-50',
+            'w-full rounded-sm border border-line-strong bg-surface text-sm text-ink placeholder:text-ink-subtle outline-none focus:border-action disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-50',
             sizeStyles.input,
             className
           )}
@@ -108,7 +108,7 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
             tabIndex={0}
             data-slot="search-bar-clear-button"
             className={cn(
-              'absolute flex items-center justify-center rounded-sm text-gray-400 hover:bg-gray-100 hover:text-gray-600',
+              'absolute flex items-center justify-center rounded-sm text-ink-subtle hover:bg-subtle hover:text-ink-muted',
               sizeStyles.clearBtn
             )}
           >

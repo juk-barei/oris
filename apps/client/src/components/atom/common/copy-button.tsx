@@ -63,20 +63,20 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
       title={copied ? resolvedCopiedLabel : resolvedCopyLabel}
       data-slot="copy-button"
       className={cn(
-        'inline-flex items-center justify-center gap-1 rounded-sm border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 hover:text-gray-900 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'inline-flex items-center justify-center gap-1 rounded-sm border border-line-strong bg-surface text-ink-muted hover:bg-subtle hover:text-ink cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action',
         isSmall ? 'p-1 text-[10px]' : 'p-1.5 text-xs',
-        copied && 'border-green-300 bg-green-50 text-green-700',
+        copied && 'border-positive-line bg-positive-soft text-positive',
         className
       )}
       {...props}
     >
       {copied ? (
-        <Check className={cn('shrink-0 text-green-700', isSmall ? 'w-3 h-3' : 'w-3.5 h-3.5')} />
+        <Check className={cn('shrink-0 text-positive', isSmall ? 'w-3 h-3' : 'w-3.5 h-3.5')} />
       ) : (
-        <Copy className={cn('shrink-0 text-gray-400', isSmall ? 'w-3 h-3' : 'w-3.5 h-3.5')} />
+        <Copy className={cn('shrink-0 text-ink-subtle', isSmall ? 'w-3 h-3' : 'w-3.5 h-3.5')} />
       )}
       {showText && (
-        <span className={cn('font-medium', copied && 'font-semibold text-green-700')}>
+        <span className={cn('font-medium', copied && 'font-semibold text-positive')}>
           {copied ? resolvedCopiedLabel : resolvedCopyLabel}
         </span>
       )}

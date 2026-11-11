@@ -7,7 +7,7 @@ import { getGameBySlug } from '@/lib/games';
 
 function GameNotFound({ slug }: { slug: string }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-5 text-gray-900">
+    <div className="flex min-h-screen items-center justify-center bg-subtle px-5 text-ink">
       <EmptyState
         className="w-full max-w-md px-6 py-12"
         headingLevel={1}

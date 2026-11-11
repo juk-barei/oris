@@ -34,7 +34,7 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
         disabled={disabled}
         data-slot="filter-select"
         className={cn(
-          'appearance-none rounded-sm bg-white pl-3 pr-8 py-1.5 text-xs font-medium text-gray-900 border border-gray-300 hover:border-gray-400 focus:border-primary focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50',
+          'appearance-none rounded-sm bg-surface pl-3 pr-8 py-1.5 text-xs font-medium text-ink border border-line-strong hover:border-line-strong focus:border-action focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         {...props}
@@ -50,7 +50,7 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
           </option>
         ))}
       </select>
-      <ChevronDown className="absolute right-2.5 h-3.5 w-3.5 shrink-0 pointer-events-none text-gray-400" />
+      <ChevronDown className="absolute right-2.5 h-3.5 w-3.5 shrink-0 pointer-events-none text-ink-subtle" />
     </div>
   );
 };

@@ -46,7 +46,7 @@ export const FilterSelectField: React.FC<FilterSelectFieldProps> = ({
       <Label
         htmlFor={selectId}
         className={cn(
-          'text-[10px] font-semibold text-gray-500 uppercase tracking-wider select-none shrink-0',
+          'text-[10px] font-semibold text-ink-muted uppercase tracking-wider select-none shrink-0',
           labelClassName
         )}
       >

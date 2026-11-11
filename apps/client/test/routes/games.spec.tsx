@@ -26,6 +26,7 @@ describe('catalog routes', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: /game catalog/i }),
     ).toBeTruthy();
+    expect(screen.getByText('15 tracked games')).toBeTruthy();
     expect(screen.getByPlaceholderText('Search games...')).toBeTruthy();
     expect(
       screen.getByRole('button', { name: /all games/i }),
@@ -137,6 +138,33 @@ describe('catalog routes', () => {
     ).toBeTruthy();
     expect(screen.getByText(/dealer stands on soft 17/i)).toBeTruthy();
     expect(screen.getByText('99.54%')).toBeTruthy();
+  });
+
+  it('runs the blackjack simulation from the detail page', async () => {
+    const user = userEvent.setup();
+    renderRoute('/games/blackjack-6d-s17');
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /blackjack \(6d, s17\)/i,
+    });
+    expect(
+      screen.getByRole('heading', { name: /simulation configuration/i }),
+    ).toBeTruthy();
+
+    const players = screen.getByLabelText(/players/i);
+    await user.clear(players);
+    await user.type(players, '200');
+
+    const rounds = screen.getByLabelText(/rounds/i);
+    await user.clear(rounds);
+    await user.type(rounds, '100');
+
+    await user.click(screen.getByRole('button', { name: /run simulation/i }));
+
+    expect(await screen.findByText(/simulation summary/i)).toBeTruthy();
+    expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
+    expect(screen.getByText(/what this shows/i)).toBeTruthy();
   });
 
   it('renders a not-found state for an unknown game slug', async () => {

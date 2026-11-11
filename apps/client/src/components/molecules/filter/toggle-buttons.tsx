@@ -61,8 +61,8 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         className={cn(
           'relative inline-flex items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-semibold select-none',
           isRouteActive
-            ? 'border-primary bg-blue-50 text-primary'
-            : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+            ? 'border-action bg-action-soft text-action'
+            : 'border-line-strong bg-surface text-ink hover:bg-subtle hover:text-ink'
         )}
       >
         <RouteIcon className="w-3.5 h-3.5 shrink-0" />
@@ -70,7 +70,7 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         {hasRouteFilter && (
           <IndicatorDot
             size="sm"
-            colorClass="bg-primary"
+            colorClass="bg-action"
             className="ml-0.5"
           />
         )}
@@ -87,8 +87,8 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         className={cn(
           'relative inline-flex items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-semibold select-none',
           isFilterActive
-            ? 'border-primary bg-blue-50 text-primary'
-            : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+            ? 'border-action bg-action-soft text-action'
+            : 'border-line-strong bg-surface text-ink hover:bg-subtle hover:text-ink'
         )}
       >
         <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
@@ -96,12 +96,12 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         {showFilterDot && (
           <IndicatorDot
             size="sm"
-            colorClass="bg-primary"
+            colorClass="bg-action"
             className="ml-0.5"
           />
         )}
         {activeFilterCount !== undefined && activeFilterCount > 0 && (
-          <span className="ml-0.5 rounded-sm bg-primary px-1.5 py-0.2 font-mono text-[10px] font-semibold text-white">
+          <span className="ml-0.5 rounded-sm bg-action px-1.5 py-0.2 font-mono text-[10px] font-semibold text-on-action">
             {activeFilterCount}
           </span>
         )}

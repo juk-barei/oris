@@ -1,3 +1,9 @@
+import {
+  blackjackVariants,
+  getBlackjackVariant,
+} from './simulation/blackjack';
+import type { GameVariant } from './simulation/types';
+
 export type GameCategory = 'Table' | 'Video poker' | 'Slot';
 export type GameVolatility = 'Low' | 'Medium' | 'High';
 
@@ -13,6 +19,22 @@ export interface Game {
   description: string;
   ruleSet: string;
   sources: string[];
+  simulation?: 'blackjack';
+  variants?: GameVariant[];
+}
+
+const s17Variants = blackjackVariants.filter((variant) =>
+  variant.id.startsWith('s17'),
+);
+const h17Variants = blackjackVariants.filter((variant) =>
+  variant.id.startsWith('h17'),
+);
+
+const defaultS17Variant = getBlackjackVariant('s17-3to2');
+const defaultH17Variant = getBlackjackVariant('h17-3to2');
+
+if (!defaultS17Variant || !defaultH17Variant) {
+  throw new Error('Blackjack variant definitions are incomplete.');
 }
 
 export const games: Game[] = [
@@ -29,6 +51,24 @@ export const games: Game[] = [
       'Six-deck blackjack with dealer standing on soft 17. The baseline game for comparing rule variants and basic-strategy deviations.',
     ruleSet: '6 decks · dealer stands on soft 17 · double after split · no surrender',
     sources: ['Hand history corpus', 'Rule-set audit', 'Monte Carlo replication'],
+    simulation: 'blackjack',
+    variants: s17Variants,
+  },
+  {
+    slug: 'blackjack-6d-h17',
+    name: 'Blackjack (6D, H17)',
+    category: 'Table',
+    rtp: 99.32,
+    houseEdge: 0.68,
+    volatility: 'Low',
+    rounds: 3_240_118,
+    hitFrequency: 43.31,
+    description:
+      'Six-deck blackjack with the dealer hitting soft 17. The rule change raises the house edge compared with the S17 baseline.',
+    ruleSet: '6 decks · dealer hits soft 17 · double after split · no surrender',
+    sources: ['Rule-set audit', 'Monte Carlo replication'],
+    simulation: 'blackjack',
+    variants: h17Variants,
   },
   {
     slug: 'european-roulette',
@@ -141,6 +181,76 @@ export const games: Game[] = [
       'Standard pass-line bet with 1× odds. Odds multipliers are tracked separately so the base-game edge stays visible.',
     ruleSet: 'Pass line · 1× odds · standard 3-4-5 payout rules',
     sources: ['Simulation corpus', 'Wager audit'],
+  },
+  {
+    slug: 'baccarat-player',
+    name: 'Baccarat (Player)',
+    category: 'Table',
+    rtp: 98.76,
+    houseEdge: 1.24,
+    volatility: 'Low',
+    rounds: 1_020_443,
+    hitFrequency: 44.62,
+    description:
+      'The Player bet on an eight-deck baccarat table. Included to make the commission-adjusted Banker versus Player comparison explicit.',
+    ruleSet: '8 decks · Player bet · no commission',
+    sources: ['Hand history corpus', 'Commission audit'],
+  },
+  {
+    slug: 'bonus-poker',
+    name: 'Bonus Poker',
+    category: 'Video poker',
+    rtp: 99.17,
+    houseEdge: 0.83,
+    volatility: 'Medium',
+    rounds: 1_870_220,
+    hitFrequency: 45.0,
+    description:
+      'An eight-five Bonus Poker pay table with bonus payouts for four of a kind. Sits between Jacks or Better and Double Bonus on variance.',
+    ruleSet: '8/5 pay table · five-card draw · optimal hold strategy',
+    sources: ['Pay-table audit', 'Strategy corpus'],
+  },
+  {
+    slug: 'double-bonus',
+    name: 'Double Bonus',
+    category: 'Video poker',
+    rtp: 99.11,
+    houseEdge: 0.89,
+    volatility: 'High',
+    rounds: 1_745_880,
+    hitFrequency: 43.2,
+    description:
+      'A nine-seven-five Double Bonus pay table that shifts value into four-of-a-kind and straight-flush payouts, raising variance.',
+    ruleSet: '9/7/5 pay table · five-card draw · optimal hold strategy',
+    sources: ['Pay-table audit', 'Strategy corpus'],
+  },
+  {
+    slug: 'joker-poker',
+    name: 'Joker Poker',
+    category: 'Video poker',
+    rtp: 98.44,
+    houseEdge: 1.56,
+    volatility: 'High',
+    rounds: 1_612_450,
+    hitFrequency: 42.8,
+    description:
+      'Kings-or-Better Joker Poker with a wild joker. A wider payout tail than Jacks or Better at a lower published return.',
+    ruleSet: 'Kings or Better · one joker wild · optimal hold strategy',
+    sources: ['Pay-table audit', 'Strategy corpus'],
+  },
+  {
+    slug: 'slots-classic-3reel',
+    name: 'Slots — 3-reel classic',
+    category: 'Slot',
+    rtp: 95.0,
+    houseEdge: 5.0,
+    volatility: 'Medium',
+    rounds: 2_400_000,
+    hitFrequency: 30.0,
+    description:
+      'A three-reel, single-payline classic slot model. Lower hit frequency than the five-reel samples but a shorter payout tail.',
+    ruleSet: '3 reels · 1 payline · classic symbol pay table',
+    sources: ['Par-sheet audit', 'Simulation corpus'],
   },
 ];
 

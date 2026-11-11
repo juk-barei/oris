@@ -40,22 +40,16 @@ export function CatalogPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
+    <div className="min-h-screen bg-canvas text-ink">
       <SiteHeader active="games" />
 
       <main className="mx-auto max-w-6xl px-5 py-10 md:py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Badge
-              variant="dashed"
-              className="font-semibold uppercase tracking-wide"
-            >
-              Catalog · mock data
-            </Badge>
             <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
               Game catalog
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-600">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
               Search the tracked titles and narrow the grid by category or
               volatility. Every card opens a deep dive with the underlying
               figures and rule set.
@@ -72,9 +66,9 @@ export function CatalogPage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
           <aside
             aria-label="Catalog filters"
-            className="h-fit rounded-sm border border-gray-200 bg-white p-4 lg:sticky lg:top-20"
+            className="h-fit rounded-sm border border-line bg-surface p-4 lg:sticky lg:top-20"
           >
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
               Configuration
             </h2>
 
@@ -82,7 +76,7 @@ export function CatalogPage() {
               <div>
                 <label
                   htmlFor="catalog-search"
-                  className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gray-500"
+                  className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
                 >
                   Search
                 </label>
@@ -96,7 +90,7 @@ export function CatalogPage() {
               </div>
 
               <div>
-                <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gray-500">
+                <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                   Category
                 </span>
                 <FilterPillGroup

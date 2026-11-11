@@ -24,13 +24,13 @@ export const ReadOnlyBadge: React.FC<ReadOnlyBadgeProps> = ({
     <span
       data-slot="read-only-badge"
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-sm border border-amber-300 bg-amber-50 font-semibold text-amber-800 select-none',
+        'inline-flex items-center gap-1.5 rounded-sm border border-warning-line bg-warning-soft font-semibold text-warning select-none',
         size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs',
         className
       )}
       {...props}
     >
-      <ShieldAlert className={cn('shrink-0 text-amber-600', size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5')} />
+      <ShieldAlert className={cn('shrink-0 text-warning', size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5')} />
       <span>{resolvedLabel}</span>
     </span>
   );
