@@ -119,7 +119,7 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
   };
 
   return (
-    <div className={`space-y-3 p-4 bg-slate-50 dark:bg-slate-850 rounded-2xl border border-slate-200 dark:border-slate-800 transition-colors ${className}`}>
+    <div className={`space-y-3 p-4 bg-subtle rounded-sm border border-line ${className}`}>
       {/* Hidden File Input */}
       <input
         ref={fileInputRef}
@@ -132,12 +132,12 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
 
       {/* Header / Title */}
       <div className="flex items-center justify-between">
-        <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center space-x-1.5">
-          <ImageIcon className="w-4 h-4 text-[#0d7c90]" />
+        <label className="flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+          <ImageIcon className="w-4 h-4 text-action" />
           <span>{displayLabel}</span>
-          <span className="text-[10px] text-slate-400 font-normal lowercase">{t.photoUpload.optional}</span>
+          <span className="text-[10px] font-normal lowercase text-ink-subtle">{t.photoUpload.optional}</span>
         </label>
-        <span className="text-[10px] text-slate-400 font-normal">
+        <span className="text-[10px] font-normal text-ink-subtle">
           {t.photoUpload.supportedFormats}
         </span>
       </div>
@@ -145,8 +145,8 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
       {/* Main Upload / Preview Area */}
       {value ? (
         // Preview State when image exists
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-2xs">
-          <div className="relative w-20 h-20 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0 group">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 p-3 bg-surface rounded-sm border border-line">
+          <div className="relative w-20 h-20 rounded-sm bg-subtle border border-line overflow-hidden shrink-0 group">
             <img
               src={value}
               alt="Uploaded image"
@@ -156,12 +156,12 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
 
           <div className="flex-1 min-w-0 space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#0d7c90]/10 text-[#0d7c90] dark:bg-[#0d7c90]/20">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold bg-action-soft text-action">
                 <Check className="w-3 h-3 mr-1" />
                 {t.photoUpload.imageSelected}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-xs">
+            <p className="text-[11px] text-ink-muted truncate max-w-xs">
               {value.startsWith('data:')
                 ? t.photoUpload.uploadedFromDevice
                 : value}
@@ -199,28 +199,28 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           onClick={handleTriggerUpload}
-          className={`flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed transition-all cursor-pointer text-center ${
+          className={`flex flex-col items-center justify-center p-5 rounded-sm border-2 border-dashed cursor-pointer text-center ${
             disabled
-              ? 'opacity-60 cursor-not-allowed border-slate-200 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-900/40'
+              ? 'opacity-60 cursor-not-allowed border-line bg-subtle'
               : isDragging
-              ? 'border-[#0d7c90] bg-[#0d7c90]/5 dark:bg-[#0d7c90]/10 scale-[1.005]'
-              : 'border-slate-200 dark:border-slate-700 hover:border-[#0d7c90]/60 hover:bg-white dark:hover:bg-slate-800/60 bg-white/70 dark:bg-slate-850/60'
+              ? 'border-action bg-action-soft'
+              : 'border-line hover:border-action-line hover:bg-surface bg-surface'
           }`}
         >
-          <div className="w-10 h-10 rounded-full bg-[#0d7c90]/10 dark:bg-[#0d7c90]/20 flex items-center justify-center text-[#0d7c90] mb-2">
+          <div className="w-10 h-10 rounded-sm bg-action-soft flex items-center justify-center text-action mb-2">
             <Upload className="w-5 h-5" />
           </div>
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+          <p className="text-xs font-bold text-ink">
             {t.photoUpload.dragDropText}
           </p>
-          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+          <p className="text-[11px] text-ink-subtle mt-0.5">
             {t.photoUpload.supportedFormats}
           </p>
           <Button
             type="button"
             disabled={disabled}
             size="sm"
-            className="mt-2.5 bg-[#0d7c90] hover:bg-[#0a6b7d] text-white"
+            className="mt-2.5 bg-action hover:bg-action-strong text-on-action"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>{t.photoUpload.uploadButton}</span>
@@ -230,21 +230,21 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
 
       {/* Error Message */}
       {errorMessage && (
-        <div className="flex items-center space-x-1.5 text-xs text-rose-600 dark:text-rose-400 font-semibold bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 p-2 rounded-xl">
+        <div className="flex items-center space-x-1.5 text-xs text-negative font-semibold bg-negative-soft border border-negative-line p-2 rounded-sm">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {/* URL Input Toggle */}
-      <div className="pt-1 flex items-center justify-end text-xs border-t border-slate-200/60 dark:border-slate-800/80">
+      <div className="pt-1 flex items-center justify-end text-xs border-t border-line">
         <Button
           type="button"
           variant="ghost"
           size="xs"
           disabled={disabled}
           onClick={() => setShowUrlInput(!showUrlInput)}
-          className="text-slate-500 hover:text-[#0d7c90] dark:text-slate-400 dark:hover:text-[#0d7c90]"
+          className="text-ink-muted hover:text-action"
         >
           <Link className="w-3 h-3" />
           <span>{t.photoUpload.enterUrl}</span>
@@ -253,7 +253,7 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
 
       {/* URL Input collapse */}
       {showUrlInput && (
-        <div className="flex items-center space-x-1.5 pt-1 animate-in fade-in duration-150">
+        <div className="flex items-center space-x-1.5 pt-1">
           <input
             type="url"
             disabled={disabled}
@@ -266,14 +266,14 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({
               }
             }}
             placeholder={t.photoUpload.urlPlaceholder}
-            className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0d7c90] text-slate-900 dark:text-slate-100"
+            className="flex-1 px-3 py-1.5 text-xs bg-surface border border-line rounded-sm focus:outline-none focus:border-action text-ink"
           />
           <Button
             type="button"
             size="xs"
             disabled={disabled || !urlInput.trim()}
             onClick={handleApplyUrl}
-            className="bg-[#0d7c90] hover:bg-[#0a6b7d] text-white"
+            className="bg-action hover:bg-action-strong text-on-action"
           >
             {t.photoUpload.apply}
           </Button>

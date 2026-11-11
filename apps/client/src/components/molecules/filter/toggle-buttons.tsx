@@ -59,10 +59,10 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         aria-pressed={isRouteActive}
         data-slot="route-toggle-button"
         className={cn(
-          'relative inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold select-none shadow-2xs',
+          'relative inline-flex items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-semibold select-none',
           isRouteActive
-            ? 'border-[#0d7c90] bg-[#0d7c90]/10 text-[#0d7c90] dark:bg-[#0d7c90]/20 dark:text-teal-300 dark:border-[#0d7c90]'
-            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+            ? 'border-action bg-action-soft text-action'
+            : 'border-line-strong bg-surface text-ink hover:bg-subtle hover:text-ink'
         )}
       >
         <RouteIcon className="w-3.5 h-3.5 shrink-0" />
@@ -70,7 +70,7 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         {hasRouteFilter && (
           <IndicatorDot
             size="sm"
-            colorClass="bg-[#0d7c90] dark:bg-teal-400"
+            colorClass="bg-action"
             className="ml-0.5"
           />
         )}
@@ -85,10 +85,10 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         aria-pressed={isFilterActive}
         data-slot="filter-toggle-button"
         className={cn(
-          'relative inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold select-none shadow-2xs',
+          'relative inline-flex items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-semibold select-none',
           isFilterActive
-            ? 'border-[#0d7c90] bg-[#0d7c90]/10 text-[#0d7c90] dark:bg-[#0d7c90]/20 dark:text-teal-300 dark:border-[#0d7c90]'
-            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+            ? 'border-action bg-action-soft text-action'
+            : 'border-line-strong bg-surface text-ink hover:bg-subtle hover:text-ink'
         )}
       >
         <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
@@ -96,12 +96,12 @@ export const FilterToggleButtons: React.FC<FilterToggleButtonsProps> = ({
         {showFilterDot && (
           <IndicatorDot
             size="sm"
-            colorClass="bg-[#0d7c90] dark:bg-teal-400"
+            colorClass="bg-action"
             className="ml-0.5"
           />
         )}
         {activeFilterCount !== undefined && activeFilterCount > 0 && (
-          <span className="ml-0.5 px-1.5 py-0.2 rounded-full font-mono text-[10px] font-semibold bg-[#0d7c90] text-white">
+          <span className="ml-0.5 rounded-sm bg-action px-1.5 py-0.2 font-mono text-[10px] font-semibold text-on-action">
             {activeFilterCount}
           </span>
         )}

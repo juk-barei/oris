@@ -1,0 +1,100 @@
+import { BarChart3 } from 'lucide-react';
+import { Badge, ProgressBar } from '@/components/atom';
+import { EmptyState } from '@/components/molecules/common';
+import {
+  ConvergenceChart,
+  PedagogicalNote,
+  RuinCurveChart,
+  SamplePathChart,
+  SimulationSummary,
+  TerminalWealthChart,
+} from '@/components/molecules/simulation';
+import type { SimulationStatus } from '@/hooks/use-simulation';
+import type { SimulationResult } from '@/lib/simulation/types';
+
+export interface SimulationResultsProps {
+  status: SimulationStatus;
+  progress: number;
+  result: SimulationResult | null;
+  error: string | null;
+  variantLabel: string;
+  strategyLabel: string;
+  stale: boolean;
+}
+
+export function SimulationResults({
+  status,
+  progress,
+  result,
+  error,
+  variantLabel,
+  strategyLabel,
+  stale,
+}: SimulationResultsProps) {
+  if (status === 'running') {
+    return (
+      <section
+        aria-label="Simulation progress"
+        className="rounded-sm border border-line bg-surface p-5"
+      >
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Running simulation
+        </h2>
+        <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+          The Monte Carlo loop is running in a Web Worker. The interface stays
+          responsive while players are evaluated.
+        </p>
+        <ProgressBar
+          className="mt-4"
+          value={progress}
+          label={`${Math.round(progress * 100)}% complete`}
+        />
+      </section>
+    );
+  }
+
+  if (status === 'error') {
+    return (
+      <EmptyState
+        icon={<BarChart3 aria-hidden="true" className="h-5 w-5" />}
+        title="Simulation failed"
+        description={error ?? 'The simulation could not be completed.'}
+      />
+    );
+  }
+
+  if (!result) {
+    return (
+      <EmptyState
+        icon={<BarChart3 aria-hidden="true" className="h-5 w-5" />}
+        title="No simulation yet"
+        description="Choose a rule variant and bankroll on the left, then run the simulation to generate the charts and interpretation."
+      />
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {stale && (
+        <Badge variant="warning">Parameters changed — run again for fresh results</Badge>
+      )}
+
+      <SimulationSummary
+        result={result}
+        variantLabel={variantLabel}
+        strategyLabel={strategyLabel}
+      />
+
+      <div className="grid gap-4">
+        <SamplePathChart result={result} />
+        <TerminalWealthChart result={result} />
+        <ConvergenceChart result={result} />
+        <RuinCurveChart result={result} />
+      </div>
+
+      <PedagogicalNote result={result} variantLabel={variantLabel} />
+    </div>
+  );
+}
+
+export default SimulationResults;

@@ -18,6 +18,7 @@ export interface FilterPillGroupProps extends Omit<React.HTMLAttributes<HTMLDivE
   size?: 'sm' | 'default' | 'lg';
   label?: string;
   scrollable?: boolean;
+  wrap?: boolean;
 }
 
 export const FilterPillGroup: React.FC<FilterPillGroupProps> = ({
@@ -28,6 +29,7 @@ export const FilterPillGroup: React.FC<FilterPillGroupProps> = ({
   size = 'default',
   label,
   scrollable = true,
+  wrap = false,
   className,
   ...props
 }) => {
@@ -36,6 +38,7 @@ export const FilterPillGroup: React.FC<FilterPillGroupProps> = ({
       data-slot="filter-pill-group"
       className={cn(
         'flex items-center gap-2',
+        wrap && 'flex-wrap items-start',
         scrollable &&
           'overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
         className
@@ -43,11 +46,11 @@ export const FilterPillGroup: React.FC<FilterPillGroupProps> = ({
       {...props}
     >
       {label && (
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 shrink-0 select-none mr-0.5">
+        <span className="mr-0.5 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-ink-muted select-none">
           {label}
         </span>
       )}
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className={cn('flex items-center gap-1.5', wrap ? 'flex-wrap' : 'shrink-0')}>
         {options.map((option) => {
           const isSelected = option.value === value;
           const variant = option.activeVariant ?? activeVariant;

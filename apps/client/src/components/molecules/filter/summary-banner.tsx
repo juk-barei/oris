@@ -38,7 +38,7 @@ export const FilterSummaryBanner: React.FC<FilterSummaryBannerProps> = ({
     <div
       data-slot="filter-summary-banner"
       className={cn(
-        'flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300',
+        'flex items-center justify-between gap-3 rounded-sm border border-line bg-subtle px-3 py-2 text-xs text-ink-muted',
         className
       )}
       {...props}
@@ -46,11 +46,11 @@ export const FilterSummaryBanner: React.FC<FilterSummaryBannerProps> = ({
       <div className="flex items-center gap-1.5 font-normal">
         <span>
           {dict.list.showing}{' '}
-          <strong className="font-semibold text-slate-900 dark:text-white font-mono">
+          <strong className="font-mono font-semibold text-ink">
             {filteredCount.toLocaleString()}
           </strong>{' '}
           {dict.common.of}{' '}
-          <strong className="font-semibold text-slate-900 dark:text-white font-mono">
+          <strong className="font-mono font-semibold text-ink">
             {totalCount.toLocaleString()}
           </strong>{' '}
           {resolvedEntity}
@@ -64,7 +64,7 @@ export const FilterSummaryBanner: React.FC<FilterSummaryBannerProps> = ({
           size="sm"
           onClick={onClearAll}
           data-slot="filter-summary-clear-button"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0d7c90] hover:text-[#0a6b7d] dark:text-teal-400 dark:hover:text-teal-300 select-none"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-action hover:text-action-strong select-none"
         >
           <RotateCcw className="w-3 h-3 shrink-0" />
           <span>{resolvedClearLabel}</span>

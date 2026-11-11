@@ -1,0 +1,237 @@
+/**
+ * Oris design tokens.
+ *
+ * Change the colour combination here. Components use the semantic utilities
+ * below (bg-surface, text-ink, border-line, bg-action, …), not raw palette
+ * classes, so a palette swap propagates through the whole site.
+ */
+
+:root {
+  /* Surfaces */
+  --canvas: #f9fafb;
+  --surface: #ffffff;
+  --subtle: #f3f4f6;
+  --overlay: rgb(0 0 0 / 0.4);
+
+  /* Ink */
+  --ink: #111827;
+  --ink-muted: #6b7280;
+  --ink-subtle: #9ca3af;
+
+  /* Lines */
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+
+  /* Action / primary */
+  --action: #1d4ed8;
+  --action-strong: #1e40af;
+  --action-soft: #eff6ff;
+  --action-soft-strong: #dbeafe;
+  --action-line: #bfdbfe;
+  --on-action: #ffffff;
+  --on-action-muted: #dbeafe;
+
+  /* Semantic states */
+  --positive: #15803d;
+  --positive-soft: #f0fdf4;
+  --positive-line: #bbf7d0;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --warning-line: #fde68a;
+  --negative: #b91c1c;
+  --negative-soft: #fef2f2;
+  --negative-line: #fecaca;
+
+  /* Charts */
+  --chart-primary: var(--action);
+  --chart-band: var(--action-soft-strong);
+  --chart-grid: var(--line);
+  --chart-sample: var(--ink-subtle);
+  --chart-theoretical: var(--negative);
+  --chart-ruin: var(--negative);
+  --chart-axis: var(--ink-muted);
+
+  /* shadcn / Base UI aliases */
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--action);
+  --primary-foreground: var(--on-action);
+  --secondary: var(--subtle);
+  --secondary-foreground: var(--ink);
+  --muted: var(--subtle);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--action-soft);
+  --accent-foreground: var(--action-strong);
+  --accent-50: var(--action-soft);
+  --accent-100: var(--action-soft-strong);
+  --accent-500: var(--action);
+  --accent-600: var(--action-strong);
+  --accent-700: var(--action-strong);
+  --destructive: var(--negative);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--action);
+  --chart-1: var(--chart-primary);
+  --chart-2: var(--ink-muted);
+  --chart-3: var(--ink-subtle);
+  --chart-4: var(--line-strong);
+  --chart-5: var(--line);
+
+  /* shadcn radius */
+  --radius: 0.25rem;
+
+  /* shadcn sidebar aliases */
+  --sidebar: var(--canvas);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--action);
+  --sidebar-primary-foreground: var(--on-action);
+  --sidebar-accent: var(--action-soft);
+  --sidebar-accent-foreground: var(--action-strong);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--action);
+}
+
+.dark {
+  --canvas: #111827;
+  --surface: #1f2937;
+  --subtle: #374151;
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --ink: #f9fafb;
+  --ink-muted: #d1d5db;
+  --ink-subtle: #9ca3af;
+
+  --line: #374151;
+  --line-strong: #4b5563;
+
+  --action: #60a5fa;
+  --action-strong: #93c5fd;
+  --action-soft: #1e3a8a;
+  --action-soft-strong: #1e40af;
+  --action-line: #1d4ed8;
+  --on-action: #111827;
+  --on-action-muted: #1e3a8a;
+
+  --positive: #86efac;
+  --positive-soft: #14532d;
+  --positive-line: #166534;
+  --warning: #fcd34d;
+  --warning-soft: #451a03;
+  --warning-line: #92400e;
+  --negative: #fca5a5;
+  --negative-soft: #450a0a;
+  --negative-line: #991b1b;
+
+  --chart-primary: var(--action);
+  --chart-band: var(--action-soft-strong);
+  --chart-grid: var(--line);
+  --chart-sample: var(--ink-subtle);
+  --chart-theoretical: var(--negative);
+  --chart-ruin: var(--negative);
+  --chart-axis: var(--ink-muted);
+}
+
+@theme inline {
+  /* Typography */
+  --font-heading: var(--font-sans);
+  --font-sans: 'Inter Variable', 'Inter', 'Hanuman', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Roboto Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+
+  /* Semantic palette */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-overlay: var(--overlay);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-action: var(--action);
+  --color-action-strong: var(--action-strong);
+  --color-action-soft: var(--action-soft);
+  --color-action-soft-strong: var(--action-soft-strong);
+  --color-action-line: var(--action-line);
+  --color-on-action: var(--on-action);
+  --color-on-action-muted: var(--on-action-muted);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-positive-line: var(--positive-line);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+  --color-negative-line: var(--negative-line);
+  --color-chart-primary: var(--chart-primary);
+  --color-chart-band: var(--chart-band);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-sample: var(--chart-sample);
+  --color-chart-theoretical: var(--chart-theoretical);
+  --color-chart-ruin: var(--chart-ruin);
+  --color-chart-axis: var(--chart-axis);
+
+  /* shadcn / Base UI aliases */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Type scale */
+  --text-xs: 0.625rem;
+  --text-sm: 0.75rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2rem;
+  --text-5xl: 2.5rem;
+  --tracking-wide: 0.06em;
+  --tracking-tight: 0;
+}

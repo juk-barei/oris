@@ -23,34 +23,34 @@ const statusVariants: Record<
   }
 > = {
   active: {
-    bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-    text: 'text-emerald-700 dark:text-emerald-400',
-    border: 'border-emerald-200 dark:border-emerald-800/60',
-    dot: 'bg-emerald-500',
+    bg: 'bg-positive-soft',
+    text: 'text-positive',
+    border: 'border-positive-line',
+    dot: 'bg-positive',
     defaultEn: 'Active',
     defaultKm: 'សកម្ម',
   },
   suspended: {
-    bg: 'bg-rose-50 dark:bg-rose-950/40',
-    text: 'text-rose-700 dark:text-rose-400',
-    border: 'border-rose-200 dark:border-rose-800/60',
-    dot: 'bg-rose-500',
+    bg: 'bg-negative-soft',
+    text: 'text-negative',
+    border: 'border-negative-line',
+    dot: 'bg-negative',
     defaultEn: 'Suspended',
     defaultKm: 'ផ្អាក',
   },
   pending: {
-    bg: 'bg-amber-50 dark:bg-amber-950/40',
-    text: 'text-amber-700 dark:text-amber-400',
-    border: 'border-amber-200 dark:border-amber-800/60',
-    dot: 'bg-amber-500',
+    bg: 'bg-warning-soft',
+    text: 'text-warning',
+    border: 'border-warning-line',
+    dot: 'bg-warning',
     defaultEn: 'Pending',
     defaultKm: 'រង់ចាំ',
   },
   inactive: {
-    bg: 'bg-slate-100 dark:bg-slate-800',
-    text: 'text-slate-600 dark:text-slate-400',
-    border: 'border-slate-200 dark:border-slate-700',
-    dot: 'bg-slate-400',
+    bg: 'bg-subtle',
+    text: 'text-ink-muted',
+    border: 'border-line-strong',
+    dot: 'bg-ink-subtle',
     defaultEn: 'Inactive',
     defaultKm: 'អសកម្ម',
   },
@@ -75,10 +75,10 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   const normalizedKey = status.toLowerCase();
   const config =
     statusVariants[normalizedKey] ?? {
-      bg: 'bg-slate-100 dark:bg-slate-800',
-      text: 'text-slate-600 dark:text-slate-400',
-      border: 'border-slate-200 dark:border-slate-700',
-      dot: 'bg-slate-400',
+      bg: 'bg-subtle',
+      text: 'text-ink-muted',
+      border: 'border-line-strong',
+      dot: 'bg-ink-subtle',
       defaultEn: status,
       defaultKm: status,
     };
@@ -90,7 +90,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
     <span
       data-slot="status-badge"
       className={cn(
-        'inline-flex items-center font-semibold rounded-full border select-none transition-colors shadow-2xs',
+        'inline-flex items-center rounded-sm border font-semibold select-none',
         config.bg,
         config.text,
         config.border,

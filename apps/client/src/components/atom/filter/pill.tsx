@@ -5,7 +5,7 @@ import { cn } from 'cn';
 export type FilterPillActiveVariant = 'dark' | 'teal';
 
 const filterPillVariants = cva(
-  'inline-flex items-center justify-center gap-1.5 rounded-full border text-xs font-medium cursor-pointer select-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-1.5 rounded-sm border text-xs font-medium cursor-pointer select-none transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       activeVariant: {
@@ -15,7 +15,7 @@ const filterPillVariants = cva(
       isActive: {
         true: '',
         false:
-          'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-100 shadow-2xs',
+          'bg-surface text-ink-muted border-line-strong hover:bg-subtle hover:text-ink',
       },
       size: {
         sm: 'h-6 px-2.5 text-[11px]',
@@ -28,13 +28,13 @@ const filterPillVariants = cva(
         isActive: true,
         activeVariant: 'dark',
         className:
-          'bg-slate-900 text-white border-slate-900 hover:bg-slate-800 shadow-xs dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100 dark:hover:bg-slate-200',
+          'bg-ink text-on-action border-ink hover:bg-ink/90',
       },
       {
         isActive: true,
         activeVariant: 'teal',
         className:
-          'bg-[#0d7c90] text-white border-[#0d7c90] hover:bg-[#0a6b7d] shadow-xs dark:bg-[#0d7c90] dark:text-white dark:border-[#0d7c90] dark:hover:bg-[#0a6b7d]',
+          'bg-action text-on-action border-action hover:bg-action-strong',
       },
     ],
     defaultVariants: {
@@ -91,12 +91,10 @@ export const FilterPill: React.FC<FilterPillProps> = ({
       {count !== undefined && (
         <span
           className={cn(
-            'ml-0.5 px-1.5 py-0.2 rounded-full font-mono text-[10px] font-semibold transition-colors',
+            'ml-0.5 px-1.5 py-0.2 rounded-sm font-mono text-[10px] font-semibold',
             isActive
-              ? activeVariant === 'teal'
-                ? 'bg-white/20 text-white'
-                : 'bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-900'
-              : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+              ? 'bg-surface/20 text-on-action'
+              : 'bg-subtle text-ink-muted'
           )}
         >
           {count}

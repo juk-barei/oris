@@ -25,6 +25,7 @@ spec-reports/
 test-reports/
 
 # Environment files
+
 .env
 .env.local
 .env.*.local
@@ -48,4 +49,6 @@ npm-debug.log*
 skills-lock.json
 
 # Docker volumes
+.pi/
+.opencode/*
 docker-data/

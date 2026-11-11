@@ -25,17 +25,17 @@ export const UnsavedChangesModal: React.FC<UnsavedChangesModalProps> = ({
         data-slot="unsaved-changes-modal"
         role="alertdialog"
         aria-modal="true"
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150"
+        className="bg-surface border border-line rounded-sm max-w-md w-full p-6 space-y-5"
       >
         <div className="flex items-start space-x-3.5">
-          <div className="p-3 bg-rose-50 text-rose-600 rounded-2xl shrink-0">
+          <div className="p-3 bg-negative-soft text-negative rounded-sm shrink-0">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+            <h3 className="text-base font-bold text-ink">
               {dict.unsavedChanges.title}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-ink-muted leading-relaxed">
               {dict.unsavedChanges.description}
             </p>
           </div>
@@ -56,7 +56,7 @@ export const UnsavedChangesModal: React.FC<UnsavedChangesModalProps> = ({
             variant="destructive"
             size="sm"
             onClick={onConfirmDiscard}
-            className="bg-rose-600 hover:bg-rose-700 text-white"
+            className="bg-negative hover:bg-negative/90 text-on-action"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>{dict.unsavedChanges.discard}</span>

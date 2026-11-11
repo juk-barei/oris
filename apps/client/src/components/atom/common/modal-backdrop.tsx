@@ -10,7 +10,7 @@ export interface ModalBackdropProps extends React.HTMLAttributes<HTMLDivElement>
 export const ModalBackdrop: React.FC<ModalBackdropProps> = ({
   onClose,
   children,
-  blur = true,
+  blur = false,
   className,
   ...props
 }) => {
@@ -26,7 +26,7 @@ export const ModalBackdrop: React.FC<ModalBackdropProps> = ({
       onClick={handleClick}
       role="presentation"
       className={cn(
-        'fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 transition-all duration-200 animate-in fade-in',
+        'fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4',
         blur && 'backdrop-blur-xs',
         className
       )}
