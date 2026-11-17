@@ -150,6 +150,86 @@ function validateVariant(
   }
 }
 
+function validateOddsAnalysis(value: unknown, issues: string[]): void {
+  const prefix = 'oddsAnalysis';
+
+  if (!isRecord(value)) {
+    issues.push(`${prefix} must be an object.`);
+    return;
+  }
+
+  if (!isFiniteNumber(value.expectedValue)) {
+    issues.push(`${prefix}.expectedValue must be a finite number.`);
+  }
+  if (!isFiniteNumber(value.variance) || value.variance < 0) {
+    issues.push(`${prefix}.variance must be a non-negative number.`);
+  }
+  if (!isFiniteNumber(value.standardDeviation) || value.standardDeviation < 0) {
+    issues.push(`${prefix}.standardDeviation must be a non-negative number.`);
+  }
+
+  if (!Array.isArray(value.betTypes) || value.betTypes.length === 0) {
+    issues.push(`${prefix}.betTypes must be a non-empty array.`);
+  } else {
+    value.betTypes.forEach((bet, index) => {
+      const betPrefix = `${prefix}.betTypes[${index}]`;
+      if (!isRecord(bet)) {
+        issues.push(`${betPrefix} must be an object.`);
+        return;
+      }
+      if (!isNonEmptyString(bet.id)) {
+        issues.push(`${betPrefix}.id must be a non-empty string.`);
+      }
+      const hasName =
+        isNonEmptyString(bet.name) || isNonEmptyString(bet.betType);
+      if (!hasName) {
+        issues.push(`${betPrefix}.name or betType must be a non-empty string.`);
+      }
+      if (!isNonEmptyString(bet.payout)) {
+        issues.push(`${betPrefix}.payout must be a non-empty string.`);
+      }
+      if (
+        !isFiniteNumber(bet.probability) ||
+        bet.probability < 0 ||
+        bet.probability > 1
+      ) {
+        issues.push(
+          `${betPrefix}.probability must be a number between 0 and 1.`,
+        );
+      }
+      if (!isFiniteNumber(bet.expectedValue)) {
+        issues.push(`${betPrefix}.expectedValue must be a finite number.`);
+      }
+      if (!isFiniteNumber(bet.variance) || bet.variance < 0) {
+        issues.push(`${betPrefix}.variance must be a non-negative number.`);
+      }
+      if (!isFiniteNumber(bet.standardDeviation) || bet.standardDeviation < 0) {
+        issues.push(
+          `${betPrefix}.standardDeviation must be a non-negative number.`,
+        );
+      }
+    });
+  }
+
+  if (!Array.isArray(value.fallacyNotes) || value.fallacyNotes.length === 0) {
+    issues.push(`${prefix}.fallacyNotes must be a non-empty array.`);
+  } else {
+    value.fallacyNotes.forEach((note, index) => {
+      const notePrefix = `${prefix}.fallacyNotes[${index}]`;
+      if (!isRecord(note)) {
+        issues.push(`${notePrefix} must be an object.`);
+        return;
+      }
+      if (!isNonEmptyString(note.title) && !isNonEmptyString(note.fallacy)) {
+        issues.push(`${notePrefix}.title must be a non-empty string.`);
+      }
+      if (!isNonEmptyString(note.description) && !isNonEmptyString(note.note)) {
+        issues.push(`${notePrefix}.description must be a non-empty string.`);
+      }
+    });
+  }
+}
+
 /**
  * Runtime validation for analysis payloads. This is intentionally duplicated
  * from the TypeScript types: API data is untrusted until it has been checked.
@@ -225,6 +305,10 @@ export function parseGameAnalysis(
         validateVariant(variant, index, issues),
       );
     }
+  }
+
+  if (value.oddsAnalysis !== undefined) {
+    validateOddsAnalysis(value.oddsAnalysis, issues);
   }
 
   if (issues.length > 0) {

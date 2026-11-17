@@ -3,10 +3,23 @@ import type { Game, GameCategory, VolatilityTier } from '@/types/game';
 
 export { games };
 export { mockGames, initialSupportedGames } from '@/data/mock-games';
+export {
+  mockOddsAnalysis,
+  getMockOddsAnalysis,
+  europeanRouletteOddsAnalysis,
+  americanRouletteOddsAnalysis,
+  blackjackOddsAnalysis,
+  baccaratOddsAnalysis,
+  crapsOddsAnalysis,
+} from '@/data/mock-odds-analysis';
 export type {
   AssetPaths,
+  BetOddsAnalysis,
+  BetTypeAnalysis,
+  FallacyNote,
   Game,
   GameCategory,
+  GameOddsAnalysis,
   GameVolatility,
   HouseEdgeRange,
   RuleVariantBadge,

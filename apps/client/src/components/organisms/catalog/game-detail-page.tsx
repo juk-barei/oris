@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
 import { Badge, Stat, buttonVariants } from '@/components/atom';
 import { SiteFooter, SiteHeader } from '@/components/molecules/common';
-import { VolatilityBadge } from '@/components/molecules/game';
+import { OddsAnalysisView, VolatilityBadge } from '@/components/molecules/game';
 import { BlackjackSimulator } from '@/components/organisms/simulation';
 import { formatCount, formatPercentValue, type Game } from '@/lib/games';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
@@ -64,7 +64,17 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
         </section>
 
         {game.simulation === 'blackjack' ? (
-          <BlackjackSimulator game={game} />
+          <>
+            <BlackjackSimulator game={game} />
+            {game.oddsAnalysis && (
+              <div className="mt-12">
+                <OddsAnalysisView
+                  analysis={game.oddsAnalysis}
+                  gameTitle={game.name}
+                />
+              </div>
+            )}
+          </>
         ) : (
           <div className="mt-8 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
             <aside className="h-fit rounded-sm border border-line bg-surface p-5">
@@ -98,27 +108,36 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
               </p>
             </aside>
 
-            <section aria-label="Catalog actions">
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/games"
-                  className={buttonVariants({
-                    className: 'px-4 text-xs font-semibold',
-                  })}
-                >
-                  Browse all games
-                </Link>
-                <Link
-                  to="/games"
-                  className={buttonVariants({
-                    variant: 'outline',
-                    className: 'px-4 text-xs font-semibold',
-                  })}
-                >
-                  Back to catalog
-                </Link>
-              </div>
-            </section>
+            <div className="space-y-8">
+              {game.oddsAnalysis && (
+                <OddsAnalysisView
+                  analysis={game.oddsAnalysis}
+                  gameTitle={game.name}
+                />
+              )}
+
+              <section aria-label="Catalog actions">
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/games"
+                    className={buttonVariants({
+                      className: 'px-4 text-xs font-semibold',
+                    })}
+                  >
+                    Browse all games
+                  </Link>
+                  <Link
+                    to="/games"
+                    className={buttonVariants({
+                      variant: 'outline',
+                      className: 'px-4 text-xs font-semibold',
+                    })}
+                  >
+                    Back to catalog
+                  </Link>
+                </div>
+              </section>
+            </div>
           </div>
         )}
       </main>

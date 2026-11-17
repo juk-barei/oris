@@ -4,8 +4,18 @@ import type {
   HouseEdgeRange,
   RuleVariantBadge,
   AssetPaths,
+  GameOddsAnalysis,
+  BetOddsAnalysis,
+  FallacyNote,
 } from '../types/game';
 import { blackjackVariants } from '../lib/simulation/blackjack';
+import {
+  europeanRouletteOddsAnalysis,
+  americanRouletteOddsAnalysis,
+  blackjackOddsAnalysis,
+  baccaratOddsAnalysis,
+  crapsOddsAnalysis,
+} from './mock-odds-analysis';
 
 export type {
   Game,
@@ -13,6 +23,9 @@ export type {
   HouseEdgeRange,
   RuleVariantBadge,
   AssetPaths,
+  GameOddsAnalysis,
+  BetOddsAnalysis,
+  FallacyNote,
 };
 
 const s17Variants = blackjackVariants.filter((variant) =>
@@ -69,6 +82,7 @@ export const mockGames: Game[] = [
       thumbnail: '/assets/games/european-roulette/thumbnail.webp',
       hero: '/assets/games/european-roulette/hero.webp',
     },
+    oddsAnalysis: europeanRouletteOddsAnalysis,
   },
   {
     id: 'american-roulette',
@@ -116,6 +130,7 @@ export const mockGames: Game[] = [
       thumbnail: '/assets/games/american-roulette/thumbnail.webp',
       hero: '/assets/games/american-roulette/hero.webp',
     },
+    oddsAnalysis: americanRouletteOddsAnalysis,
   },
   {
     id: 'blackjack',
@@ -179,6 +194,7 @@ export const mockGames: Game[] = [
       thumbnail: '/assets/games/blackjack/thumbnail.webp',
       hero: '/assets/games/blackjack/hero.webp',
     },
+    oddsAnalysis: blackjackOddsAnalysis,
   },
   {
     id: 'baccarat',
@@ -237,6 +253,7 @@ export const mockGames: Game[] = [
       thumbnail: '/assets/games/baccarat/thumbnail.webp',
       hero: '/assets/games/baccarat/hero.webp',
     },
+    oddsAnalysis: baccaratOddsAnalysis,
   },
   {
     id: 'craps',
@@ -294,6 +311,7 @@ export const mockGames: Game[] = [
       thumbnail: '/assets/games/craps/thumbnail.webp',
       hero: '/assets/games/craps/hero.webp',
     },
+    oddsAnalysis: crapsOddsAnalysis,
   },
 ];
 

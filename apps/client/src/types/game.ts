@@ -57,6 +57,85 @@ export interface AssetPaths {
 }
 
 /**
+ * Mathematical and statistical properties of an individual bet type in a casino game.
+ */
+export interface BetOddsAnalysis {
+  /** Unique bet type identifier */
+  id: string;
+  /** Display name/label of the wager (e.g., "Straight Up", "Pass Line") */
+  name: string;
+  /** Standard alias for name */
+  betType: string;
+  /** Table/betting grouping (e.g. "Inside", "Outside", "Line", "Proposition") */
+  category?: string;
+  /** Payout description string (e.g., "35:1", "1:1", "3:2", "8:1") */
+  payout: string;
+  /** Numeric multiplier / net return per 1 unit wagered (e.g. 35 for 35:1) */
+  payoutMultiplier?: number;
+  /** True mathematical probability of winning this bet (value between 0 and 1) */
+  probability: number;
+  /** Formatted percentage or fractional probability (e.g. "2.70%") */
+  formattedProbability?: string;
+  /** Mathematical Expected Value (EV) per 1 unit wagered (e.g. -0.0270 for -2.70%) */
+  expectedValue: number;
+  /** Formatted expected value string (e.g. "-2.70%") */
+  formattedExpectedValue?: string;
+  /** Statistical variance of the bet payout per round (sigma^2) */
+  variance: number;
+  /** Standard deviation of the bet payout per round (sigma = sqrt(variance)) */
+  standardDeviation: number;
+  /** House edge percentage for this bet type */
+  houseEdgePercent?: number;
+  /** Optional pedagogical context or description for this bet type */
+  description?: string;
+}
+
+/**
+ * Convenience alias for BetOddsAnalysis.
+ */
+export type BetTypeAnalysis = BetOddsAnalysis;
+
+/**
+ * Plain-language educational explanation of a cognitive fallacy or betting myth.
+ */
+export interface FallacyNote {
+  /** Unique note identifier */
+  id: string;
+  /** Name of the cognitive bias or fallacy (e.g. "Gambler's Fallacy") */
+  title: string;
+  /** Clear mathematical refutation and empirical explanation */
+  description: string;
+  /** Alternative alias for description */
+  note?: string;
+  /** Optional classification of the fallacy */
+  fallacy?: string;
+}
+
+/**
+ * Comprehensive odds, statistical metrics, and pedagogical analysis model for a game.
+ */
+export interface GameOddsAnalysis {
+  /** Baseline mathematical expected value per unit wagered */
+  expectedValue: number;
+  /** Formatted expected value string (e.g. "-2.70%") */
+  formattedExpectedValue?: string;
+  /** Baseline statistical variance per round (sigma^2) */
+  variance: number;
+  /** Formatted variance string */
+  formattedVariance?: string;
+  /** Baseline standard deviation per round (sigma) */
+  standardDeviation: number;
+  /** Formatted standard deviation string */
+  formattedStandardDeviation?: string;
+  /** Structured breakdown of bet types, payouts, probabilities, and risk metrics */
+  betTypes: BetOddsAnalysis[];
+  /** Convenience alias for betTypes */
+  bets?: BetOddsAnalysis[];
+  /** Educational notes addressing common cognitive biases for this game */
+  fallacyNotes: FallacyNote[];
+}
+
+/**
  * Foundational data contract for the casino game catalog.
  */
 export interface Game {
@@ -102,4 +181,6 @@ export interface Game {
   simulation?: 'blackjack';
   /** Available simulation rule variants */
   variants?: GameVariant[];
+  /** Structured odds, probability, and risk analysis data */
+  oddsAnalysis?: GameOddsAnalysis;
 }

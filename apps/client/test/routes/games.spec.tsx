@@ -111,6 +111,48 @@ describe('catalog routes', () => {
     ).toBeTruthy();
     expect(router.state.location.pathname).toBe('/games/european-roulette');
     expect(screen.getAllByText(/single-zero wheel/i).length).toBeGreaterThan(0);
+    // Verifies consistent odds analysis rendering:
+    expect(
+      screen.getByRole('heading', { name: /bet types & odds breakdown/i }),
+    ).toBeTruthy();
+    expect(screen.getByText('Straight Up (Single Number)')).toBeTruthy();
+    expect(screen.getByText('35:1')).toBeTruthy();
+    expect(screen.getAllByText('34.08').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("The Gambler's Fallacy")).toBeTruthy();
+  });
+
+  it('renders complete odds analysis details including EV, variance, and fallacy notes', async () => {
+    renderRoute('/games/european-roulette');
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /european roulette/i,
+      }),
+    ).toBeTruthy();
+
+    // Baseline statistical metrics
+    expect(screen.getByText('Theoretical EV')).toBeTruthy();
+    expect(screen.getByText('Statistical variance (σ²)')).toBeTruthy();
+    expect(screen.getByText('Standard deviation (σ)')).toBeTruthy();
+
+    // Bet types and odds breakdown table
+    expect(
+      screen.getByRole('heading', { name: /bet types & odds breakdown/i }),
+    ).toBeTruthy();
+    expect(screen.getByText('Split (2 Numbers)')).toBeTruthy();
+    expect(screen.getByText('17:1')).toBeTruthy();
+    expect(screen.getByText('5.41% (2/37)')).toBeTruthy();
+
+    // Pedagogical fallacy notes
+    expect(
+      screen.getByRole('heading', {
+        name: /pedagogical notes & cognitive fallacies/i,
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByText('The Fallacy of Compensation (Monte Carlo)'),
+    ).toBeTruthy();
   });
 
   it('supports direct deep-dive URLs and an unknown-slug fallback', async () => {

@@ -1,5 +1,12 @@
 import { blackjackVariants, getBlackjackVariant } from './simulation/blackjack';
 import type { Game } from '@/types/game';
+import {
+  europeanRouletteOddsAnalysis,
+  americanRouletteOddsAnalysis,
+  blackjackOddsAnalysis,
+  baccaratOddsAnalysis,
+  crapsOddsAnalysis,
+} from '@/data/mock-odds-analysis';
 
 const s17Variants = blackjackVariants.filter((variant) =>
   variant.id.startsWith('s17'),
@@ -78,6 +85,7 @@ export const games: Game[] = [
       thumbnail: '/assets/games/blackjack/thumbnail.webp',
       hero: '/assets/games/blackjack/hero.webp',
     },
+    oddsAnalysis: blackjackOddsAnalysis,
   },
   {
     id: 'blackjack-6d-h17',
@@ -132,6 +140,7 @@ export const games: Game[] = [
       thumbnail: '/assets/games/blackjack/thumbnail.webp',
       hero: '/assets/games/blackjack/hero.webp',
     },
+    oddsAnalysis: blackjackOddsAnalysis,
   },
   {
     id: 'european-roulette',
@@ -178,6 +187,7 @@ export const games: Game[] = [
       thumbnail: '/assets/games/european-roulette/thumbnail.webp',
       hero: '/assets/games/european-roulette/hero.webp',
     },
+    oddsAnalysis: europeanRouletteOddsAnalysis,
   },
   {
     id: 'jacks-or-better',
@@ -299,6 +309,7 @@ export const games: Game[] = [
       thumbnail: '/assets/games/baccarat/thumbnail.webp',
       hero: '/assets/games/baccarat/hero.webp',
     },
+    oddsAnalysis: baccaratOddsAnalysis,
   },
   {
     id: 'slots-sample-b',
@@ -381,6 +392,7 @@ export const games: Game[] = [
       thumbnail: '/assets/games/american-roulette/thumbnail.webp',
       hero: '/assets/games/american-roulette/hero.webp',
     },
+    oddsAnalysis: americanRouletteOddsAnalysis,
   },
   {
     id: 'deuces-wild',
@@ -464,6 +476,7 @@ export const games: Game[] = [
       thumbnail: '/assets/games/craps/thumbnail.webp',
       hero: '/assets/games/craps/hero.webp',
     },
+    oddsAnalysis: crapsOddsAnalysis,
   },
   {
     id: 'baccarat-player',
@@ -505,6 +518,7 @@ export const games: Game[] = [
       icon: '/assets/games/baccarat/icon.svg',
       thumbnail: '/assets/games/baccarat/thumbnail.webp',
     },
+    oddsAnalysis: baccaratOddsAnalysis,
   },
   {
     id: 'bonus-poker',

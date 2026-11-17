@@ -90,6 +90,68 @@ describe('parseGameAnalysis', () => {
       expect(result.issues.join(' ')).toMatch(/variants\[0\]/i);
     }
   });
+
+  it('accepts a game with valid oddsAnalysis', () => {
+    const result = analyse(validGame);
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.game.oddsAnalysis).toBeDefined();
+      expect(result.game.oddsAnalysis?.betTypes.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('rejects malformed oddsAnalysis records', () => {
+    const invalidVariance = analyse({
+      ...validGame,
+      oddsAnalysis: {
+        ...validGame.oddsAnalysis,
+        variance: -5,
+      },
+    });
+
+    expect(invalidVariance.ok).toBe(false);
+    if (!invalidVariance.ok) {
+      expect(invalidVariance.issues.join(' ')).toMatch(/variance/i);
+    }
+
+    const invalidBets = analyse({
+      ...validGame,
+      oddsAnalysis: {
+        ...validGame.oddsAnalysis,
+        betTypes: [],
+      },
+    });
+
+    expect(invalidBets.ok).toBe(false);
+    if (!invalidBets.ok) {
+      expect(invalidBets.issues.join(' ')).toMatch(/betTypes/i);
+    }
+
+    const invalidProbability = analyse({
+      ...validGame,
+      oddsAnalysis: {
+        ...validGame.oddsAnalysis,
+        betTypes: [
+          {
+            id: 'broken-bet',
+            name: 'Broken Bet',
+            betType: 'Broken Bet',
+            payout: '1:1',
+            probability: 2.5,
+            expectedValue: -0.05,
+            variance: 1,
+            standardDeviation: 1,
+          },
+        ],
+      },
+    });
+
+    expect(invalidProbability.ok).toBe(false);
+    if (!invalidProbability.ok) {
+      expect(invalidProbability.issues.join(' ')).toMatch(/probability/i);
+    }
+  });
 });
 
 describe('gameAnalysisClient', () => {
