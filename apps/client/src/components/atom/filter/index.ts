@@ -1,2 +1,2 @@
-export * from "./pill";
-export * from "./select";
+export * from './pill';
+export * from './select';

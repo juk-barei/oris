@@ -1,23 +1,15 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {
-  RouterProvider,
-  createMemoryHistory,
-  createRouter,
-} from '@tanstack/react-router';
-import { describe, expect, it } from 'vitest';
-import { routeTree } from '@/routeTree.gen';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { gameAnalysisClient } from '@/lib/game-analysis';
+import type { GameAnalysisResponse } from '@/lib/game-analysis';
+import { getGameBySlug } from '@/lib/games';
+import { renderRoute } from '../support/render-route';
 
-function renderRoute(path: string) {
-  const router = createRouter({
-    routeTree,
-    history: createMemoryHistory({ initialEntries: [path] }),
-  });
-
-  render(<RouterProvider router={router} />);
-
-  return router;
-}
+afterEach(() => {
+  vi.restoreAllMocks();
+  window.history.replaceState({}, '', '/');
+});
 
 describe('catalog routes', () => {
   it('renders the catalog with a search bar, filters, and game grid', async () => {
@@ -28,9 +20,7 @@ describe('catalog routes', () => {
     ).toBeTruthy();
     expect(screen.getByText('15 tracked games')).toBeTruthy();
     expect(screen.getByPlaceholderText('Search games...')).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: /all games/i }),
-    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: /all games/i })).toBeTruthy();
     expect(
       screen.getByRole('link', { name: /blackjack \(6d, s17\)/i }),
     ).toBeTruthy();
@@ -58,12 +48,8 @@ describe('catalog routes', () => {
     ).toBeNull();
     expect(router.state.location.pathname).toBe('/games');
 
-    await user.click(
-      screen.getByRole('button', { name: /clear search/i }),
-    );
-    await user.click(
-      screen.getByRole('button', { name: /video poker/i }),
-    );
+    await user.click(screen.getByRole('button', { name: /clear search/i }));
+    await user.click(screen.getByRole('button', { name: /video poker/i }));
 
     expect(
       screen.getByRole('heading', { level: 3, name: /jacks or better/i }),
@@ -188,8 +174,121 @@ describe('catalog routes', () => {
         name: /game not found/i,
       }),
     ).toBeTruthy();
+    expect(screen.getByRole('link', { name: /back to catalog/i })).toBeTruthy();
+  });
+});
+
+describe('game detail analysis states', () => {
+  it('shows a loading state while analysis is pending', async () => {
+    vi.spyOn(gameAnalysisClient, 'get').mockReturnValue(
+      new Promise<GameAnalysisResponse>(() => {}),
+    );
+
+    renderRoute('/games/blackjack-6d-s17');
+
     expect(
-      screen.getByRole('link', { name: /back to catalog/i }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /loading game analysis/i,
+      }),
+    ).toBeTruthy();
+  });
+
+  it('shows an unavailable state when the analysis request fails', async () => {
+    vi.spyOn(gameAnalysisClient, 'get').mockRejectedValue(new Error('offline'));
+
+    renderRoute('/games/european-roulette');
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /game analysis unavailable/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: /try again/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /back to catalog/i })).toBeTruthy();
+  });
+
+  it('shows an unavailable state when the service has no analysis', async () => {
+    vi.spyOn(gameAnalysisClient, 'get').mockResolvedValue({
+      status: 'unavailable',
+    });
+
+    renderRoute('/games/european-roulette');
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /game analysis unavailable/i,
+      }),
+    ).toBeTruthy();
+  });
+
+  it('shows an invalid state instead of rendering malformed analysis', async () => {
+    vi.spyOn(gameAnalysisClient, 'get').mockResolvedValue({
+      status: 'ok',
+      data: { slug: 'european-roulette', name: 'Broken game' },
+    });
+
+    renderRoute('/games/european-roulette');
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /game analysis data is invalid/i,
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole('heading', {
+        level: 1,
+        name: /european roulette/i,
+      }),
+    ).toBeNull();
+  });
+
+  it('retries an unavailable analysis and renders the page when it recovers', async () => {
+    const game = getGameBySlug('european-roulette');
+
+    if (!game) {
+      throw new Error('Expected the European Roulette fixture to exist.');
+    }
+
+    const get = vi.spyOn(gameAnalysisClient, 'get');
+    get.mockResolvedValueOnce({ status: 'unavailable' });
+    get.mockResolvedValueOnce({ status: 'ok', data: game });
+
+    const user = userEvent.setup();
+    renderRoute('/games/european-roulette');
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /game analysis unavailable/i,
+    });
+
+    await user.click(screen.getByRole('button', { name: /try again/i }));
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /european roulette/i,
+      }),
+    ).toBeTruthy();
+  });
+
+  it('supports the dev-only state preview query parameter', async () => {
+    window.history.replaceState(
+      {},
+      '',
+      '/games/european-roulette?state=invalid',
+    );
+
+    renderRoute('/games/european-roulette?state=invalid');
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /game analysis data is invalid/i,
+      }),
     ).toBeTruthy();
   });
 });

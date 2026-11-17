@@ -4,8 +4,10 @@ import { cn } from 'cn';
 import { getTranslation } from '@/i18n';
 import { Button } from '@/components/atom';
 
-export interface SearchBarWithClearProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value'> {
+export interface SearchBarWithClearProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'onChange' | 'value'
+> {
   value: string;
   onChange: (value: string) => void;
   onClear?: () => void;
@@ -14,7 +16,10 @@ export interface SearchBarWithClearProps
   wrapperClassName?: string;
 }
 
-export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWithClearProps>(
+export const SearchBarWithClear = React.forwardRef<
+  HTMLInputElement,
+  SearchBarWithClearProps
+>(
   (
     {
       value,
@@ -28,7 +33,7 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
       wrapperClassName,
       ...props
     },
-    ref
+    ref,
   ) => {
     const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -75,12 +80,16 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
     return (
       <div
         data-slot="search-bar-with-clear"
-        className={cn('relative flex items-center w-full max-w-sm', sizeStyles.wrapper, wrapperClassName)}
+        className={cn(
+          'relative flex items-center w-full max-w-sm',
+          sizeStyles.wrapper,
+          wrapperClassName,
+        )}
       >
         <Search
           className={cn(
             'absolute pointer-events-none text-ink-subtle shrink-0',
-            sizeStyles.icon
+            sizeStyles.icon,
           )}
         />
         <input
@@ -94,7 +103,7 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
           className={cn(
             'w-full rounded-sm border border-line-strong bg-surface text-sm text-ink placeholder:text-ink-subtle outline-none focus:border-action disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-50',
             sizeStyles.input,
-            className
+            className,
           )}
           {...props}
         />
@@ -109,7 +118,7 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
             data-slot="search-bar-clear-button"
             className={cn(
               'absolute flex items-center justify-center rounded-sm text-ink-subtle hover:bg-subtle hover:text-ink-muted',
-              sizeStyles.clearBtn
+              sizeStyles.clearBtn,
             )}
           >
             <X className={sizeStyles.clearIcon} />
@@ -117,7 +126,7 @@ export const SearchBarWithClear = React.forwardRef<HTMLInputElement, SearchBarWi
         )}
       </div>
     );
-  }
+  },
 );
 
 SearchBarWithClear.displayName = 'SearchBarWithClear';

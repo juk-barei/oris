@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from 'cn';
+import { FIELD_LABEL_CLASS } from '@/lib/utils';
 import { FilterPill, type FilterPillActiveVariant } from '@/components/atom';
 
 export interface FilterPillOption {
@@ -10,7 +11,10 @@ export interface FilterPillOption {
   activeVariant?: FilterPillActiveVariant;
 }
 
-export interface FilterPillGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface FilterPillGroupProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'onChange'
+> {
   options: FilterPillOption[];
   value: string;
   onChange: (value: string) => void;
@@ -41,16 +45,21 @@ export const FilterPillGroup: React.FC<FilterPillGroupProps> = ({
         wrap && 'flex-wrap items-start',
         scrollable &&
           'overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
-        className
+        className,
       )}
       {...props}
     >
       {label && (
-        <span className="mr-0.5 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-ink-muted select-none">
+        <span className={cn('mr-0.5 shrink-0 select-none', FIELD_LABEL_CLASS)}>
           {label}
         </span>
       )}
-      <div className={cn('flex items-center gap-1.5', wrap ? 'flex-wrap' : 'shrink-0')}>
+      <div
+        className={cn(
+          'flex items-center gap-1.5',
+          wrap ? 'flex-wrap' : 'shrink-0',
+        )}
+      >
         {options.map((option) => {
           const isSelected = option.value === value;
           const variant = option.activeVariant ?? activeVariant;

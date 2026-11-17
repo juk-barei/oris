@@ -4,7 +4,8 @@ import { Badge, Stat, buttonVariants } from '@/components/atom';
 import { SiteFooter, SiteHeader } from '@/components/molecules/common';
 import { VolatilityBadge } from '@/components/molecules/game';
 import { BlackjackSimulator } from '@/components/organisms/simulation';
-import { formatCount, formatPercent, type Game } from '@/lib/games';
+import { formatCount, formatPercentValue, type Game } from '@/lib/games';
+import { SECTION_LABEL_CLASS } from '@/lib/utils';
 
 export interface GameDetailPageProps {
   game: Game;
@@ -12,9 +13,12 @@ export interface GameDetailPageProps {
 
 export function GameDetailPage({ game }: GameDetailPageProps) {
   const metrics = [
-    { label: 'RTP', value: formatPercent(game.rtp) },
-    { label: 'House edge', value: formatPercent(game.houseEdge) },
-    { label: 'Hit frequency', value: formatPercent(game.hitFrequency) },
+    { label: 'RTP', value: formatPercentValue(game.rtpPercent) },
+    { label: 'House edge', value: formatPercentValue(game.houseEdgePercent) },
+    {
+      label: 'Hit frequency',
+      value: formatPercentValue(game.hitFrequencyPercent),
+    },
     { label: 'Rounds analyzed', value: formatCount(game.rounds) },
   ];
 
@@ -32,16 +36,9 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
         </Link>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <Badge className="font-semibold uppercase tracking-wide">
-            {game.category}
-          </Badge>
+          <Badge className="font-semibold">{game.category}</Badge>
           <VolatilityBadge volatility={game.volatility} />
-          <Badge
-            variant="dashed"
-            className="font-semibold uppercase tracking-wide"
-          >
-            Mock data
-          </Badge>
+          <Badge variant="dashed">Mock data</Badge>
         </div>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
@@ -52,9 +49,7 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
         </p>
 
         <section aria-label="Reference figures" className="mt-8">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Reference figures
-          </h2>
+          <h2 className={SECTION_LABEL_CLASS}>Reference figures</h2>
           <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
             {metrics.map((metric) => (
               <Stat
@@ -90,19 +85,17 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
           ) : (
             <div className="mt-6 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
               <aside className="h-fit rounded-sm border border-line bg-surface p-5">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  Configuration
-                </h2>
+                <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
 
                 <section className="mt-4">
-                  <h2 className="text-sm font-bold tracking-tight">Rule set</h2>
+                  <h2 className="text-base font-bold tracking-tight">Rule set</h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                     {game.ruleSet}
                   </p>
                 </section>
 
                 <section className="mt-6 border-t border-line pt-4">
-                  <h2 className="text-sm font-bold tracking-tight">Sources</h2>
+                  <h2 className="text-base font-bold tracking-tight">Sources</h2>
                   <ul className="mt-2 space-y-2 text-xs text-ink-muted">
                     {game.sources.map((source) => (
                       <li key={source} className="flex items-start gap-2">

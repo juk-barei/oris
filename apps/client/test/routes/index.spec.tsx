@@ -1,58 +1,40 @@
-import { render, screen } from '@testing-library/react'
-import {
-  RouterProvider,
-  createMemoryHistory,
-  createRouter,
-} from '@tanstack/react-router'
-import { describe, expect, it } from 'vitest'
-import { routeTree } from '@/routeTree.gen'
-
-function renderLanding() {
-  const router = createRouter({
-    routeTree,
-    history: createMemoryHistory({ initialEntries: ['/'] }),
-  })
-
-  render(<RouterProvider router={router} />)
-
-  return router
-}
+import { screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { renderRoute } from '../support/render-route';
 
 describe('LandingPage', () => {
-  it('renders the headline and the preview badge', async () => {
-    renderLanding()
+  it('renders the headline and introduction', async () => {
+    renderRoute('/');
 
     expect(
       await screen.findByRole('heading', {
         level: 1,
         name: /see what the math actually says/i,
       }),
-    ).toBeTruthy()
-    expect(
-      screen.getByText('See numbers before you go bankrupt'),
-    ).toBeTruthy()
-  })
+    ).toBeTruthy();
+    expect(screen.getByText(/Oris turns hand histories/i)).toBeTruthy();
+  });
 
   it('renders the sample game table and methodology', async () => {
-    renderLanding()
+    renderRoute('/');
 
-    expect(await screen.findByText('European Roulette')).toBeTruthy()
-    expect(screen.getByText('3,240,118')).toBeTruthy()
+    expect(await screen.findByText('European Roulette')).toBeTruthy();
+    expect(screen.getByText('3,240,118')).toBeTruthy();
     expect(
       screen.getByRole('heading', { name: /how the numbers are built/i }),
-    ).toBeTruthy()
-  })
+    ).toBeTruthy();
+  });
 
   it('links to the game catalog from the landing CTAs', async () => {
-    renderLanding()
+    renderRoute('/');
 
     const links = await screen.findAllByRole('link', {
       name: /explore games/i,
-    })
+    });
 
-    expect(links.length).toBeGreaterThanOrEqual(2)
+    expect(links.length).toBeGreaterThanOrEqual(2);
     for (const link of links) {
-      expect(link.getAttribute('href')).toBe('/games')
+      expect(link.getAttribute('href')).toBe('/games');
     }
-  })
-})
+  });
+});

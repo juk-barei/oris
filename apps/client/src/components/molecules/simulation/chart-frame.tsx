@@ -30,9 +30,7 @@ export function ChartFrame({
       )}
     >
       <figcaption>
-        <h3 className="text-sm font-bold tracking-tight text-ink">
-          {title}
-        </h3>
+        <h3 className="text-sm font-bold tracking-tight text-ink">{title}</h3>
         {description && (
           <p className="mt-1 text-xs leading-relaxed text-ink-muted">
             {description}

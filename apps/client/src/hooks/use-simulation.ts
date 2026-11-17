@@ -66,9 +66,7 @@ export function useSimulation() {
             progress: 0,
             result: null,
             error:
-              error instanceof Error
-                ? error.message
-                : 'The simulation failed.',
+              error instanceof Error ? error.message : 'The simulation failed.',
           });
         }
         return;

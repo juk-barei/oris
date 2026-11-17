@@ -1,9 +1,10 @@
 import { Badge, Stat } from '@/components/atom';
 import type { SimulationResult } from '@/lib/simulation/types';
+import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import {
   formatCurrency,
-  formatRate,
-  formatSignedRate,
+  formatFractionPercent,
+  formatSignedFractionPercent,
 } from '@/lib/simulation/format';
 
 export interface SimulationSummaryProps {
@@ -25,9 +26,7 @@ export function SimulationSummary({
       className="rounded-sm border border-line bg-surface p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Simulation summary
-        </h2>
+        <h2 className={SECTION_LABEL_CLASS}>Simulation summary</h2>
         <div className="flex flex-wrap gap-1.5">
           <Badge variant="outline">{variantLabel}</Badge>
           <Badge variant="outline">{strategyLabel}</Badge>
@@ -58,7 +57,7 @@ export function SimulationSummary({
         />
         <Stat
           label="Ruin probability"
-          value={formatRate(summary.ruinProbability, 1)}
+          value={formatFractionPercent(summary.ruinProbability, 1)}
           className="bg-surface px-4 py-4"
         />
         <Stat
@@ -68,14 +67,14 @@ export function SimulationSummary({
         />
         <Stat
           label="Simulated return"
-          value={formatRate(summary.empiricalRtp)}
-          hint={`theoretical ${formatRate(theoretical.rtp)}`}
+          value={formatFractionPercent(summary.empiricalRtpFraction)}
+          hint={`theoretical ${formatFractionPercent(theoretical.rtpFraction)}`}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label="Net per $1 staked"
-          value={formatSignedRate(summary.meanNetPerUnit)}
-          hint={`theoretical ${formatSignedRate(theoretical.netPerUnit)}`}
+          value={formatSignedFractionPercent(summary.meanNetPerUnit)}
+          hint={`theoretical ${formatSignedFractionPercent(theoretical.netPerUnit)}`}
           className="bg-surface px-4 py-4"
         />
       </dl>

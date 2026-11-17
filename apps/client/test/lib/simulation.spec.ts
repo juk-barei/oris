@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { blackjackVariants } from '@/lib/simulation/blackjack';
 import { runSimulation } from '@/lib/simulation/engine';
 import type { GameVariant, SimulationRequest } from '@/lib/simulation/types';
+import { validateSimulationParams } from '@/lib/simulation/validation';
 
-const baseRequest = (overrides: Partial<SimulationRequest['params']> = {}): SimulationRequest => ({
+const baseRequest = (
+  overrides: Partial<SimulationRequest['params']> = {},
+): SimulationRequest => ({
   variant: blackjackVariants[0],
   params: {
     variantId: blackjackVariants[0].id,
@@ -30,8 +33,8 @@ describe('blackjack outcome calibration', () => {
       );
 
       expect(total).toBeCloseTo(1, 10);
-      expect(rtp * 100).toBeCloseTo(variant.rtp, 8);
-      expect((1 - rtp) * 100).toBeCloseTo(variant.houseEdge, 8);
+      expect(rtp * 100).toBeCloseTo(variant.rtpPercent, 8);
+      expect((1 - rtp) * 100).toBeCloseTo(variant.houseEdgePercent, 8);
     }
   });
 });
@@ -71,9 +74,9 @@ describe('runSimulation', () => {
       id: 'always-loss',
       label: 'Always loss',
       ruleSet: 'Test only',
-      rtp: 0,
-      houseEdge: 100,
-      hitFrequency: 0,
+      rtpPercent: 0,
+      houseEdgePercent: 100,
+      hitFrequencyPercent: 0,
       outcomes: [{ payout: 0, probability: 1, label: 'Loss' }],
     };
 
@@ -93,5 +96,32 @@ describe('runSimulation', () => {
     expect(result.summary.ruinProbability).toBe(1);
     expect(result.summary.meanRoundsPlayed).toBe(3);
     expect(result.summary.meanFinal).toBe(10);
+  });
+
+  it('rejects a base wager larger than the bankroll', () => {
+    expect(() =>
+      runSimulation(baseRequest({ bankroll: 10, baseWager: 20 })),
+    ).toThrow(/base wager cannot exceed/i);
+  });
+});
+
+describe('validateSimulationParams', () => {
+  it('rejects a base wager larger than the bankroll', () => {
+    const errors = validateSimulationParams({
+      ...baseRequest().params,
+      bankroll: 10,
+      baseWager: 20,
+    });
+
+    expect(errors.baseWager).toMatch(/cannot exceed/i);
+  });
+
+  it('rejects a negative seed', () => {
+    const errors = validateSimulationParams({
+      ...baseRequest().params,
+      seed: -1,
+    });
+
+    expect(errors.seed).toMatch(/non-negative/i);
   });
 });

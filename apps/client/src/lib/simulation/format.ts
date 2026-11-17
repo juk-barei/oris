@@ -24,12 +24,12 @@ export function formatCompactNumber(value: number): string {
 }
 
 /** Formats a fraction as a percentage, e.g. 0.9954 -> 99.54%. */
-export function formatRate(value: number, digits = 2): string {
+export function formatFractionPercent(value: number, digits = 2): string {
   return `${(value * 100).toFixed(digits)}%`;
 }
 
 /** Formats a fraction as a signed percentage, e.g. -0.0046 -> -0.46%. */
-export function formatSignedRate(value: number, digits = 2): string {
+export function formatSignedFractionPercent(value: number, digits = 2): string {
   const sign = value > 0 ? '+' : '';
   return `${sign}${(value * 100).toFixed(digits)}%`;
 }

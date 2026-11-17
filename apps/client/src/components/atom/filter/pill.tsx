@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 
-export type FilterPillActiveVariant = 'dark' | 'teal';
+export type FilterPillActiveVariant = 'dark' | 'action';
 
 const filterPillVariants = cva(
   'inline-flex items-center justify-center gap-1.5 rounded-sm border text-xs font-medium cursor-pointer select-none transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:pointer-events-none disabled:opacity-50',
@@ -10,7 +10,7 @@ const filterPillVariants = cva(
     variants: {
       activeVariant: {
         dark: '',
-        teal: '',
+        action: '',
       },
       isActive: {
         true: '',
@@ -27,12 +27,11 @@ const filterPillVariants = cva(
       {
         isActive: true,
         activeVariant: 'dark',
-        className:
-          'bg-ink text-on-action border-ink hover:bg-ink/90',
+        className: 'bg-ink text-on-action border-ink hover:bg-ink/90',
       },
       {
         isActive: true,
-        activeVariant: 'teal',
+        activeVariant: 'action',
         className:
           'bg-action text-on-action border-action hover:bg-action-strong',
       },
@@ -42,11 +41,12 @@ const filterPillVariants = cva(
       isActive: false,
       size: 'default',
     },
-  }
+  },
 );
 
 export interface FilterPillProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>,
+  extends
+    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>,
     VariantProps<typeof filterPillVariants> {
   label: string;
   isActive: boolean;
@@ -82,7 +82,7 @@ export const FilterPill: React.FC<FilterPillProps> = ({
           isActive,
           size,
           className,
-        })
+        }),
       )}
       {...props}
     >
@@ -94,7 +94,7 @@ export const FilterPill: React.FC<FilterPillProps> = ({
             'ml-0.5 px-1.5 py-0.2 rounded-sm font-mono text-[10px] font-semibold',
             isActive
               ? 'bg-surface/20 text-on-action'
-              : 'bg-subtle text-ink-muted'
+              : 'bg-subtle text-ink-muted',
           )}
         >
           {count}

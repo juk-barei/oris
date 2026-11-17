@@ -21,19 +21,53 @@ full `npm run test` before finishing.
 ## Layout
 
 - `apps/client` — React client (`@repo/client`).
+- `apps/client/test` — Vitest tests for lib behavior and rendered routes.
 - `packages/tsconfig`, `packages/eslint-config` — shared presets.
 
 ## Architecture rules
 
-- **No auth or API layer yet.** The app is a static landing page; do not
-  reintroduce sign-in, permissions, or a GraphQL client until the data layer is
-  specified.
-- **Data stays out of components.** When API wiring lands, put request code in
-  `src/lib` and consume it through TanStack Query hooks.
+- **No auth or persistent backend yet.** The catalog and game pages use static
+  data through a frontend analysis adapter; do not add sign-in, permissions, or
+  a GraphQL client until the data layer is specified.
+- **Data stays out of components.** Put request code in `src/lib` and consume it
+  through TanStack Query hooks, as `useGameAnalysis()` does for game detail
+  pages.
+- **Game page states.** Loading, not-found, unavailable, and invalid analysis
+  data are handled by `useGameAnalysis()` and `game-detail-state.tsx`; do not
+  pass unvalidated analysis into `GameDetailPage`.
+- **Simulation validation.** The form and engine share
+  `src/lib/simulation/validation.ts`; do not duplicate those rules.
 - **UI follows the atom → molecule → organism split** under `src/components`.
   Reuse the existing kit before adding a second convention.
 - **i18n.** User-facing strings for shared components live in
   `src/i18n/locales`; keep `en` and `km` in sync.
+
+## Design and UI rules
+
+Read `docs/DESIGN.md` before changing UI. The design is a flat, empirical
+container for data, not a marketing template.
+
+- **One accent, one voice.** Use the action blue for primary controls and
+  active filters. Do not add gradients, glows, blur, decorative shadows, or
+  springy motion.
+- **Semantic colour is for value or state, not category.** Red is for losses and
+  negative expectation; green is for wins; amber is for a real warning. Never
+  use a green/amber/red traffic light for volatility, difficulty, tier, or a
+  neutral risk band. Volatility stays in the ordinary ink/border palette.
+- **Monospace is for data only.** Numbers, chart axes, seeds, and table values
+  use the mono font. UI labels, help text, legal copy, and navigation use the
+  sans font.
+- **Normal case beats label wallpaper.** Use `SECTION_LABEL_CLASS` and
+  `FIELD_LABEL_CLASS` from `src/lib/utils.ts`. Do not add tracked uppercase to
+  every metric, field, or section heading.
+- **No decorative kickers, ordinals, or badge rows.** A badge must represent a
+  real status. Number a sequence only when the order is real.
+- **Reuse the shared kit.** Change `Badge`, `Stat`, `VolatilityBadge`, chart
+  axes, and tokens at the component/token level instead of copying classes into
+  pages.
+- **Scan UI changes.** Run the kill-ai-slop scanner when changing visual code,
+  then triage hits against `docs/DESIGN.md`; data mono and short headlines are
+  intentional exceptions.
 
 ## Conventions
 

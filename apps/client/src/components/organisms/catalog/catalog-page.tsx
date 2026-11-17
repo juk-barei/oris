@@ -1,7 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
+import { SECTION_LABEL_CLASS, FIELD_LABEL_CLASS } from '@/lib/utils';
 import { Badge, Button } from '@/components/atom';
-import { EmptyState, SiteFooter, SiteHeader } from '@/components/molecules/common';
+import {
+  EmptyState,
+  SiteFooter,
+  SiteHeader,
+} from '@/components/molecules/common';
 import {
   FilterPillGroup,
   FilterSelectField,
@@ -55,10 +60,7 @@ export function CatalogPage() {
               figures and rule set.
             </p>
           </div>
-          <Badge
-            variant="outline"
-            className="font-semibold uppercase tracking-wide"
-          >
+          <Badge variant="outline" className="font-semibold">
             {games.length} tracked games
           </Badge>
         </div>
@@ -68,15 +70,13 @@ export function CatalogPage() {
             aria-label="Catalog filters"
             className="h-fit rounded-sm border border-line bg-surface p-4 lg:sticky lg:top-20"
           >
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              Configuration
-            </h2>
+            <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
 
             <div className="mt-4 space-y-5">
               <div>
                 <label
                   htmlFor="catalog-search"
-                  className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
+                  className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}
                 >
                   Search
                 </label>
@@ -90,14 +90,14 @@ export function CatalogPage() {
               </div>
 
               <div>
-                <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                <span className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}>
                   Category
                 </span>
                 <FilterPillGroup
                   options={categoryOptions}
                   value={category}
                   onChange={(value) => setCategory(value as CategoryFilter)}
-                  activeVariant="teal"
+                  activeVariant="action"
                   wrap
                   scrollable={false}
                 />

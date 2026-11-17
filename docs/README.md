@@ -2,11 +2,18 @@
 
 Statistical analysis for casino games. Frontend only, for now.
 
-- **`apps/client`** — React 19, Vite, TanStack Router/Query/Form, Tailwind v4, shadcn-style UI kit.
+- **`apps/client`** — React 19, Vite, TanStack Router/Query, Tailwind v4, shadcn-style UI kit.
 - **`packages/tsconfig`**, **`packages/eslint-config`** — shared TypeScript and ESLint presets.
 
-The only route is `/`, a low-fidelity landing page with mock game statistics.
-No authentication, API client, or database is wired up yet.
+The app has three routes:
+
+- `/` — landing page with sample statistics.
+- `/games` — searchable, filterable game catalog.
+- `/games/$gameSlug` — game detail and Blackjack simulation.
+
+There is no authentication, persistent database, or HTTP API yet. Game
+analysis is served by a frontend adapter over the static catalog in
+`src/lib/game-data.ts`, consumed through `useGameAnalysis()`.
 
 ## Requirements
 
@@ -19,18 +26,18 @@ npm install
 npm run dev
 ```
 
-The client runs at http://localhost:3000.
+The client runs at <http://localhost:3000>.
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Run the client dev server |
-| `npm run build` | Typecheck and build the client |
-| `npm run lint` | Lint the client |
-| `npm run typecheck` | Typecheck the client |
-| `npm run test` | Run the client test suite |
-| `npm run format` | Format the repository with Prettier |
+| Script              | Description                         |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | Run the client dev server           |
+| `npm run build`     | Typecheck and build the client      |
+| `npm run lint`      | Lint the client                     |
+| `npm run typecheck` | Typecheck the client                |
+| `npm run test`      | Run the client test suite           |
+| `npm run format`    | Format the repository with Prettier |
 
 Per-app scripts live in `apps/client/package.json`; target them with
 `npm run <script> -w @repo/client`.
@@ -39,11 +46,13 @@ Per-app scripts live in `apps/client/package.json`; target them with
 
 ```text
 apps/client
-  src/components/{atom,molecules,organisms,ui}  UI kit
-  src/hooks                                    form context
+  src/components/{atom,molecules,organisms}  UI kit and pages
+  src/hooks                                    query and simulation hooks
   src/i18n                                     en/km dictionaries
-  src/lib                                      form helpers, query client, utils
+  src/lib                                      game data, analysis client, simulation
   src/routes                                   TanStack Router file routes
+  src/workers                                  simulation Web Worker
+  test                                         lib and route tests
   src/routeTree.gen.ts                         generated route tree (committed)
   src/styles.css                               Tailwind v4 theme
 packages/tsconfig, packages/eslint-config      shared presets

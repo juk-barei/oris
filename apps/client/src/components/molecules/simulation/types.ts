@@ -1,25 +1,12 @@
-import type { StrategyId } from '@/lib/simulation/types';
+import type { SimulationParams, StrategyId } from '@/lib/simulation/types';
+import type { SimulationValidationErrors } from '@/lib/simulation/validation';
 
-export interface SimulationFormValues {
-  variantId: string;
-  bankroll: number;
-  baseWager: number;
-  rounds: number;
-  players: number;
-  strategy: StrategyId;
-  seed: number;
-}
+export type SimulationFormValues = SimulationParams;
 
 export type SimulationNumberField =
-  | 'bankroll'
-  | 'baseWager'
-  | 'rounds'
-  | 'players'
-  | 'seed';
+  'bankroll' | 'baseWager' | 'rounds' | 'players' | 'seed';
 
-export type SimulationFormErrors = Partial<
-  Record<keyof SimulationFormValues, string>
->;
+export type SimulationFormErrors = SimulationValidationErrors;
 
 export const STRATEGY_OPTIONS: Array<{ value: StrategyId; label: string }> = [
   { value: 'flat', label: 'Flat betting' },

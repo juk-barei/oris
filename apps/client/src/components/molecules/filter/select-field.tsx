@@ -1,6 +1,11 @@
 import * as React from 'react';
 import { cn } from 'cn';
-import { Label, FilterSelect, type FilterSelectOption } from '@/components/atom';
+import { FIELD_LABEL_CLASS } from '@/lib/utils';
+import {
+  Label,
+  FilterSelect,
+  type FilterSelectOption,
+} from '@/components/atom';
 
 export interface FilterSelectFieldProps {
   id?: string;
@@ -39,15 +44,18 @@ export const FilterSelectField: React.FC<FilterSelectFieldProps> = ({
       data-slot="filter-select-field"
       className={cn(
         'flex',
-        orientation === 'vertical' ? 'flex-col gap-1.5' : 'items-center gap-2.5',
-        className
+        orientation === 'vertical'
+          ? 'flex-col gap-1.5'
+          : 'items-center gap-2.5',
+        className,
       )}
     >
       <Label
         htmlFor={selectId}
         className={cn(
-          'text-[10px] font-semibold text-ink-muted uppercase tracking-wider select-none shrink-0',
-          labelClassName
+          'shrink-0 select-none',
+          FIELD_LABEL_CLASS,
+          labelClassName,
         )}
       >
         {label}
