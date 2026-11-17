@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest';
+import { gameAnalysisClient, parseGameAnalysis } from '@/lib/game-analysis';
+import { getGameBySlug, type Game } from '@/lib/games';
+
+function getValidGame(): Game {
+  const game = getGameBySlug('european-roulette');
+
+  if (!game) {
+    throw new Error('Expected the European Roulette fixture to exist.');
+  }
+
+  return game;
+}
+
+const validGame = getValidGame();
+
+function analyse(value: unknown, slug = validGame.slug) {
+  return parseGameAnalysis(value, slug);
+}
+
+describe('parseGameAnalysis', () => {
+  it('accepts a valid game analysis record', () => {
+    const result = analyse(validGame);
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.game.slug).toBe(validGame.slug);
+    }
+  });
+
+  it('rejects a payload with no analysis fields', () => {
+    const result = analyse({});
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('rejects non-finite metrics', () => {
+    const result = analyse({ ...validGame, rtp: Number.NaN });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.join(' ')).toMatch(/rtp/i);
+    }
+  });
+
+  it('rejects unknown category and volatility values', () => {
+    const result = analyse({
+      ...validGame,
+      category: 'Lottery',
+      volatility: 'Extreme',
+    });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.join(' ')).toMatch(/category/i);
+      expect(result.issues.join(' ')).toMatch(/volatility/i);
+    }
+  });
+
+  it('rejects malformed sources', () => {
+    const result = analyse({ ...validGame, sources: ['ok', 42] });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.join(' ')).toMatch(/sources\[1\]/i);
+    }
+  });
+
+  it('rejects a slug that does not match the requested game', () => {
+    const result = parseGameAnalysis(validGame, 'another-game');
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.join(' ')).toMatch(/slug must match/i);
+    }
+  });
+
+  it('rejects malformed simulation variants', () => {
+    const result = analyse({
+      ...validGame,
+      simulation: 'blackjack',
+      variants: [{ id: 'broken' }],
+    });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.join(' ')).toMatch(/variants\[0\]/i);
+    }
+  });
+});
+
+describe('gameAnalysisClient', () => {
+  it('returns the static analysis for a known slug', async () => {
+    const response = await gameAnalysisClient.get(validGame.slug);
+
+    expect(response).toMatchObject({
+      status: 'ok',
+      data: { slug: validGame.slug },
+    });
+  });
+
+  it('returns not-found for an unknown slug', async () => {
+    await expect(gameAnalysisClient.get('not-a-real-game')).resolves.toEqual({
+      status: 'not-found',
+    });
+  });
+});
