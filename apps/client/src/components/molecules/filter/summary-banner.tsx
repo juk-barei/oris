@@ -39,7 +39,7 @@ export const FilterSummaryBanner: React.FC<FilterSummaryBannerProps> = ({
       data-slot="filter-summary-banner"
       className={cn(
         'flex items-center justify-between gap-3 rounded-sm border border-line bg-subtle px-3 py-2 text-xs text-ink-muted',
-        className
+        className,
       )}
       {...props}
     >

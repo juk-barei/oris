@@ -27,8 +27,7 @@ const filterPillVariants = cva(
       {
         isActive: true,
         activeVariant: 'dark',
-        className:
-          'bg-ink text-on-action border-ink hover:bg-ink/90',
+        className: 'bg-ink text-on-action border-ink hover:bg-ink/90',
       },
       {
         isActive: true,
@@ -42,11 +41,12 @@ const filterPillVariants = cva(
       isActive: false,
       size: 'default',
     },
-  }
+  },
 );
 
 export interface FilterPillProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>,
+  extends
+    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>,
     VariantProps<typeof filterPillVariants> {
   label: string;
   isActive: boolean;
@@ -82,7 +82,7 @@ export const FilterPill: React.FC<FilterPillProps> = ({
           isActive,
           size,
           className,
-        })
+        }),
       )}
       {...props}
     >
@@ -94,7 +94,7 @@ export const FilterPill: React.FC<FilterPillProps> = ({
             'ml-0.5 px-1.5 py-0.2 rounded-sm font-mono text-[10px] font-semibold',
             isActive
               ? 'bg-surface/20 text-on-action'
-              : 'bg-subtle text-ink-muted'
+              : 'bg-subtle text-ink-muted',
           )}
         >
           {count}

@@ -50,12 +50,12 @@ The catalog roster was expanded from 9 to **15 games**.
 
 ## Blackjack variants implemented
 
-| Variant ID | Label | RTP | House edge | Blackjack payout |
-| --- | --- | ---: | ---: | ---: |
-| `s17-3to2` | 6D · S17 · 3:2 | 99.54% | 0.46% | 3:2 |
-| `s17-6to5` | 6D · S17 · 6:5 | 98.15% | 1.85% | 6:5 |
-| `h17-3to2` | 6D · H17 · 3:2 | 99.32% | 0.68% | 3:2 |
-| `h17-6to5` | 6D · H17 · 6:5 | 97.93% | 2.07% | 6:5 |
+| Variant ID | Label          |    RTP | House edge | Blackjack payout |
+| ---------- | -------------- | -----: | ---------: | ---------------: |
+| `s17-3to2` | 6D · S17 · 3:2 | 99.54% |      0.46% |              3:2 |
+| `s17-6to5` | 6D · S17 · 6:5 | 98.15% |      1.85% |              6:5 |
+| `h17-3to2` | 6D · H17 · 3:2 | 99.32% |      0.68% |              3:2 |
+| `h17-6to5` | 6D · H17 · 6:5 | 97.93% |      2.07% |              6:5 |
 
 Calibration constants: blackjack probability `0.0475`, push probability
 `0.0848`. Win and loss probabilities are solved from the target RTP and the
@@ -77,7 +77,7 @@ was updated from 14 to 15.
 
 ## Flow
 
-```text
+````text
 /games
   └─ game card
        └─ /games/$gameSlug
@@ -156,3 +156,4 @@ At the time of this update:
 - Replace the calibrated blackjack model with the rule-by-rule engine described
   in `docs/update-rule-engine-future.md` when the backend/data layer exists.
 - Consider persisting runs or sharing them via URL seed.
+````

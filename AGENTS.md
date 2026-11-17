@@ -21,15 +21,22 @@ full `npm run test` before finishing.
 ## Layout
 
 - `apps/client` — React client (`@repo/client`).
+- `apps/client/test` — Vitest tests for lib behavior and rendered routes.
 - `packages/tsconfig`, `packages/eslint-config` — shared presets.
 
 ## Architecture rules
 
-- **No auth or API layer yet.** The app is a static landing page; do not
-  reintroduce sign-in, permissions, or a GraphQL client until the data layer is
-  specified.
-- **Data stays out of components.** When API wiring lands, put request code in
-  `src/lib` and consume it through TanStack Query hooks.
+- **No auth or persistent backend yet.** The catalog and game pages use static
+  data through a frontend analysis adapter; do not add sign-in, permissions, or
+  a GraphQL client until the data layer is specified.
+- **Data stays out of components.** Put request code in `src/lib` and consume it
+  through TanStack Query hooks, as `useGameAnalysis()` does for game detail
+  pages.
+- **Game page states.** Loading, not-found, unavailable, and invalid analysis
+  data are handled by `useGameAnalysis()` and `game-detail-state.tsx`; do not
+  pass unvalidated analysis into `GameDetailPage`.
+- **Simulation validation.** The form and engine share
+  `src/lib/simulation/validation.ts`; do not duplicate those rules.
 - **UI follows the atom → molecule → organism split** under `src/components`.
   Reuse the existing kit before adding a second convention.
 - **i18n.** User-facing strings for shared components live in

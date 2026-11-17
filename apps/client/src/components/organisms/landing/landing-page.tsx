@@ -2,66 +2,42 @@ import { Link } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { Badge, Stat, buttonVariants } from '@/components/atom';
 import { VolatilityBadge } from '@/components/molecules/game';
+import {
+  formatCount,
+  formatPercentValue,
+  games,
+  getGameBySlug,
+} from '@/lib/games';
+
+const landingGames = [
+  { slug: 'blackjack-6d-s17', shortLabel: 'Blackjack' },
+  { slug: 'european-roulette', shortLabel: 'Roulette' },
+  { slug: 'jacks-or-better', shortLabel: 'Jacks or Better' },
+  { slug: 'slots-sample-a', shortLabel: 'Slots A' },
+  { slug: 'baccarat-banker', shortLabel: 'Baccarat' },
+].flatMap(({ slug, shortLabel }) => {
+  const game = getGameBySlug(slug);
+
+  return game ? [{ game, shortLabel }] : [];
+});
 
 const metrics = [
-  { label: 'Games tracked', value: '15', note: 'tables, slots, video poker' },
+  {
+    label: 'Games tracked',
+    value: String(games.length),
+    note: 'tables, slots, video poker',
+  },
   { label: 'Rounds analyzed', value: '12.4M', note: 'sample corpus' },
   { label: 'Median RTP', value: '97.8%', note: 'across tracked titles' },
   { label: 'Data sources', value: '6', note: 'reports, sims, hand logs' },
 ] as const;
 
-const games = [
-  {
-    name: 'Blackjack (6D, S17)',
-    category: 'Table',
-    rtp: '99.54%',
-    edge: '0.46%',
-    volatility: 'Low',
-    rounds: '3,240,118',
-  },
-  {
-    name: 'European Roulette',
-    category: 'Table',
-    rtp: '97.30%',
-    edge: '2.70%',
-    volatility: 'Medium',
-    rounds: '1,984,502',
-  },
-  {
-    name: 'Jacks or Better',
-    category: 'Video poker',
-    rtp: '99.54%',
-    edge: '0.46%',
-    volatility: 'Medium',
-    rounds: '2,110,884',
-  },
-  {
-    name: 'Slots — sample A',
-    category: 'Slot',
-    rtp: '94.12%',
-    edge: '5.88%',
-    volatility: 'High',
-    rounds: '4,050,731',
-  },
-  {
-    name: 'Baccarat (Banker)',
-    category: 'Table',
-    rtp: '98.94%',
-    edge: '1.06%',
-    volatility: 'Low',
-    rounds: '1,020,443',
-  },
-] as const;
+const houseEdgeRows = landingGames.map(({ game, shortLabel }) => ({
+  label: shortLabel,
+  value: game.houseEdgePercent,
+}));
 
-const houseEdge = [
-  { label: 'Blackjack', value: 0.46 },
-  { label: 'Baccarat', value: 1.06 },
-  { label: 'Roulette', value: 2.7 },
-  { label: 'Slots A', value: 5.88 },
-  { label: 'Slots B', value: 8.5 },
-] as const;
-
-const maxEdge = Math.max(...houseEdge.map((row) => row.value));
+const maxEdge = Math.max(...houseEdgeRows.map((row) => row.value));
 
 const approach = [
   {
@@ -93,19 +69,29 @@ export function LandingPage() {
             <span className="text-sm font-bold tracking-tight">Oris</span>
             <Badge
               variant="outline"
-              className="hidden uppercase tracking-wide sm:inline-flex">
-             Dev
+              className="hidden uppercase tracking-wide sm:inline-flex"
+            >
+              Dev
             </Badge>
           </a>
 
-          <nav aria-label="Landing sections" className="hidden items-center gap-6 md:flex">
-            <a href="#overview" className="text-xs text-ink-muted hover:text-ink">
+          <nav
+            aria-label="Landing sections"
+            className="hidden items-center gap-6 md:flex"
+          >
+            <a
+              href="#overview"
+              className="text-xs text-ink-muted hover:text-ink"
+            >
               Overview
             </a>
             <a href="#games" className="text-xs text-ink-muted hover:text-ink">
               Sample games
             </a>
-            <a href="#methodology" className="text-xs text-ink-muted hover:text-ink">
+            <a
+              href="#methodology"
+              className="text-xs text-ink-muted hover:text-ink"
+            >
               Methodology
             </a>
           </nav>
@@ -120,12 +106,13 @@ export function LandingPage() {
       </header>
 
       <main>
-        <section id="overview" className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pt-20">
+        <section
+          id="overview"
+          className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pt-20"
+        >
           <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <Badge
-                className="font-semibold uppercase tracking-wide"
-              >
+              <Badge className="font-semibold uppercase tracking-wide">
                 See numbers before you go bankrupt
               </Badge>
               <h1 className="mt-5 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
@@ -161,15 +148,23 @@ export function LandingPage() {
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
                   House edge by game
                 </p>
-                </div>
+              </div>
 
               <div className="mt-6 space-y-4" aria-hidden="true">
-                {houseEdge.map((row) => (
-                  <div key={row.label} className="grid grid-cols-[76px_1fr_44px] items-center gap-3">
-                    <span className="text-[11px] text-ink-muted">{row.label}</span>
+                {houseEdgeRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="grid grid-cols-[76px_1fr_44px] items-center gap-3"
+                  >
+                    <span className="text-[11px] text-ink-muted">
+                      {row.label}
+                    </span>
                     <span className="h-2.5 overflow-hidden bg-line">
                       <span
-                        className={cn('block h-full', row.value > 5 ? 'bg-negative' : 'bg-action')}
+                        className={cn(
+                          'block h-full',
+                          row.value > 5 ? 'bg-negative' : 'bg-action',
+                        )}
                         style={{ width: `${(row.value / maxEdge) * 100}%` }}
                       />
                     </span>
@@ -189,7 +184,10 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section aria-label="Coverage summary" className="border-y border-line bg-subtle">
+        <section
+          aria-label="Coverage summary"
+          className="border-y border-line bg-subtle"
+        >
           <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-line px-0 md:grid-cols-4">
             {metrics.map((metric) => (
               <Stat
@@ -207,35 +205,68 @@ export function LandingPage() {
         <section id="games" className="mx-auto max-w-6xl px-5 py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight">Sample game report</h2>
+              <h2 className="text-2xl font-bold tracking-tight">
+                Sample game report
+              </h2>
               <p className="mt-1 max-w-2xl text-sm text-ink-muted">
-               We let you run the simulation with real statistics-based result. You can see if you win or lose. No bluff cuz it is math.
+                We let you run the simulation with real statistics-based
+                results. You can see if you win or lose. No bluff cuz it is
+                math.
               </p>
             </div>
           </div>
 
           <div className="mt-6 overflow-x-auto rounded-sm border border-line">
             <table className="w-full min-w-[720px] border-collapse text-left">
-              <caption className="sr-only">Sample casino game statistics</caption>
+              <caption className="sr-only">
+                Sample casino game statistics
+              </caption>
               <thead className="bg-subtle text-[10px] uppercase tracking-wide text-ink-muted">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">Game</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Category</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">RTP</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">House edge</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Volatility</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">Rounds analyzed</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Game
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Category
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-right font-semibold"
+                  >
+                    RTP
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-right font-semibold"
+                  >
+                    House edge
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Volatility
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-right font-semibold"
+                  >
+                    Rounds analyzed
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line text-xs">
-                {games.map((game) => (
-                  <tr key={game.name} className="hover:bg-subtle">
+                {landingGames.map(({ game }) => (
+                  <tr key={game.slug} className="hover:bg-subtle">
                     <th scope="row" className="px-4 py-3 font-medium text-ink">
                       {game.name}
                     </th>
-                    <td className="px-4 py-3 text-ink-muted">{game.category}</td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">{game.rtp}</td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">{game.edge}</td>
+                    <td className="px-4 py-3 text-ink-muted">
+                      {game.category}
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
+                      {formatPercentValue(game.rtpPercent)}
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
+                      {formatPercentValue(game.houseEdgePercent)}
+                    </td>
                     <td className="px-4 py-3">
                       <VolatilityBadge
                         volatility={game.volatility}
@@ -243,19 +274,20 @@ export function LandingPage() {
                       />
                     </td>
                     <td className="px-4 py-3 text-right font-mono tabular-nums text-ink-muted">
-                      {game.rounds}
+                      {formatCount(game.rounds)}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-
         </section>
 
         <section id="methodology" className="border-t border-line bg-subtle">
           <div className="mx-auto max-w-6xl px-5 py-14">
-            <h2 className="text-2xl font-bold tracking-tight">How the numbers are built</h2>
+            <h2 className="text-2xl font-bold tracking-tight">
+              How the numbers are built
+            </h2>
             <p className="mt-1 max-w-2xl text-sm text-ink-muted">
               The reporting layer stays boring on purpose: fixed definitions,
               visible sample sizes, and a trail back to source data.
@@ -271,7 +303,9 @@ export function LandingPage() {
                     {item.step}
                   </p>
                   <h3 className="mt-2 text-sm font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">{item.body}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                    {item.body}
+                  </p>
                 </article>
               ))}
             </div>
@@ -281,9 +315,12 @@ export function LandingPage() {
         <section className="mx-auto max-w-6xl px-5 py-14">
           <div className="rounded-sm bg-action px-6 py-8 text-on-action md:flex md:items-center md:justify-between md:gap-8 md:px-8">
             <div>
-              <h2 className="text-xl font-bold tracking-tight">Start with the numbers.</h2>
+              <h2 className="text-xl font-bold tracking-tight">
+                Start with the numbers.
+              </h2>
               <h3 className="mt-1 max-w-xl text-xs leading-relaxed text-on-action-muted">
-               Before you bet all your savings or sell your family's propeties, see the glimpse of how rigged the system is.
+                Before you bet all your savings or sell your family's
+                properties, see a glimpse of how rigged the system is.
               </h3>
             </div>
             <a
@@ -298,13 +335,20 @@ export function LandingPage() {
 
       <footer className="border-t border-line bg-surface">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 font-mono text-[11px] text-ink-muted md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Oris. Statistical analysis, not gambling advice.</p>
+          <p>
+            © {new Date().getFullYear()} Oris. Statistical analysis, not
+            gambling advice.
+          </p>
           <nav aria-label="Footer" className="flex gap-4">
             <a href="#games" className="hover:text-ink">
               Sample data
             </a>
-            <a href="#overview" className="hover:text-ink">Overview</a>
-            <a href="#methodology" className="hover:text-ink">Methodology</a>
+            <a href="#overview" className="hover:text-ink">
+              Overview
+            </a>
+            <a href="#methodology" className="hover:text-ink">
+              Methodology
+            </a>
           </nav>
         </div>
       </footer>

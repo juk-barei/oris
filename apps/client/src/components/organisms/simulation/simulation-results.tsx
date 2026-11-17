@@ -1,6 +1,7 @@
 import { BarChart3 } from 'lucide-react';
 import { Badge, ProgressBar } from '@/components/atom';
 import { EmptyState } from '@/components/molecules/common';
+import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import {
   ConvergenceChart,
   PedagogicalNote,
@@ -37,9 +38,7 @@ export function SimulationResults({
         aria-label="Simulation progress"
         className="rounded-sm border border-line bg-surface p-5"
       >
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Running simulation
-        </h2>
+        <h2 className={SECTION_LABEL_CLASS}>Running simulation</h2>
         <p className="mt-2 text-xs leading-relaxed text-ink-muted">
           The Monte Carlo loop is running in a Web Worker. The interface stays
           responsive while players are evaluated.
@@ -76,7 +75,9 @@ export function SimulationResults({
   return (
     <div className="space-y-6">
       {stale && (
-        <Badge variant="warning">Parameters changed — run again for fresh results</Badge>
+        <Badge variant="warning">
+          Parameters changed — run again for fresh results
+        </Badge>
       )}
 
       <SimulationSummary

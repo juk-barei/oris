@@ -1,4 +1,6 @@
 import {
+  GAME_CATEGORIES,
+  GAME_VOLATILITIES,
   getGameBySlug,
   type Game,
   type GameCategory,
@@ -52,8 +54,8 @@ export interface GameAnalysisValidationFailure {
 export type GameAnalysisValidation =
   GameAnalysisValidationSuccess | GameAnalysisValidationFailure;
 
-const CATEGORIES: readonly GameCategory[] = ['Table', 'Video poker', 'Slot'];
-const VOLATILITIES: readonly GameVolatility[] = ['Low', 'Medium', 'High'];
+const CATEGORIES = GAME_CATEGORIES;
+const VOLATILITIES = GAME_VOLATILITIES;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -92,15 +94,17 @@ function validateVariant(
   if (!isNonEmptyString(value.ruleSet)) {
     issues.push(`${prefix}.ruleSet must be a non-empty string.`);
   }
-  if (!isPercent(value.rtp)) {
-    issues.push(`${prefix}.rtp must be a percentage between 0 and 100.`);
+  if (!isPercent(value.rtpPercent)) {
+    issues.push(`${prefix}.rtpPercent must be a percentage between 0 and 100.`);
   }
-  if (!isPercent(value.houseEdge)) {
-    issues.push(`${prefix}.houseEdge must be a percentage between 0 and 100.`);
-  }
-  if (!isPercent(value.hitFrequency)) {
+  if (!isPercent(value.houseEdgePercent)) {
     issues.push(
-      `${prefix}.hitFrequency must be a percentage between 0 and 100.`,
+      `${prefix}.houseEdgePercent must be a percentage between 0 and 100.`,
+    );
+  }
+  if (!isPercent(value.hitFrequencyPercent)) {
+    issues.push(
+      `${prefix}.hitFrequencyPercent must be a percentage between 0 and 100.`,
     );
   }
 
@@ -176,14 +180,14 @@ export function parseGameAnalysis(
   if (!VOLATILITIES.includes(value.volatility as GameVolatility)) {
     issues.push('volatility must be Low, Medium, or High.');
   }
-  if (!isPercent(value.rtp)) {
-    issues.push('rtp must be a percentage between 0 and 100.');
+  if (!isPercent(value.rtpPercent)) {
+    issues.push('rtpPercent must be a percentage between 0 and 100.');
   }
-  if (!isPercent(value.houseEdge)) {
-    issues.push('houseEdge must be a percentage between 0 and 100.');
+  if (!isPercent(value.houseEdgePercent)) {
+    issues.push('houseEdgePercent must be a percentage between 0 and 100.');
   }
-  if (!isPercent(value.hitFrequency)) {
-    issues.push('hitFrequency must be a percentage between 0 and 100.');
+  if (!isPercent(value.hitFrequencyPercent)) {
+    issues.push('hitFrequencyPercent must be a percentage between 0 and 100.');
   }
   if (
     !isFiniteNumber(value.rounds) ||

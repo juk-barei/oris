@@ -1,6 +1,13 @@
-import { Button, FilterSelect, Input, Label, ProgressBar } from '@/components/atom';
+import {
+  Button,
+  FilterSelect,
+  Input,
+  Label,
+  ProgressBar,
+} from '@/components/atom';
 import type { GameVariant } from '@/lib/simulation/types';
 import type { SimulationStatus } from '@/hooks/use-simulation';
+import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import {
   STRATEGY_OPTIONS,
   type SimulationFormErrors,
@@ -68,7 +75,11 @@ function NumberField({
         className="font-mono"
       />
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-1 text-[11px] text-negative">
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="mt-1 text-[11px] text-negative"
+        >
           {error}
         </p>
       ) : (
@@ -101,12 +112,10 @@ export function SimulationConfigPanel({
     >
       <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Simulation configuration
-          </h2>
+          <h2 className={SECTION_LABEL_CLASS}>Simulation configuration</h2>
           <p className="mt-1 font-mono text-[10px] text-ink-muted">
-            {selectedVariant.rtp.toFixed(2)}% published RTP ·{' '}
-            {selectedVariant.houseEdge.toFixed(2)}% house edge
+            {selectedVariant.rtpPercent.toFixed(2)}% published RTP ·{' '}
+            {selectedVariant.houseEdgePercent.toFixed(2)}% house edge
           </p>
         </div>
       </div>
@@ -230,18 +239,14 @@ export function SimulationConfigPanel({
       </div>
 
       <div className="mt-6 border-t border-line pt-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Rule set
-        </h3>
+        <h3 className={SECTION_LABEL_CLASS}>Rule set</h3>
         <p className="mt-2 text-xs leading-relaxed text-ink-muted">
           {selectedVariant.ruleSet}
         </p>
       </div>
 
       <div className="mt-5 border-t border-line pt-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Sources
-        </h3>
+        <h3 className={SECTION_LABEL_CLASS}>Sources</h3>
         <ul className="mt-2 space-y-2 text-xs text-ink-muted">
           {sources.map((source) => (
             <li key={source} className="flex items-start gap-2">

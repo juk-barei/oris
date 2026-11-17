@@ -1,14 +1,5 @@
-import { Badge, type BadgeProps } from '@/components/atom';
+import { Badge } from '@/components/atom';
 import type { GameVolatility } from '@/lib/games';
-
-const toneByVolatility: Record<
-  GameVolatility,
-  NonNullable<BadgeProps['variant']>
-> = {
-  Low: 'success',
-  Medium: 'warning',
-  High: 'danger',
-};
 
 export interface VolatilityBadgeProps {
   volatility: GameVolatility;
@@ -16,13 +7,17 @@ export interface VolatilityBadgeProps {
   className?: string;
 }
 
+/**
+ * Volatility is a neutral risk band, not a good/bad state. Keep it in the
+ * ordinary border/ink palette; the word carries the meaning.
+ */
 export function VolatilityBadge({
   volatility,
   showLabel = true,
   className,
 }: VolatilityBadgeProps) {
   return (
-    <Badge variant={toneByVolatility[volatility]} className={className}>
+    <Badge variant="outline" className={className}>
       {volatility}
       {showLabel ? ' volatility' : null}
     </Badge>

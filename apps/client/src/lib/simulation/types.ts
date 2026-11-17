@@ -12,11 +12,11 @@ export interface GameVariant {
   label: string;
   ruleSet: string;
   /** Percentage, e.g. 99.54. */
-  rtp: number;
+  rtpPercent: number;
   /** Percentage, e.g. 0.46. */
-  houseEdge: number;
+  houseEdgePercent: number;
   /** Percentage of rounds that return more than the stake. */
-  hitFrequency: number;
+  hitFrequencyPercent: number;
   outcomes: Outcome[];
 }
 
@@ -43,9 +43,9 @@ export interface HistogramBin {
 
 export interface SimulationTheoretical {
   /** Fraction, e.g. 0.9954. */
-  rtp: number;
-  houseEdge: number;
-  hitFrequency: number;
+  rtpFraction: number;
+  houseEdgeFraction: number;
+  hitFrequencyFraction: number;
   /** Expected net return per 1 unit staked, e.g. -0.0046. */
   netPerUnit: number;
   variance: number;
@@ -59,7 +59,7 @@ export interface SimulationSummary {
   ruinProbability: number;
   meanRoundsPlayed: number;
   /** Fraction, e.g. 0.994. */
-  empiricalRtp: number;
+  empiricalRtpFraction: number;
   /** Net return per 1 unit staked, e.g. -0.006. */
   meanNetPerUnit: number;
   totalStaked: number;

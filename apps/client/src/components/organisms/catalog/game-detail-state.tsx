@@ -50,6 +50,33 @@ function GameStateActions({ onRetry }: { onRetry?: () => void }) {
   );
 }
 
+interface GameStatePanelProps {
+  icon: ReactNode;
+  title: string;
+  description: ReactNode;
+  onRetry?: () => void;
+}
+
+function GameStatePanel({
+  icon,
+  title,
+  description,
+  onRetry,
+}: GameStatePanelProps) {
+  return (
+    <GamePageShell>
+      <EmptyState
+        className="w-full max-w-md px-6 py-12"
+        headingLevel={1}
+        icon={icon}
+        title={title}
+        description={description}
+        action={<GameStateActions onRetry={onRetry} />}
+      />
+    </GamePageShell>
+  );
+}
+
 export function GameDetailLoading() {
   return (
     <GamePageShell>
@@ -73,19 +100,15 @@ export function GameDetailUnavailable({
   onRetry,
 }: GameDetailUnavailableProps) {
   return (
-    <GamePageShell>
-      <EmptyState
-        className="w-full max-w-md px-6 py-12"
-        headingLevel={1}
-        icon={<WifiOff aria-hidden="true" className="h-5 w-5" />}
-        title="Game analysis unavailable"
-        description={
-          message ??
-          'No analysis is available for this game yet. It may still be processing, or the data service may be temporarily unavailable.'
-        }
-        action={<GameStateActions onRetry={onRetry} />}
-      />
-    </GamePageShell>
+    <GameStatePanel
+      icon={<WifiOff aria-hidden="true" className="h-5 w-5" />}
+      title="Game analysis unavailable"
+      description={
+        message ??
+        'No analysis is available for this game yet. It may still be processing, or the data service may be temporarily unavailable.'
+      }
+      onRetry={onRetry}
+    />
   );
 }
 
@@ -95,16 +118,12 @@ export interface GameDetailInvalidProps {
 
 export function GameDetailInvalid({ onRetry }: GameDetailInvalidProps) {
   return (
-    <GamePageShell>
-      <EmptyState
-        className="w-full max-w-md px-6 py-12"
-        headingLevel={1}
-        icon={<TriangleAlert aria-hidden="true" className="h-5 w-5" />}
-        title="Game analysis data is invalid"
-        description="The analysis returned for this game is incomplete or malformed, so the page stopped before showing unreliable figures. Retry, or return to the catalog."
-        action={<GameStateActions onRetry={onRetry} />}
-      />
-    </GamePageShell>
+    <GameStatePanel
+      icon={<TriangleAlert aria-hidden="true" className="h-5 w-5" />}
+      title="Game analysis data is invalid"
+      description="The analysis returned for this game is incomplete or malformed, so the page stopped before showing unreliable figures. Retry, or return to the catalog."
+      onRetry={onRetry}
+    />
   );
 }
 
@@ -114,30 +133,21 @@ export interface GameDetailNotFoundProps {
 
 export function GameDetailNotFound({ slug }: GameDetailNotFoundProps) {
   return (
-    <GamePageShell>
-      <EmptyState
-        className="w-full max-w-md px-6 py-12"
-        headingLevel={1}
-        icon={<Search aria-hidden="true" className="h-5 w-5" />}
-        title="Game not found"
-        description={`No catalog entry exists for “${slug}”. It may have been renamed or removed from the mock data set.`}
-        action={<GameStateActions />}
-      />
-    </GamePageShell>
+    <GameStatePanel
+      icon={<Search aria-hidden="true" className="h-5 w-5" />}
+      title="Game not found"
+      description={`No catalog entry exists for “${slug}”. It may have been renamed or removed from the mock data set.`}
+    />
   );
 }
 
 export function GameDetailError({ reset }: ErrorComponentProps) {
   return (
-    <GamePageShell>
-      <EmptyState
-        className="w-full max-w-md px-6 py-12"
-        headingLevel={1}
-        icon={<TriangleAlert aria-hidden="true" className="h-5 w-5" />}
-        title="This game page could not be displayed"
-        description="An unexpected error stopped this page from rendering. Retry, or return to the catalog."
-        action={<GameStateActions onRetry={reset} />}
-      />
-    </GamePageShell>
+    <GameStatePanel
+      icon={<TriangleAlert aria-hidden="true" className="h-5 w-5" />}
+      title="This game page could not be displayed"
+      description="An unexpected error stopped this page from rendering. Retry, or return to the catalog."
+      onRetry={reset}
+    />
   );
 }

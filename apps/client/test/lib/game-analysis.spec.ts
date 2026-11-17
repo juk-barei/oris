@@ -38,7 +38,7 @@ describe('parseGameAnalysis', () => {
   });
 
   it('rejects non-finite metrics', () => {
-    const result = analyse({ ...validGame, rtp: Number.NaN });
+    const result = analyse({ ...validGame, rtpPercent: Number.NaN });
 
     expect(result.ok).toBe(false);
     if (!result.ok) {

@@ -1,37 +1,14 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import {
-  RouterProvider,
-  createMemoryHistory,
-  createRouter,
-} from '@tanstack/react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { gameAnalysisClient } from '@/lib/game-analysis';
 import type { GameAnalysisResponse } from '@/lib/game-analysis';
 import { getGameBySlug } from '@/lib/games';
-import { routeTree } from '@/routeTree.gen';
-
-function renderRoute(path: string) {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
-  const router = createRouter({
-    routeTree,
-    history: createMemoryHistory({ initialEntries: [path] }),
-  });
-
-  render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  );
-
-  return router;
-}
+import { renderRoute } from '../support/render-route';
 
 afterEach(() => {
   vi.restoreAllMocks();
+  window.history.replaceState({}, '', '/');
 });
 
 describe('catalog routes', () => {
@@ -43,9 +20,7 @@ describe('catalog routes', () => {
     ).toBeTruthy();
     expect(screen.getByText('15 tracked games')).toBeTruthy();
     expect(screen.getByPlaceholderText('Search games...')).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: /all games/i }),
-    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: /all games/i })).toBeTruthy();
     expect(
       screen.getByRole('link', { name: /blackjack \(6d, s17\)/i }),
     ).toBeTruthy();
@@ -73,12 +48,8 @@ describe('catalog routes', () => {
     ).toBeNull();
     expect(router.state.location.pathname).toBe('/games');
 
-    await user.click(
-      screen.getByRole('button', { name: /clear search/i }),
-    );
-    await user.click(
-      screen.getByRole('button', { name: /video poker/i }),
-    );
+    await user.click(screen.getByRole('button', { name: /clear search/i }));
+    await user.click(screen.getByRole('button', { name: /video poker/i }));
 
     expect(
       screen.getByRole('heading', { level: 3, name: /jacks or better/i }),
@@ -288,6 +259,23 @@ describe('game detail analysis states', () => {
       await screen.findByRole('heading', {
         level: 1,
         name: /european roulette/i,
+      }),
+    ).toBeTruthy();
+  });
+
+  it('supports the dev-only state preview query parameter', async () => {
+    window.history.replaceState(
+      {},
+      '',
+      '/games/european-roulette?state=invalid',
+    );
+
+    renderRoute('/games/european-roulette?state=invalid');
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /game analysis data is invalid/i,
       }),
     ).toBeTruthy();
   });

@@ -18,22 +18,24 @@ const HISTOGRAM_BINS = 40;
 const FIBONACCI_MAX_INDEX = 40;
 
 function theoreticalFromOutcomes(variant: GameVariant): SimulationTheoretical {
-  let rtp = 0;
+  let rtpFraction = 0;
   let secondMoment = 0;
-  let hitFrequency = 0;
+  let hitFrequencyFraction = 0;
 
   for (const outcome of variant.outcomes) {
-    rtp += outcome.probability * outcome.payout;
+    rtpFraction += outcome.probability * outcome.payout;
     secondMoment += outcome.probability * outcome.payout * outcome.payout;
-    if (outcome.payout > 1) hitFrequency += outcome.probability;
+    if (outcome.payout > 1) {
+      hitFrequencyFraction += outcome.probability;
+    }
   }
 
   return {
-    rtp,
-    houseEdge: 1 - rtp,
-    hitFrequency,
-    netPerUnit: rtp - 1,
-    variance: secondMoment - rtp * rtp,
+    rtpFraction,
+    houseEdgeFraction: 1 - rtpFraction,
+    hitFrequencyFraction,
+    netPerUnit: rtpFraction - 1,
+    variance: secondMoment - rtpFraction * rtpFraction,
   };
 }
 
@@ -71,6 +73,8 @@ function samplePayout(
 
   return outcomes[low].payout;
 }
+
+import { validateSimulationParams } from './validation';
 
 function fibonacci(index: number): number {
   let previous = 1;
@@ -122,23 +126,11 @@ function nextWager(
 }
 
 function validateParams(params: SimulationParams): void {
-  if (!Number.isInteger(params.players) || params.players < 1) {
-    throw new Error('Players must be a positive whole number.');
-  }
-  if (params.players > 50_000) {
-    throw new Error('Players cannot exceed 50,000.');
-  }
-  if (!Number.isInteger(params.rounds) || params.rounds < 1) {
-    throw new Error('Rounds must be a positive whole number.');
-  }
-  if (params.rounds > 5_000) {
-    throw new Error('Rounds cannot exceed 5,000.');
-  }
-  if (!Number.isFinite(params.bankroll) || params.bankroll <= 0) {
-    throw new Error('Starting bankroll must be greater than zero.');
-  }
-  if (!Number.isFinite(params.baseWager) || params.baseWager <= 0) {
-    throw new Error('Base wager must be greater than zero.');
+  const errors = validateSimulationParams(params);
+  const firstError = Object.values(errors)[0];
+
+  if (firstError) {
+    throw new Error(firstError);
   }
 }
 
@@ -176,13 +168,14 @@ function buildSummary(
 
   return {
     meanFinal:
-      terminalWealth.reduce((sum, value) => sum + value, 0) / terminalWealth.length,
+      terminalWealth.reduce((sum, value) => sum + value, 0) /
+      terminalWealth.length,
     medianFinal: quantileFromSorted(sorted, 0.5),
     p10Final: quantileFromSorted(sorted, 0.1),
     p90Final: quantileFromSorted(sorted, 0.9),
     ruinProbability: ruinedPlayers / players,
     meanRoundsPlayed: roundsPlayedTotal / players,
-    empiricalRtp: totalStaked > 0 ? 1 + meanNetPerUnit : 0,
+    empiricalRtpFraction: totalStaked > 0 ? 1 + meanNetPerUnit : 0,
     meanNetPerUnit,
     totalStaked,
   };
@@ -228,7 +221,9 @@ export function runSimulation(
     typeof performance !== 'undefined' ? performance.now() : Date.now();
 
   for (let player = 0; player < players; player += 1) {
-    const sampled = sampleCursor < sampleIndices.length && player === sampleIndices[sampleCursor];
+    const sampled =
+      sampleCursor < sampleIndices.length &&
+      player === sampleIndices[sampleCursor];
     const path = sampled ? sampledWealths[sampleCursor] : null;
 
     let currentBankroll = bankroll;
@@ -296,7 +291,7 @@ export function runSimulation(
     convergence[round] =
       cumulativeStake > 0
         ? cumulativeNet / cumulativeStake
-        : convergence[round - 1] ?? 0;
+        : (convergence[round - 1] ?? 0);
   }
 
   const displayStep = Math.max(

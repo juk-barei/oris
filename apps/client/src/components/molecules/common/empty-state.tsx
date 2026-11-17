@@ -1,8 +1,10 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from 'cn';
 
-export interface EmptyStateProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface EmptyStateProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'title'
+> {
   icon?: ReactNode;
   title: ReactNode;
   description?: ReactNode;

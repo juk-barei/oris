@@ -5,7 +5,7 @@ interface BlackjackVariantInput {
   label: string;
   ruleSet: string;
   /** Target RTP as a fraction, e.g. 0.9954. */
-  rtp: number;
+  rtpFraction: number;
   /** Total return on a natural blackjack, e.g. 2.5 for 3:2. */
   blackjackPayout: number;
 }
@@ -17,11 +17,12 @@ function buildVariant({
   id,
   label,
   ruleSet,
-  rtp,
+  rtpFraction,
   blackjackPayout,
 }: BlackjackVariantInput): GameVariant {
   const winProbability =
-    (rtp - BLACKJACK_PROBABILITY * blackjackPayout - PUSH_PROBABILITY) / 2;
+    (rtpFraction - BLACKJACK_PROBABILITY * blackjackPayout - PUSH_PROBABILITY) /
+    2;
   const lossProbability =
     1 - BLACKJACK_PROBABILITY - PUSH_PROBABILITY - winProbability;
 
@@ -40,9 +41,9 @@ function buildVariant({
     id,
     label,
     ruleSet,
-    rtp: rtp * 100,
-    houseEdge: (1 - rtp) * 100,
-    hitFrequency: (BLACKJACK_PROBABILITY + winProbability) * 100,
+    rtpPercent: rtpFraction * 100,
+    houseEdgePercent: (1 - rtpFraction) * 100,
+    hitFrequencyPercent: (BLACKJACK_PROBABILITY + winProbability) * 100,
     outcomes,
   };
 }
@@ -58,7 +59,7 @@ export const blackjackVariants: GameVariant[] = [
     label: '6D · S17 · 3:2',
     ruleSet:
       '6 decks · dealer stands on soft 17 · double after split · no surrender',
-    rtp: 0.9954,
+    rtpFraction: 0.9954,
     blackjackPayout: 2.5,
   }),
   buildVariant({
@@ -66,7 +67,7 @@ export const blackjackVariants: GameVariant[] = [
     label: '6D · S17 · 6:5',
     ruleSet:
       '6 decks · dealer stands on soft 17 · 6:5 blackjack payout · double after split',
-    rtp: 0.9815,
+    rtpFraction: 0.9815,
     blackjackPayout: 2.2,
   }),
   buildVariant({
@@ -74,7 +75,7 @@ export const blackjackVariants: GameVariant[] = [
     label: '6D · H17 · 3:2',
     ruleSet:
       '6 decks · dealer hits soft 17 · double after split · no surrender',
-    rtp: 0.9932,
+    rtpFraction: 0.9932,
     blackjackPayout: 2.5,
   }),
   buildVariant({
@@ -82,7 +83,7 @@ export const blackjackVariants: GameVariant[] = [
     label: '6D · H17 · 6:5',
     ruleSet:
       '6 decks · dealer hits soft 17 · 6:5 blackjack payout · double after split',
-    rtp: 0.9793,
+    rtpFraction: 0.9793,
     blackjackPayout: 2.2,
   }),
 ];

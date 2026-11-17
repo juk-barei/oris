@@ -3,10 +3,11 @@
 - **Status:** Implemented — needs review
 - **Owner:** current implementation
 - **Created:** 2026-11-17T02:51:22Z (2026-11-17 09:51 +07)
-- **Last updated:** 2026-11-17T02:53:38Z (2026-11-17 09:53 +07)
+- **Last updated:** 2026-11-17T03:27:49Z (2026-11-17 10:27 +07)
 - **Related spec:** `Features_specification.md`
 - **Related design:** `DESIGN.md`
 - **Related:** `update-blackjack-simulation.md`
+- **Manual checks:** `manual-testing.md`
 
 > Collaboration note: if you change the game detail data flow or add a real
 > analysis endpoint, update this file. Mark the status as `Done` when reviewed,
@@ -44,15 +45,31 @@ This is a **frontend-only** change. There is no backend or HTTP endpoint yet.
 
 ```ts
 type GameAnalysisResponse =
-  | { status: "ok"; data: unknown }
-  | { status: "not-found" }
-  | { status: "unavailable" };
+  | { status: 'ok'; data: unknown }
+  | { status: 'not-found' }
+  | { status: 'unavailable' };
 ```
 
 `not-found` means the slug does not exist. `unavailable` means the game exists
 but its analysis could not be loaded (empty payload, service unavailable, or a
 failed request). Invalid data is detected by `parseGameAnalysis()` before it
 reaches the page.
+
+## Development preview
+
+To inspect the fallback UI without a backend, run `npm run dev` and add a
+`state` query parameter:
+
+```text
+/games/european-roulette?state=loading
+/games/european-roulette?state=unavailable
+/games/european-roulette?state=invalid
+/games/european-roulette?state=not-found
+```
+
+This override is handled by `getGameAnalysisPreviewStatus()` in
+`src/hooks/use-game-analysis.ts`. It is ignored when the build mode is
+`production`, and normal query behaviour resumes when the parameter is removed.
 
 ## Major decisions
 
@@ -142,12 +159,13 @@ Completed on 2026-11-17:
 
 - `npm run typecheck` — pass
 - `npm run lint` — pass
-- `npm run test` — pass (28 tests, 4 files)
+- `npm run test` — pass (29 tests, 4 files)
 - `npm run build` — pass
 
 State coverage was added to `test/routes/games.spec.tsx`: pending/loading,
-request failure, service `unavailable` response, invalid payload, and retry
-recovery. Validator coverage was added to `test/lib/game-analysis.spec.ts`.
+request failure, service `unavailable` response, invalid payload, retry
+recovery, and the dev-only preview parameter. Validator coverage was added to
+`test/lib/game-analysis.spec.ts`.
 
 ## Follow-ups
 

@@ -26,33 +26,33 @@ palette hex values.
 
 ## Semantic utilities
 
-| Token | Tailwind examples | Use |
-| --- | --- | --- |
-| `--canvas` | `bg-canvas` | Page background |
-| `--surface` | `bg-surface` | Cards, panels, headers |
-| `--subtle` | `bg-subtle` | Muted panel and table-header fills |
-| `--ink` | `text-ink`, `bg-ink`, `border-ink` | Primary text and high-contrast chips |
-| `--ink-muted` | `text-ink-muted`, `fill-ink-muted` | Secondary text and chart labels |
-| `--ink-subtle` | `text-ink-subtle` | Placeholder / tertiary text |
-| `--line` | `border-line`, `bg-line`, `divide-line` | Default 1px borders and grid gaps |
-| `--line-strong` | `border-line-strong` | Stronger borders and inputs |
-| `--action` | `bg-action`, `text-action`, `border-action` | Primary buttons and links |
-| `--action-strong` | `bg-action-strong`, `text-action-strong` | Primary hover/pressed |
-| `--action-soft` | `bg-action-soft` | Selected / soft primary surface |
-| `--action-soft-strong` | `bg-action-soft-strong` | Stronger selected surface |
-| `--action-line` | `border-action-line` | Primary-tinted borders |
-| `--on-action` | `text-on-action`, `bg-on-action/20` | Text/icons on action fills |
-| `--on-action-muted` | `text-on-action-muted` | Secondary text on action fills |
-| `--positive` | `text-positive`, `bg-positive` | Success / win |
-| `--positive-soft` | `bg-positive-soft` | Success background |
-| `--positive-line` | `border-positive-line` | Success border |
-| `--warning` | `text-warning` | Warning state |
-| `--warning-soft` | `bg-warning-soft` | Warning background |
-| `--warning-line` | `border-warning-line` | Warning border |
-| `--negative` | `text-negative`, `bg-negative` | Loss / error / ruin |
-| `--negative-soft` | `bg-negative-soft` | Loss background |
-| `--negative-line` | `border-negative-line` | Loss border |
-| `--chart-*` | SVG `var(--chart-primary)` | Simulation charts |
+| Token                  | Tailwind examples                           | Use                                  |
+| ---------------------- | ------------------------------------------- | ------------------------------------ |
+| `--canvas`             | `bg-canvas`                                 | Page background                      |
+| `--surface`            | `bg-surface`                                | Cards, panels, headers               |
+| `--subtle`             | `bg-subtle`                                 | Muted panel and table-header fills   |
+| `--ink`                | `text-ink`, `bg-ink`, `border-ink`          | Primary text and high-contrast chips |
+| `--ink-muted`          | `text-ink-muted`, `fill-ink-muted`          | Secondary text and chart labels      |
+| `--ink-subtle`         | `text-ink-subtle`                           | Placeholder / tertiary text          |
+| `--line`               | `border-line`, `bg-line`, `divide-line`     | Default 1px borders and grid gaps    |
+| `--line-strong`        | `border-line-strong`                        | Stronger borders and inputs          |
+| `--action`             | `bg-action`, `text-action`, `border-action` | Primary buttons and links            |
+| `--action-strong`      | `bg-action-strong`, `text-action-strong`    | Primary hover/pressed                |
+| `--action-soft`        | `bg-action-soft`                            | Selected / soft primary surface      |
+| `--action-soft-strong` | `bg-action-soft-strong`                     | Stronger selected surface            |
+| `--action-line`        | `border-action-line`                        | Primary-tinted borders               |
+| `--on-action`          | `text-on-action`, `bg-on-action/20`         | Text/icons on action fills           |
+| `--on-action-muted`    | `text-on-action-muted`                      | Secondary text on action fills       |
+| `--positive`           | `text-positive`, `bg-positive`              | Success / win                        |
+| `--positive-soft`      | `bg-positive-soft`                          | Success background                   |
+| `--positive-line`      | `border-positive-line`                      | Success border                       |
+| `--warning`            | `text-warning`                              | Warning state                        |
+| `--warning-soft`       | `bg-warning-soft`                           | Warning background                   |
+| `--warning-line`       | `border-warning-line`                       | Warning border                       |
+| `--negative`           | `text-negative`, `bg-negative`              | Loss / error / ruin                  |
+| `--negative-soft`      | `bg-negative-soft`                          | Loss background                      |
+| `--negative-line`      | `border-negative-line`                      | Loss border                          |
+| `--chart-*`            | SVG `var(--chart-primary)`                  | Simulation charts                    |
 
 ## How to try a new palette
 
@@ -86,13 +86,9 @@ a light colour scheme via `color-scheme: light`.
   `bg-surface`, `bg-canvas`, `bg-subtle`, `text-ink`, `text-ink-muted`,
   `border-line`, `bg-action`, `text-positive`, `text-negative`, etc.
 - Simulation chart colours now use `var(--chart-*)` instead of hex constants.
-- Migrated unused form components (`numeric-keypad`, `photo-upload`,
-  `input-with-icon`, `unsaved-changes-modal`) as well so future use inherits the
-  theme.
 
-Generated `components/ui/*` primitives still use shadcn token names
-(`bg-popover`, `text-muted-foreground`, …), but those names are now aliases of
-the same semantic variables.
+Unused form and shadcn primitives were removed in the later maintainability
+cleanup. The token aliases remain available for any future generated component.
 
 ## Verification
 

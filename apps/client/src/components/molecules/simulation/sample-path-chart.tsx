@@ -1,5 +1,9 @@
 import type { SimulationResult } from '@/lib/simulation/types';
-import { formatCompactCurrency, formatCompactNumber } from '@/lib/simulation/format';
+import {
+  formatCompactCurrency,
+  formatCompactNumber,
+} from '@/lib/simulation/format';
+import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
 import {
   buildLinePath,
@@ -25,23 +29,24 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
   );
 
   const x = (round: number) =>
-    scaleLinear(round, [0, lastRound], [
-      CHART_PADDING.left,
-      CHART_WIDTH - CHART_PADDING.right,
-    ]);
+    scaleLinear(
+      round,
+      [0, lastRound],
+      [CHART_PADDING.left, CHART_WIDTH - CHART_PADDING.right],
+    );
   const y = (wealth: number) =>
-    scaleLinear(wealth, [0, maxWealth], [
-      CHART_HEIGHT - CHART_PADDING.bottom,
-      CHART_PADDING.top,
-    ]);
+    scaleLinear(
+      wealth,
+      [0, maxWealth],
+      [CHART_HEIGHT - CHART_PADDING.bottom, CHART_PADDING.top],
+    );
 
   const bandPath = [
     ...p10.map(
-      (value, index) => `${index === 0 ? 'M' : 'L'}${x(rounds[index])},${y(value)}`,
+      (value, index) =>
+        `${index === 0 ? 'M' : 'L'}${x(rounds[index])},${y(value)}`,
     ),
-    ...p90
-      .map((value, index) => `L${x(rounds[index])},${y(value)}`)
-      .reverse(),
+    ...p90.map((value, index) => `L${x(rounds[index])},${y(value)}`).reverse(),
     'Z',
   ].join(' ');
 
@@ -65,40 +70,15 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
         className="h-auto w-full"
       >
         <title>Simulated bankroll paths over time</title>
-        {yTicks.map((tick) => (
-          <g key={`y-${tick}`}>
-            <line
-              x1={CHART_PADDING.left}
-              x2={CHART_WIDTH - CHART_PADDING.right}
-              y1={y(tick)}
-              y2={y(tick)}
-              stroke={CHART_COLORS.grid}
-              strokeWidth={1}
-            />
-            <text
-              x={CHART_PADDING.left - 8}
-              y={y(tick) + 3}
-              textAnchor="end"
-              className="fill-ink-muted font-mono"
-              fontSize={12}
-            >
-              {formatCompactCurrency(tick)}
-            </text>
-          </g>
-        ))}
-
-        {xTicks.map((tick) => (
-          <text
-            key={`x-${tick}`}
-            x={x(tick)}
-            y={CHART_HEIGHT - 12}
-            textAnchor="middle"
-            className="fill-ink-muted font-mono"
-            fontSize={12}
-          >
-            {formatCompactNumber(tick)}
-          </text>
-        ))}
+        <ChartAxes
+          xTicks={xTicks}
+          yTicks={yTicks}
+          xForTick={x}
+          yForTick={y}
+          formatX={formatCompactNumber}
+          formatY={formatCompactCurrency}
+          xLabel="rounds"
+        />
 
         <path d={bandPath} fill={CHART_COLORS.band} />
 
@@ -119,32 +99,6 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
           stroke={CHART_COLORS.primary}
           strokeWidth={2}
         />
-
-        <line
-          x1={CHART_PADDING.left}
-          x2={CHART_WIDTH - CHART_PADDING.right}
-          y1={CHART_HEIGHT - CHART_PADDING.bottom}
-          y2={CHART_HEIGHT - CHART_PADDING.bottom}
-          stroke={CHART_COLORS.text}
-          strokeWidth={1}
-        />
-        <line
-          x1={CHART_PADDING.left}
-          x2={CHART_PADDING.left}
-          y1={CHART_PADDING.top}
-          y2={CHART_HEIGHT - CHART_PADDING.bottom}
-          stroke={CHART_COLORS.text}
-          strokeWidth={1}
-        />
-        <text
-          x={CHART_WIDTH - CHART_PADDING.right}
-          y={CHART_HEIGHT - 1}
-          textAnchor="end"
-          className="fill-ink-muted"
-          fontSize={12}
-        >
-          rounds
-        </text>
       </svg>
     </ChartFrame>
   );

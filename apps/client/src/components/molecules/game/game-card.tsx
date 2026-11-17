@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { Badge, Stat } from '@/components/atom';
 import { VolatilityBadge } from '@/components/molecules/game/volatility-badge';
-import { formatCount, formatPercent, type Game } from '@/lib/games';
+import { formatCount, formatPercentValue, type Game } from '@/lib/games';
 
 export interface GameCardProps {
   game: Game;
@@ -38,8 +38,11 @@ export function GameCard({ game }: GameCardProps) {
       </p>
 
       <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-4">
-        <Stat label="RTP" value={formatPercent(game.rtp)} />
-        <Stat label="House edge" value={formatPercent(game.houseEdge)} />
+        <Stat label="RTP" value={formatPercentValue(game.rtpPercent)} />
+        <Stat
+          label="House edge"
+          value={formatPercentValue(game.houseEdgePercent)}
+        />
         <Stat label="Rounds" value={formatCount(game.rounds)} />
       </dl>
     </Link>

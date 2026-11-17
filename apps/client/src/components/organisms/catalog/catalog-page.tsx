@@ -1,7 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
+import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import { Badge, Button } from '@/components/atom';
-import { EmptyState, SiteFooter, SiteHeader } from '@/components/molecules/common';
+import {
+  EmptyState,
+  SiteFooter,
+  SiteHeader,
+} from '@/components/molecules/common';
 import {
   FilterPillGroup,
   FilterSelectField,
@@ -68,9 +73,7 @@ export function CatalogPage() {
             aria-label="Catalog filters"
             className="h-fit rounded-sm border border-line bg-surface p-4 lg:sticky lg:top-20"
           >
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              Configuration
-            </h2>
+            <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
 
             <div className="mt-4 space-y-5">
               <div>
