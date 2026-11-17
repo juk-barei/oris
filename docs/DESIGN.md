@@ -15,6 +15,8 @@ To preserve the serious, empirical nature of the simulation, the following moder
 - **No Physics-Based Animations:** Buttons and interactive elements must not bounce, scale, or jitter on hover. Avoid complex CSS easing functions for standard UI elements.
 - **No Unnecessary Drop Shadows:** Avoid soft, diffuse shadows that create fake depth. If depth is needed to separate panels, use solid 1px borders or hard, flat shadows (brutalist style).
 - **No 3D Charts:** All Monte Carlo graphs, histograms, and convergence plots must be strictly 2D flat visualizations.
+- **No decorative labels:** No kickers above every heading, no 01/02/03 section markers unless the sequence is real, and no badge rows. A badge must carry a real status.
+- **No all-caps label wallpaper:** Table headers may use a quiet normal case. Do not set every metric, field, and section label in tracked uppercase.
 
 ---
 
@@ -23,7 +25,7 @@ To preserve the serious, empirical nature of the simulation, the following moder
 ### A. Typography
 
 - **Data & Math (Numbers, Stats, Formulas):** Use a legible **Monospace** font (e.g., JetBrains Mono, Roboto Mono, or system-ui monospace). This ensures tabular data aligns perfectly and looks empirical.
-- **UI & Explanations (Headers, Paragraphs):** Use a clean, highly legible **Sans-Serif** font (e.g., Inter, Helvetica Neue, system-ui). Keep font weights standardized (Regular for body, Bold for headers/emphasis).
+- **UI & Explanations (Headers, Paragraphs, Labels, Legal Copy):** Use a clean, highly legible **Sans-Serif** font (e.g., Inter, Helvetica Neue, system-ui). Keep font weights standardized (Regular for body, Bold for headers/emphasis). Do not use monospace for UI chrome.
 
 ### B. Color Palette
 
@@ -32,6 +34,8 @@ To preserve the serious, empirical nature of the simulation, the following moder
   - **Action/Primary:** A muted, flat blue or standard hyperlink blue for primary buttons and active sliders.
   - **Negative Expectation (House Edge/Loss):** A flat, accessible red.
   - **Positive/Winning (Rare):** A flat, accessible green.
+  - **Warning:** A flat amber only for an actual warning, not a neutral label.
+  - **Semantic colour describes value or state, never category.** Do not use green/amber/red traffic lights for volatility, difficulty, tier, or a neutral risk band. Volatility is neutral: use the ordinary border and ink palette, and let the word carry the meaning.
 - **Data Visualization:** Use distinct, flat, color-blind-accessible colors for the 10th, 50th, and 90th percentile bands.
 
 ---

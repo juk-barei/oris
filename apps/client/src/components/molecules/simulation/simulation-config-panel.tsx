@@ -7,7 +7,7 @@ import {
 } from '@/components/atom';
 import type { GameVariant } from '@/lib/simulation/types';
 import type { SimulationStatus } from '@/hooks/use-simulation';
-import { SECTION_LABEL_CLASS } from '@/lib/utils';
+import { SECTION_LABEL_CLASS, FIELD_LABEL_CLASS } from '@/lib/utils';
 import {
   STRATEGY_OPTIONS,
   type SimulationFormErrors,
@@ -55,10 +55,7 @@ function NumberField({
 }: NumberFieldProps) {
   return (
     <div>
-      <Label
-        htmlFor={id}
-        className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
-      >
+      <Label htmlFor={id} className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}>
         {label}
       </Label>
       <Input
@@ -124,7 +121,7 @@ export function SimulationConfigPanel({
         <div>
           <Label
             htmlFor="simulation-variant"
-            className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
+            className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}
           >
             Rule variant
           </Label>
@@ -144,7 +141,7 @@ export function SimulationConfigPanel({
         <div>
           <Label
             htmlFor="simulation-strategy"
-            className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
+            className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}
           >
             Betting progression
           </Label>

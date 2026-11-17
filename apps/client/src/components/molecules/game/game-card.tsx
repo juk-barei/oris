@@ -17,9 +17,7 @@ export function GameCard({ game }: GameCardProps) {
       className="group flex h-full flex-col rounded-sm border border-line bg-surface p-5 text-ink hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
     >
       <div className="flex items-start justify-between gap-3">
-        <Badge className="font-semibold uppercase tracking-wide">
-          {game.category}
-        </Badge>
+        <Badge className="font-semibold">{game.category}</Badge>
         <VolatilityBadge volatility={game.volatility} />
       </div>
 

@@ -33,7 +33,7 @@ export function EmptyState({
       {...props}
     >
       {icon && (
-        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-sm border border-line-strong bg-surface text-ink-subtle">
+        <span className="mx-auto flex h-8 w-8 items-center justify-center text-ink-subtle">
           {icon}
         </span>
       )}

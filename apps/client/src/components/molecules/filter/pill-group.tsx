@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from 'cn';
+import { FIELD_LABEL_CLASS } from '@/lib/utils';
 import { FilterPill, type FilterPillActiveVariant } from '@/components/atom';
 
 export interface FilterPillOption {
@@ -49,7 +50,7 @@ export const FilterPillGroup: React.FC<FilterPillGroupProps> = ({
       {...props}
     >
       {label && (
-        <span className="mr-0.5 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-ink-muted select-none">
+        <span className={cn('mr-0.5 shrink-0 select-none', FIELD_LABEL_CLASS)}>
           {label}
         </span>
       )}

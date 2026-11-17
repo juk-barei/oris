@@ -36,16 +36,9 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
         </Link>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <Badge className="font-semibold uppercase tracking-wide">
-            {game.category}
-          </Badge>
+          <Badge className="font-semibold">{game.category}</Badge>
           <VolatilityBadge volatility={game.volatility} />
-          <Badge
-            variant="dashed"
-            className="font-semibold uppercase tracking-wide"
-          >
-            Mock data
-          </Badge>
+          <Badge variant="dashed">Mock data</Badge>
         </div>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
@@ -78,14 +71,14 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
               <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
 
               <section className="mt-4">
-                <h2 className="text-sm font-bold tracking-tight">Rule set</h2>
+                <h2 className="text-base font-bold tracking-tight">Rule set</h2>
                 <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                   {game.ruleSet}
                 </p>
               </section>
 
               <section className="mt-6 border-t border-line pt-4">
-                <h2 className="text-sm font-bold tracking-tight">Sources</h2>
+                <h2 className="text-base font-bold tracking-tight">Sources</h2>
                 <ul className="mt-2 space-y-2 text-xs text-ink-muted">
                   {game.sources.map((source) => (
                     <li key={source} className="flex items-start gap-2">

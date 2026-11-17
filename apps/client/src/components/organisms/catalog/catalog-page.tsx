@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { SECTION_LABEL_CLASS } from '@/lib/utils';
+import { SECTION_LABEL_CLASS, FIELD_LABEL_CLASS } from '@/lib/utils';
 import { Badge, Button } from '@/components/atom';
 import {
   EmptyState,
@@ -60,10 +60,7 @@ export function CatalogPage() {
               figures and rule set.
             </p>
           </div>
-          <Badge
-            variant="outline"
-            className="font-semibold uppercase tracking-wide"
-          >
+          <Badge variant="outline" className="font-semibold">
             {games.length} tracked games
           </Badge>
         </div>
@@ -79,7 +76,7 @@ export function CatalogPage() {
               <div>
                 <label
                   htmlFor="catalog-search"
-                  className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
+                  className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}
                 >
                   Search
                 </label>
@@ -93,14 +90,14 @@ export function CatalogPage() {
               </div>
 
               <div>
-                <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                <span className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}>
                   Category
                 </span>
                 <FilterPillGroup
                   options={categoryOptions}
                   value={category}
                   onChange={(value) => setCategory(value as CategoryFilter)}
-                  activeVariant="teal"
+                  activeVariant="action"
                   wrap
                   scrollable={false}
                 />

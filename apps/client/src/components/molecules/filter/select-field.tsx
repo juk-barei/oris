@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from 'cn';
+import { FIELD_LABEL_CLASS } from '@/lib/utils';
 import {
   Label,
   FilterSelect,
@@ -52,7 +53,8 @@ export const FilterSelectField: React.FC<FilterSelectFieldProps> = ({
       <Label
         htmlFor={selectId}
         className={cn(
-          'text-[10px] font-semibold text-ink-muted uppercase tracking-wider select-none shrink-0',
+          'shrink-0 select-none',
+          FIELD_LABEL_CLASS,
           labelClassName,
         )}
       >

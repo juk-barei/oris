@@ -11,9 +11,8 @@ the text that should appear on screen.
 
 ## 1. Normal testing
 
-- Open `/` — expect the heading **“See what the math actually says.”**, the badge
-  **“See numbers before you go bankrupt”**, and the **“Sample game report”**
-  section.
+- Open `/` — expect the heading **“See what the math actually says.”**, the
+  introduction, and the **“Sample game report”** section.
 - Open `/games` — expect the heading **“Game catalog”**, **“15 tracked games”**,
   the search placeholder **“Search games...”**, and the **“All games”** filter.
 - On `/games`, type `jacks` in the search box — expect **“Jacks or Better”** and

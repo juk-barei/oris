@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { renderRoute } from '../support/render-route';
 
 describe('LandingPage', () => {
-  it('renders the headline and the preview badge', async () => {
+  it('renders the headline and introduction', async () => {
     renderRoute('/');
 
     expect(
@@ -12,7 +12,7 @@ describe('LandingPage', () => {
         name: /see what the math actually says/i,
       }),
     ).toBeTruthy();
-    expect(screen.getByText('See numbers before you go bankrupt')).toBeTruthy();
+    expect(screen.getByText(/Oris turns hand histories/i)).toBeTruthy();
   });
 
   it('renders the sample game table and methodology', async () => {

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 
-export type FilterPillActiveVariant = 'dark' | 'teal';
+export type FilterPillActiveVariant = 'dark' | 'action';
 
 const filterPillVariants = cva(
   'inline-flex items-center justify-center gap-1.5 rounded-sm border text-xs font-medium cursor-pointer select-none transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:pointer-events-none disabled:opacity-50',
@@ -10,7 +10,7 @@ const filterPillVariants = cva(
     variants: {
       activeVariant: {
         dark: '',
-        teal: '',
+        action: '',
       },
       isActive: {
         true: '',
@@ -31,7 +31,7 @@ const filterPillVariants = cva(
       },
       {
         isActive: true,
-        activeVariant: 'teal',
+        activeVariant: 'action',
         className:
           'bg-action text-on-action border-action hover:bg-action-strong',
       },

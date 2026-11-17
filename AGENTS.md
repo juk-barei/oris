@@ -42,6 +42,33 @@ full `npm run test` before finishing.
 - **i18n.** User-facing strings for shared components live in
   `src/i18n/locales`; keep `en` and `km` in sync.
 
+## Design and UI rules
+
+Read `docs/DESIGN.md` before changing UI. The design is a flat, empirical
+container for data, not a marketing template.
+
+- **One accent, one voice.** Use the action blue for primary controls and
+  active filters. Do not add gradients, glows, blur, decorative shadows, or
+  springy motion.
+- **Semantic colour is for value or state, not category.** Red is for losses and
+  negative expectation; green is for wins; amber is for a real warning. Never
+  use a green/amber/red traffic light for volatility, difficulty, tier, or a
+  neutral risk band. Volatility stays in the ordinary ink/border palette.
+- **Monospace is for data only.** Numbers, chart axes, seeds, and table values
+  use the mono font. UI labels, help text, legal copy, and navigation use the
+  sans font.
+- **Normal case beats label wallpaper.** Use `SECTION_LABEL_CLASS` and
+  `FIELD_LABEL_CLASS` from `src/lib/utils.ts`. Do not add tracked uppercase to
+  every metric, field, or section heading.
+- **No decorative kickers, ordinals, or badge rows.** A badge must represent a
+  real status. Number a sequence only when the order is real.
+- **Reuse the shared kit.** Change `Badge`, `Stat`, `VolatilityBadge`, chart
+  axes, and tokens at the component/token level instead of copying classes into
+  pages.
+- **Scan UI changes.** Run the kill-ai-slop scanner when changing visual code,
+  then triage hits against `docs/DESIGN.md`; data mono and short headlines are
+  intentional exceptions.
+
 ## Conventions
 
 - TypeScript strict mode; ESM throughout.

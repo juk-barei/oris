@@ -41,17 +41,14 @@ const maxEdge = Math.max(...houseEdgeRows.map((row) => row.value));
 
 const approach = [
   {
-    step: '01',
     title: 'One metric vocabulary',
     body: 'RTP, house edge, hit frequency, and volatility share definitions across every game, so comparisons are honest.',
   },
   {
-    step: '02',
     title: 'Sample-size aware',
     body: 'Every estimate carries its round count and confidence band. Small samples are labeled, not hidden.',
   },
   {
-    step: '03',
     title: 'Reproducible by default',
     body: 'Each figure points back to its source, rule set, and calculation window — no black-box percentages.',
   },
@@ -67,10 +64,7 @@ export function LandingPage() {
               O
             </span>
             <span className="text-sm font-bold tracking-tight">Oris</span>
-            <Badge
-              variant="outline"
-              className="hidden uppercase tracking-wide sm:inline-flex"
-            >
+            <Badge variant="outline" className="hidden sm:inline-flex">
               Dev
             </Badge>
           </a>
@@ -112,10 +106,7 @@ export function LandingPage() {
         >
           <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <Badge className="font-semibold uppercase tracking-wide">
-                See numbers before you go bankrupt
-              </Badge>
-              <h1 className="mt-5 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+              <h1 className="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
                 See what the math actually says.
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted">
@@ -145,7 +136,7 @@ export function LandingPage() {
 
             <div className="rounded-sm border border-line-strong bg-subtle p-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+                <p className="text-[11px] font-semibold text-ink-muted">
                   House edge by game
                 </p>
               </div>
@@ -221,7 +212,7 @@ export function LandingPage() {
               <caption className="sr-only">
                 Sample casino game statistics
               </caption>
-              <thead className="bg-subtle text-[10px] uppercase tracking-wide text-ink-muted">
+              <thead className="bg-subtle text-[10px] font-semibold text-ink-muted">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">
                     Game
@@ -296,13 +287,10 @@ export function LandingPage() {
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {approach.map((item) => (
                 <article
-                  key={item.step}
+                  key={item.title}
                   className="rounded-sm border border-line-strong bg-surface p-5"
                 >
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wide text-action">
-                    {item.step}
-                  </p>
-                  <h3 className="mt-2 text-sm font-semibold">{item.title}</h3>
+                  <h3 className="text-sm font-semibold">{item.title}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                     {item.body}
                   </p>
@@ -334,9 +322,9 @@ export function LandingPage() {
       </main>
 
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 font-mono text-[11px] text-ink-muted md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-[11px] text-ink-muted md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} Oris. Statistical analysis, not
+            Copyright {new Date().getFullYear()} Oris. Statistical analysis, not
             gambling advice.
           </p>
           <nav aria-label="Footer" className="flex gap-4">

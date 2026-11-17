@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from 'cn';
+import { FIELD_LABEL_CLASS } from '@/lib/utils';
 
 export interface StatProps extends React.HTMLAttributes<HTMLDivElement> {
   label: React.ReactNode;
@@ -20,7 +21,7 @@ export function Stat({
     <div data-slot="stat" className={className} {...props}>
       <dt
         className={cn(
-          'text-[10px] font-semibold uppercase tracking-wide',
+          FIELD_LABEL_CLASS,
           size === 'lg' ? 'text-ink-muted' : 'text-ink-muted',
         )}
       >
