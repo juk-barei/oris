@@ -1,45 +1,38 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { Search } from 'lucide-react';
-import { buttonVariants } from '@/components/atom';
-import { EmptyState } from '@/components/molecules/common';
-import { GameDetailPage } from '@/components/organisms/catalog';
-import { getGameBySlug } from '@/lib/games';
-
-function GameNotFound({ slug }: { slug: string }) {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-subtle px-5 text-ink">
-      <EmptyState
-        className="w-full max-w-md px-6 py-12"
-        headingLevel={1}
-        icon={<Search aria-hidden="true" className="h-5 w-5" />}
-        title="Game not found"
-        description={`No catalog entry exists for “${slug}”. It may have been renamed or removed from the mock data set.`}
-        action={
-          <Link
-            to="/games"
-            className={buttonVariants({
-              className: 'px-4 text-xs font-semibold',
-            })}
-          >
-            Back to catalog
-          </Link>
-        }
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import {
+  GameDetailError,
+  GameDetailInvalid,
+  GameDetailLoading,
+  GameDetailNotFound,
+  GameDetailPage,
+  GameDetailUnavailable,
+} from '@/components/organisms/catalog';
+import { useGameAnalysis } from '@/hooks/use-game-analysis';
 
 function GameDetailRoute() {
   const { gameSlug } = Route.useParams();
-  const game = getGameBySlug(gameSlug);
+  const analysis = useGameAnalysis(gameSlug);
 
-  if (!game) {
-    return <GameNotFound slug={gameSlug} />;
+  switch (analysis.status) {
+    case 'loading':
+      return <GameDetailLoading />;
+    case 'not-found':
+      return <GameDetailNotFound slug={gameSlug} />;
+    case 'unavailable':
+      return (
+        <GameDetailUnavailable
+          message={analysis.message}
+          onRetry={analysis.retry}
+        />
+      );
+    case 'invalid':
+      return <GameDetailInvalid onRetry={analysis.retry} />;
+    case 'ready':
+      return <GameDetailPage game={analysis.game} />;
   }
-
-  return <GameDetailPage game={game} />;
 }
 
 export const Route = createFileRoute('/games/$gameSlug')({
   component: GameDetailRoute,
+  errorComponent: GameDetailError,
 });
