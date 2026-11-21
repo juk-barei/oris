@@ -63,64 +63,82 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
           </dl>
         </section>
 
-        {game.simulation === 'blackjack' ? (
-          <BlackjackSimulator game={game} />
-        ) : (
-          <div className="mt-8 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="h-fit rounded-sm border border-line bg-surface p-5">
-              <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
-
-              <section className="mt-4">
-                <h2 className="text-base font-bold tracking-tight">Rule set</h2>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                  {game.ruleSet}
-                </p>
-              </section>
-
-              <section className="mt-6 border-t border-line pt-4">
-                <h2 className="text-base font-bold tracking-tight">Sources</h2>
-                <ul className="mt-2 space-y-2 text-xs text-ink-muted">
-                  {game.sources.map((source) => (
-                    <li key={source} className="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1 h-1.5 w-1.5 shrink-0 bg-action"
-                      />
-                      {source}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <p className="mt-6 rounded-sm border border-line-strong bg-subtle px-3 py-2 text-[11px] leading-relaxed text-ink-muted">
-                Estimates are sample-size aware. Simulation for this game is not
-                implemented yet.
-              </p>
-            </aside>
-
-            <section aria-label="Catalog actions">
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/games"
-                  className={buttonVariants({
-                    className: 'px-4 text-xs font-semibold',
-                  })}
-                >
-                  Browse all games
-                </Link>
-                <Link
-                  to="/games"
-                  className={buttonVariants({
-                    variant: 'outline',
-                    className: 'px-4 text-xs font-semibold',
-                  })}
-                >
-                  Back to catalog
-                </Link>
-              </div>
-            </section>
+        <section
+          aria-labelledby="mathematical-analysis-heading"
+          className="mt-10"
+        >
+          <div className="max-w-2xl">
+            <h2
+              id="mathematical-analysis-heading"
+              className="text-xl font-bold tracking-tight"
+            >
+              Mathematical analysis
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              Explore the rules, assumptions, and probability-based results for
+              this game.
+            </p>
           </div>
-        )}
+
+          {game.simulation === 'blackjack' ? (
+            <BlackjackSimulator game={game} />
+          ) : (
+            <div className="mt-6 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+              <aside className="h-fit rounded-sm border border-line bg-surface p-5">
+                <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
+
+                <section className="mt-4">
+                  <h2 className="text-base font-bold tracking-tight">Rule set</h2>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                    {game.ruleSet}
+                  </p>
+                </section>
+
+                <section className="mt-6 border-t border-line pt-4">
+                  <h2 className="text-base font-bold tracking-tight">Sources</h2>
+                  <ul className="mt-2 space-y-2 text-xs text-ink-muted">
+                    {game.sources.map((source) => (
+                      <li key={source} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1 h-1.5 w-1.5 shrink-0 bg-action"
+                        />
+                        {source}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <p className="mt-6 rounded-sm border border-line-strong bg-subtle px-3 py-2 text-[11px] leading-relaxed text-ink-muted">
+                  Estimates are sample-size aware. Simulation for this game is
+                  not implemented yet.
+                </p>
+              </aside>
+
+              <section aria-label="Catalog actions">
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/games"
+                    className={buttonVariants({
+                      className: 'px-4 text-xs font-semibold',
+                    })}
+                  >
+                    Browse all games
+                  </Link>
+                  <Link
+                    to="/games"
+                    className={buttonVariants({
+                      variant: 'outline',
+                      className: 'px-4 text-xs font-semibold',
+                    })}
+                  >
+                    Back to catalog
+                  </Link>
+                </div>
+              </section>
+            </div>
+          )}
+        </section>
       </main>
 
       <SiteFooter />
