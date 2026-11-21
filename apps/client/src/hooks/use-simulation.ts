@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import { runSimulation } from '@/lib/simulation/engine';
 import type {
   SimulationRequest,
@@ -16,6 +17,8 @@ export interface SimulationState {
   error: string | null;
 }
 
+export const SIMULATION_TIMEOUT_MS = 60_000;
+
 const initialState: SimulationState = {
   status: 'idle',
   progress: 0,
@@ -25,12 +28,23 @@ const initialState: SimulationState = {
 
 export function useSimulation() {
   const [state, setState] = useState<SimulationState>(initialState);
+  const stateRef = useRef(state);
+  stateRef.current = state;
   const workerRef = useRef<Worker | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearTimeoutRef = useCallback(() => {
+    if (timeoutRef.current !== null) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, []);
 
   const stopWorker = useCallback(() => {
     workerRef.current?.terminate();
     workerRef.current = null;
-  }, []);
+    clearTimeoutRef();
+  }, [clearTimeoutRef]);
 
   const cancel = useCallback(() => {
     stopWorker();
@@ -78,6 +92,24 @@ export function useSimulation() {
       );
       workerRef.current = worker;
 
+      const handleTimeout = () => {
+        if (stateRef.current.status === 'running') {
+          setState({
+            status: 'error',
+            progress: 0,
+            result: null,
+            error:
+              'The simulation timed out. Try fewer players or rounds.',
+          });
+          stopWorker();
+        }
+      };
+
+      timeoutRef.current = setTimeout(
+        handleTimeout,
+        SIMULATION_TIMEOUT_MS,
+      );
+
       worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
         const message = event.data;
         if (message.type === 'progress') {
@@ -93,6 +125,7 @@ export function useSimulation() {
           return;
         }
         if (message.type === 'result') {
+          clearTimeoutRef();
           setState({
             status: 'success',
             progress: 1,
@@ -102,6 +135,7 @@ export function useSimulation() {
           stopWorker();
           return;
         }
+        clearTimeoutRef();
         setState({
           status: 'error',
           progress: 0,
@@ -112,6 +146,7 @@ export function useSimulation() {
       };
 
       worker.onerror = (event) => {
+        clearTimeoutRef();
         setState({
           status: 'error',
           progress: 0,
@@ -123,15 +158,22 @@ export function useSimulation() {
 
       worker.postMessage({ type: 'run', request } satisfies WorkerRequest);
     },
-    [stopWorker],
+    [stopWorker, clearTimeoutRef],
   );
 
   useEffect(
     () => () => {
       workerRef.current?.terminate();
+      clearTimeoutRef();
     },
-    [],
+    [clearTimeoutRef],
   );
+
+  useEffect(() => {
+    if (state.status === 'error' && state.error) {
+      toast.error(state.error);
+    }
+  }, [state.status, state.error]);
 
   return { ...state, run, cancel };
 }

@@ -1,5 +1,5 @@
 import { BarChart3 } from 'lucide-react';
-import { Badge, ProgressBar } from '@/components/atom';
+import { Badge, ProgressBar, Skeleton } from '@/components/atom';
 import { EmptyState } from '@/components/molecules/common';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import {
@@ -35,6 +35,7 @@ export function SimulationResults({
   if (status === 'running') {
     return (
       <section
+        aria-busy="true"
         aria-label="Simulation progress"
         className="rounded-sm border border-line bg-surface p-5"
       >
@@ -48,6 +49,16 @@ export function SimulationResults({
           value={progress}
           label={`${Math.round(progress * 100)}% complete`}
         />
+        <div className="mt-6 space-y-4">
+          <Skeleton className="h-10 w-3/4" />
+          <div className="grid gap-4">
+            <Skeleton className="h-48" />
+            <Skeleton className="h-48" />
+            <Skeleton className="h-48" />
+            <Skeleton className="h-48" />
+          </div>
+          <Skeleton className="h-20" />
+        </div>
       </section>
     );
   }
