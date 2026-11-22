@@ -165,6 +165,35 @@ describe('catalog routes', () => {
     expect(screen.getByText(/what this shows/i)).toBeTruthy();
   });
 
+  it('runs the roulette simulation from the detail page', async () => {
+    const user = userEvent.setup();
+    renderRoute('/games/european-roulette');
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /european roulette/i,
+    });
+    expect(
+      screen.getByRole('heading', { name: /simulation configuration/i }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByText(/simulation for this game is not implemented yet/i),
+    ).toBeNull();
+
+    const players = screen.getByLabelText(/players/i);
+    await user.clear(players);
+    await user.type(players, '200');
+
+    const rounds = screen.getByLabelText(/rounds/i);
+    await user.clear(rounds);
+    await user.type(rounds, '100');
+
+    await user.click(screen.getByRole('button', { name: /run simulation/i }));
+
+    expect(await screen.findByText(/simulation summary/i)).toBeTruthy();
+    expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
+  });
+
   it('renders a not-found state for an unknown game slug', async () => {
     renderRoute('/games/not-a-real-game');
 

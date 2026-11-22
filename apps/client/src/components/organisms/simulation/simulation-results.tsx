@@ -17,6 +17,7 @@ export interface SimulationResultsProps {
   status: SimulationStatus;
   progress: number;
   result: SimulationResult | null;
+  comparisons: Array<{ result: SimulationResult; label: string }>;
   error: string | null;
   variantLabel: string;
   strategyLabel: string;
@@ -27,6 +28,7 @@ export function SimulationResults({
   status,
   progress,
   result,
+  comparisons,
   error,
   variantLabel,
   strategyLabel,
@@ -101,7 +103,7 @@ export function SimulationResults({
         <SamplePathChart result={result} />
         <TerminalWealthChart result={result} />
         <ConvergenceChart result={result} />
-        <RuinCurveChart result={result} />
+        <RuinCurveChart result={result} comparisons={comparisons} />
       </div>
 
       <PedagogicalNote result={result} variantLabel={variantLabel} />

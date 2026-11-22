@@ -10,6 +10,7 @@ export type {
   GameVolatility,
   HouseEdgeRange,
   RuleVariantBadge,
+  SimulationEngineId,
   VolatilityTier,
 } from '@/types/game';
 

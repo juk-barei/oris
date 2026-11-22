@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Badge, Stat, buttonVariants } from '@/components/atom';
 import { SiteFooter, SiteHeader } from '@/components/molecules/common';
 import { VolatilityBadge } from '@/components/molecules/game';
-import { BlackjackSimulator } from '@/components/organisms/simulation';
+import { GameSimulator } from '@/components/organisms/simulation';
 import { formatCount, formatPercentValue, type Game } from '@/lib/games';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
 
@@ -62,7 +62,13 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
             ))}
           </dl>
         </section>
-
+        {game.simulation ? (
+          <GameSimulator game={game} />
+        ) : (
+          <div className="mt-8 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+            <aside className="h-fit rounded-sm border border-line bg-surface p-5">
+              <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
+             </aside>
         <section
           aria-labelledby="mathematical-analysis-heading"
           className="mt-10"
@@ -79,7 +85,7 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
               this game.
             </p>
           </div>
-
+         </section>
           {game.simulation === 'blackjack' ? (
             <BlackjackSimulator game={game} />
           ) : (

@@ -9,20 +9,22 @@ import {
 } from '@/components/molecules/simulation';
 import { useSimulation } from '@/hooks/use-simulation';
 import type { Game } from '@/lib/games';
-import type { GameVariant } from '@/lib/simulation/types';
+import type { GameVariant, SimulationRequest } from '@/lib/simulation/types';
 import { validateSimulationParams } from '@/lib/simulation/validation';
 import { SimulationResults } from './simulation-results';
 
-export interface BlackjackSimulatorProps {
+export interface GameSimulatorProps {
   game: Game;
 }
 
-export function BlackjackSimulator({ game }: BlackjackSimulatorProps) {
+export function GameSimulator({ game }: GameSimulatorProps) {
   const variants = game.variants ?? [];
   const [values, setValues] = useState<SimulationFormValues>(() => ({
     ...DEFAULT_SIMULATION_VALUES,
     variantId: variants[0]?.id ?? '',
   }));
+  const [comparing, setComparing] = useState(false);
+  const [runComparing, setRunComparing] = useState(false);
   const simulation = useSimulation();
 
   const selectedVariant: GameVariant | undefined =
@@ -52,7 +54,8 @@ export function BlackjackSimulator({ game }: BlackjackSimulatorProps) {
       simulation.result.params.rounds !== values.rounds ||
       simulation.result.params.players !== values.players ||
       simulation.result.params.strategy !== values.strategy ||
-      simulation.result.params.seed !== values.seed),
+      simulation.result.params.seed !== values.seed ||
+      comparing !== runComparing),
   );
 
   const handleNumberChange = (field: SimulationNumberField, value: number) => {
@@ -64,10 +67,19 @@ export function BlackjackSimulator({ game }: BlackjackSimulatorProps) {
 
   const handleRun = () => {
     if (!canRun || !selectedVariant) return;
-    simulation.run({
-      variant: selectedVariant,
-      params: { ...values, variantId: selectedVariant.id },
-    });
+
+    const params = { ...values, variantId: selectedVariant.id };
+    const comparisonRequests: SimulationRequest[] = comparing
+      ? variants
+          .filter((variant) => variant.id !== selectedVariant.id)
+          .map((variant) => ({
+            variant,
+            params: { ...params, variantId: variant.id },
+          }))
+      : [];
+
+    setRunComparing(comparing);
+    simulation.run({ variant: selectedVariant, params }, comparisonRequests);
   };
 
   if (!selectedVariant) {
@@ -77,6 +89,13 @@ export function BlackjackSimulator({ game }: BlackjackSimulatorProps) {
       </div>
     );
   }
+
+  const comparisons = simulation.comparisons.map((result) => ({
+    result,
+    label:
+      variants.find((variant) => variant.id === result.params.variantId)
+        ?.label ?? variantLabel,
+  }));
 
   return (
     <div className="mt-8 grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
@@ -88,6 +107,8 @@ export function BlackjackSimulator({ game }: BlackjackSimulatorProps) {
         status={simulation.status}
         progress={simulation.progress}
         sources={game.sources}
+        comparing={comparing}
+        onComparingChange={setComparing}
         onVariantChange={(variantId) =>
           setValues((previous) => ({ ...previous, variantId }))
         }
@@ -103,6 +124,7 @@ export function BlackjackSimulator({ game }: BlackjackSimulatorProps) {
         status={simulation.status}
         progress={simulation.progress}
         result={simulation.result}
+        comparisons={comparisons}
         error={simulation.error}
         variantLabel={resultVariantLabel}
         strategyLabel={resultStrategyLabel}
@@ -112,4 +134,4 @@ export function BlackjackSimulator({ game }: BlackjackSimulatorProps) {
   );
 }
 
-export default BlackjackSimulator;
+export default GameSimulator;

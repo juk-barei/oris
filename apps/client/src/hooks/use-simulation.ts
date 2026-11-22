@@ -14,6 +14,7 @@ export interface SimulationState {
   status: SimulationStatus;
   progress: number;
   result: SimulationResult | null;
+  comparisons: SimulationResult[];
   error: string | null;
 }
 
@@ -23,6 +24,7 @@ const initialState: SimulationState = {
   status: 'idle',
   progress: 0,
   result: null,
+  comparisons: [],
   error: null,
 };
 
@@ -30,7 +32,8 @@ export function useSimulation() {
   const [state, setState] = useState<SimulationState>(initialState);
   const stateRef = useRef(state);
   stateRef.current = state;
-  const workerRef = useRef<Worker | null>(null);
+  const workerRefs = useRef<Set<Worker>>(new Set());
+  const workerProgress = useRef<Map<Worker, number>>(new Map());
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearTimeoutRef = useCallback(() => {
@@ -40,133 +43,160 @@ export function useSimulation() {
     }
   }, []);
 
-  const stopWorker = useCallback(() => {
-    workerRef.current?.terminate();
-    workerRef.current = null;
+  const stopAllWorkers = useCallback(() => {
+    workerRefs.current.forEach((worker) => worker.terminate());
+    workerRefs.current.clear();
+    workerProgress.current.clear();
     clearTimeoutRef();
   }, [clearTimeoutRef]);
 
   const cancel = useCallback(() => {
-    stopWorker();
+    stopAllWorkers();
     setState(initialState);
-  }, [stopWorker]);
+  }, [stopAllWorkers]);
+
+  const setAggregateProgress = useCallback(() => {
+    const values = Array.from(workerProgress.current.values());
+    const aggregate =
+      values.length > 0
+        ? values.reduce((sum, value) => sum + value, 0) / values.length
+        : 0;
+    setState((previous) =>
+      previous.status === 'running'
+        ? { ...previous, progress: aggregate }
+        : previous,
+    );
+  }, []);
 
   const run = useCallback(
-    (request: SimulationRequest) => {
-      stopWorker();
-      setState({ status: 'running', progress: 0, result: null, error: null });
+    (
+      request: SimulationRequest,
+      comparisonRequests: SimulationRequest[] = [],
+    ) => {
+      stopAllWorkers();
+      workerProgress.current.clear();
+      setState({
+        status: 'running',
+        progress: 0,
+        result: null,
+        comparisons: [],
+        error: null,
+      });
 
-      if (typeof Worker === 'undefined') {
-        try {
-          const result = runSimulation(request, (completed, total) => {
-            setState((previous) =>
-              previous.status === 'running'
-                ? {
-                    ...previous,
-                    progress: total > 0 ? completed / total : 0,
-                  }
-                : previous,
-            );
-          });
-          setState({
-            status: 'success',
-            progress: 1,
-            result,
-            error: null,
-          });
-        } catch (error) {
-          setState({
-            status: 'error',
-            progress: 0,
-            result: null,
-            error:
-              error instanceof Error ? error.message : 'The simulation failed.',
-          });
-        }
-        return;
-      }
+      const allRequests = [
+        { request, isPrimary: true },
+        ...comparisonRequests.map((req) => ({
+          request: req,
+          isPrimary: false,
+        })),
+      ];
+      let completedCount = 0;
+      const results: Array<{ result: SimulationResult; isPrimary: boolean }> =
+        [];
 
-      const worker = new Worker(
-        new URL('../workers/simulation.worker.ts', import.meta.url),
-        { type: 'module' },
-      );
-      workerRef.current = worker;
-
-      const handleTimeout = () => {
+      const batchTimeout = setTimeout(() => {
         if (stateRef.current.status === 'running') {
+          stopAllWorkers();
           setState({
             status: 'error',
             progress: 0,
             result: null,
-            error:
-              'The simulation timed out. Try fewer players or rounds.',
+            comparisons: [],
+            error: 'The simulation timed out. Try fewer players or rounds.',
           });
-          stopWorker();
         }
-      };
+      }, SIMULATION_TIMEOUT_MS);
 
-      timeoutRef.current = setTimeout(
-        handleTimeout,
-        SIMULATION_TIMEOUT_MS,
-      );
-
-      worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
-        const message = event.data;
-        if (message.type === 'progress') {
-          setState((previous) =>
-            previous.status === 'running'
-              ? {
-                  ...previous,
-                  progress:
-                    message.total > 0 ? message.completed / message.total : 0,
-                }
-              : previous,
-          );
-          return;
-        }
-        if (message.type === 'result') {
-          clearTimeoutRef();
+      const finish = (result: SimulationResult, isPrimary: boolean): void => {
+        completedCount += 1;
+        results.push({ result, isPrimary });
+        if (completedCount === allRequests.length) {
+          clearTimeout(batchTimeout);
+          const primary = results.find((entry) => entry.isPrimary);
+          const comparisons = results
+            .filter((entry) => !entry.isPrimary)
+            .map((entry) => entry.result);
           setState({
             status: 'success',
             progress: 1,
-            result: message.result,
+            result: primary?.result ?? null,
+            comparisons,
             error: null,
           });
-          stopWorker();
+        }
+      };
+
+      const fail = (message: string): void => {
+        clearTimeout(batchTimeout);
+        stopAllWorkers();
+        setState({
+          status: 'error',
+          progress: 0,
+          result: null,
+          comparisons: [],
+          error: message,
+        });
+      };
+
+      allRequests.forEach(({ request: currentRequest, isPrimary }) => {
+        if (typeof Worker === 'undefined') {
+          try {
+            const result = runSimulation(currentRequest);
+            finish(result, isPrimary);
+          } catch (error) {
+            fail(
+              error instanceof Error ? error.message : 'The simulation failed.',
+            );
+          }
           return;
         }
-        clearTimeoutRef();
-        setState({
-          status: 'error',
-          progress: 0,
-          result: null,
-          error: message.message,
-        });
-        stopWorker();
-      };
 
-      worker.onerror = (event) => {
-        clearTimeoutRef();
-        setState({
-          status: 'error',
-          progress: 0,
-          result: null,
-          error: event.message || 'The simulation worker crashed.',
-        });
-        stopWorker();
-      };
+        const worker = new Worker(
+          new URL('../workers/simulation.worker.ts', import.meta.url),
+          { type: 'module' },
+        );
+        workerRefs.current.add(worker);
+        workerProgress.current.set(worker, 0);
 
-      worker.postMessage({ type: 'run', request } satisfies WorkerRequest);
+        worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
+          const message = event.data;
+          if (message.type === 'progress') {
+            workerProgress.current.set(
+              worker,
+              message.total > 0 ? message.completed / message.total : 0,
+            );
+            setAggregateProgress();
+            return;
+          }
+          if (message.type === 'result') {
+            worker.terminate();
+            workerRefs.current.delete(worker);
+            workerProgress.current.delete(worker);
+            finish(message.result, isPrimary);
+            return;
+          }
+          fail(message.message);
+        };
+
+        worker.onerror = () => {
+          fail('The simulation worker crashed.');
+        };
+
+        worker.postMessage({
+          type: 'run',
+          request: currentRequest,
+        } satisfies WorkerRequest);
+      });
     },
-    [stopWorker, clearTimeoutRef],
+    [stopAllWorkers, setAggregateProgress],
   );
 
   useEffect(
     () => () => {
-      workerRef.current?.terminate();
+      stopAllWorkers();
       clearTimeoutRef();
     },
-    [clearTimeoutRef],
+    [stopAllWorkers, clearTimeoutRef],
   );
 
   useEffect(() => {

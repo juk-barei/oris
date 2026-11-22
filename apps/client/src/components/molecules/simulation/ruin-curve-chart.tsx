@@ -12,13 +12,40 @@ import {
   ticks,
 } from './chart-utils';
 
-export interface RuinCurveChartProps {
-  result: SimulationResult;
+export function findHalfLifeRound(ruinCurve: number[]): number | null {
+  for (let round = 0; round < ruinCurve.length; round += 1) {
+    if (ruinCurve[round] >= 0.5) return round;
+  }
+  return null;
 }
 
-export function RuinCurveChart({ result }: RuinCurveChartProps) {
-  const survival = result.ruinCurve.map((ruin) => Math.max(0, 1 - ruin));
-  const lastRound = Math.max(1, survival.length - 1);
+interface SurvivalSeries {
+  result: SimulationResult;
+  label: string;
+  color: string;
+  dash?: string;
+}
+
+export interface RuinCurveChartProps {
+  result: SimulationResult;
+  comparisons?: Array<{ result: SimulationResult; label: string }>;
+}
+
+export function RuinCurveChart({ result, comparisons }: RuinCurveChartProps) {
+  const series: SurvivalSeries[] = [
+    { result, label: 'Players not ruined', color: CHART_COLORS.primary },
+    ...(comparisons ?? []).map((comparison) => ({
+      result: comparison.result,
+      label: comparison.label,
+      color: CHART_COLORS.gray,
+      dash: '4 3',
+    })),
+  ];
+
+  const lastRound = Math.max(
+    1,
+    ...series.map((entry) => entry.result.ruinCurve.length - 1),
+  );
 
   const x = (index: number) =>
     scaleLinear(
@@ -36,11 +63,16 @@ export function RuinCurveChart({ result }: RuinCurveChartProps) {
   const yTicks = ticks(0, 1, 5);
   const xTicks = ticks(0, lastRound, 5);
 
+  const legend = [
+    ...series.map((entry) => ({ label: entry.label, color: entry.color })),
+    { label: 'Bankroll half-life', color: CHART_COLORS.gray },
+  ];
+
   return (
     <ChartFrame
       title="Survival curve"
       description="Share of simulated players who still have at least their next wager available."
-      legend={[{ label: 'Players not ruined', color: CHART_COLORS.primary }]}
+      legend={legend}
     >
       <svg
         role="img"
@@ -59,12 +91,48 @@ export function RuinCurveChart({ result }: RuinCurveChartProps) {
           xLabel="rounds"
         />
 
-        <path
-          d={buildLinePath(survival, x, y)}
-          fill="none"
-          stroke={CHART_COLORS.primary}
-          strokeWidth={2}
-        />
+        {series.map((entry, index) => {
+          const survival = entry.result.ruinCurve.map((ruin) =>
+            Math.max(0, 1 - ruin),
+          );
+          const halfLife = findHalfLifeRound(entry.result.ruinCurve);
+
+          return (
+            <g key={index} aria-label={entry.label}>
+              <path
+                d={buildLinePath(survival, x, y)}
+                fill="none"
+                stroke={entry.color}
+                strokeWidth={2}
+                strokeDasharray={entry.dash}
+              />
+              {halfLife !== null && (
+                <g>
+                  <line
+                    x1={x(halfLife)}
+                    x2={x(halfLife)}
+                    y1={CHART_PADDING.top}
+                    y2={CHART_HEIGHT - CHART_PADDING.bottom}
+                    stroke={entry.color}
+                    strokeWidth={1}
+                    strokeDasharray="2 4"
+                  />
+                  <text
+                    x={x(halfLife)}
+                    y={CHART_HEIGHT - CHART_PADDING.bottom + 13}
+                    textAnchor="middle"
+                    fill={CHART_COLORS.text}
+                    fontFamily="monospace"
+                    fontSize={9}
+                    className="fill-ink-muted"
+                  >
+                    {halfLife}
+                  </text>
+                </g>
+              )}
+            </g>
+          );
+        })}
       </svg>
     </ChartFrame>
   );

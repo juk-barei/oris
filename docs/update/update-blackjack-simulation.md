@@ -13,16 +13,21 @@
 
 ## Scope
 
-Implemented the Monte Carlo simulation workspace for **Blackjack only**, embedded
+Implemented the Monte Carlo simulation workspace for the table games, embedded
 in the existing game detail route:
 
 ```text
 /games/blackjack-6d-s17
 /games/blackjack-6d-h17
+/games/european-roulette
+/games/american-roulette
+/games/baccarat-banker
+/games/baccarat-player
+/games/craps-pass-line
 ```
 
-Other games keep their static detail view and show a note that simulation is not
-implemented yet.
+Video poker and slots keep their static detail view and show a note that
+simulation is not implemented yet.
 
 The catalog roster was expanded from 9 to **15 games**.
 
@@ -47,6 +52,9 @@ The catalog roster was expanded from 9 to **15 games**.
    blackjack outcome composition (blackjack / win / push / loss).
 10. **Reproducibility:** every run has an editable integer seed. The same seed
     and inputs reproduce the same result.
+11. **Table games reuse the calibrated-distribution blueprint.** Roulette,
+    baccarat, and craps define bet/rule variants as outcome distributions; the
+    shared engine, strategies, worker, and charts are unchanged.
 
 ## Blackjack variants implemented
 
@@ -60,6 +68,11 @@ The catalog roster was expanded from 9 to **15 games**.
 Calibration constants: blackjack probability `0.0475`, push probability
 `0.0848`. Win and loss probabilities are solved from the target RTP and the
 blackjack payout.
+
+Table-game calibration: roulette uses exact pocket counts (37 single-zero, 38
+double-zero); baccarat uses eight-deck frequencies (banker `0.4585974`, player
+`0.4462466`, tie `0.095156`); craps uses dice frequencies (pass-line win
+`244/495`, don't-pass win `949/1980` with a `1/36` come-out push).
 
 ## Roster update
 
@@ -96,8 +109,8 @@ was updated from 14 to 15.
                  ├─ terminal wealth histogram
                  ├─ convergence to theoretical EV
                  ├─ survival curve
-                 └─ dynamic interpretation
-```text
+                  └─ dynamic interpretation
+```
 
 Changing any parameter marks the last result as stale until the next run.
 
@@ -111,6 +124,10 @@ Changing any parameter marks the last result as stale until the next run.
 - `apps/client/src/lib/simulation/format.ts`
 - `apps/client/src/lib/simulation/engine.ts`
 - `apps/client/src/lib/simulation/blackjack.ts`
+- `apps/client/src/lib/simulation/roulette.ts`
+- `apps/client/src/lib/simulation/baccarat.ts`
+- `apps/client/src/lib/simulation/craps.ts`
+- `apps/client/src/lib/simulation/variant.ts`
 - `apps/client/src/workers/simulation.worker.ts`
 - `apps/client/src/hooks/use-simulation.ts`
 
@@ -118,7 +135,7 @@ Changing any parameter marks the last result as stale until the next run.
 
 - `apps/client/src/components/atom/common/progress-bar.tsx`
 - `apps/client/src/components/molecules/simulation/*`
-- `apps/client/src/components/organisms/simulation/*`
+- `apps/client/src/components/organisms/simulation/game-simulator.tsx`
 - `apps/client/src/components/organisms/catalog/game-detail-page.tsx`
 - `apps/client/src/lib/games.ts`
 - `apps/client/src/components/organisms/landing/landing-page.tsx`
@@ -143,16 +160,16 @@ At the time of this update:
 
 - `npm run typecheck` — pass
 - `npm run lint` — pass
-- `npm run test` — pass (14 tests)
+- `npm run test` — pass (55 tests)
 - `npm run build` — pass
-- Browser check: worker-backed run on `/games/blackjack-6d-s17` renders summary,
-  four charts, and interpretation.
+- Browser check: worker-backed runs on `/games/blackjack-6d-s17` and
+  `/games/european-roulette` render summary, four charts, and interpretation.
 
 ## Follow-ups
 
 - Review the calibrated distribution assumptions against a trusted blackjack
   source.
-- Add simulation definitions for the remaining 13 games.
+- Add simulation definitions for the remaining 8 games (video poker and slots).
 - Replace the calibrated blackjack model with the rule-by-rule engine described
   in `docs/update-rule-engine-future.md` when the backend/data layer exists.
 - Consider persisting runs or sharing them via URL seed.

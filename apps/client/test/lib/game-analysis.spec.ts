@@ -90,6 +90,38 @@ describe('parseGameAnalysis', () => {
       expect(result.issues.join(' ')).toMatch(/variants\[0\]/i);
     }
   });
+
+  it('rejects an unsupported simulation engine', () => {
+    const result = analyse({ ...validGame, simulation: 'slots' });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.join(' ')).toMatch(/simulation/i);
+    }
+  });
+
+  it('wires calibrated variants into every supported table game', () => {
+    const simulatedSlugs = [
+      'blackjack-6d-s17',
+      'blackjack-6d-h17',
+      'european-roulette',
+      'american-roulette',
+      'baccarat-banker',
+      'baccarat-player',
+      'craps-pass-line',
+    ];
+
+    for (const slug of simulatedSlugs) {
+      const game = getGameBySlug(slug);
+
+      expect(game?.simulation).toBeTruthy();
+      expect(game?.variants?.length).toBeGreaterThan(0);
+    }
+
+    for (const slug of ['jacks-or-better', 'slots-sample-a']) {
+      expect(getGameBySlug(slug)?.simulation).toBeUndefined();
+    }
+  });
 });
 
 describe('gameAnalysisClient', () => {

@@ -1,8 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import { baccaratVariants } from '@/lib/simulation/baccarat';
 import { blackjackVariants } from '@/lib/simulation/blackjack';
+import { crapsVariants } from '@/lib/simulation/craps';
 import { runSimulation } from '@/lib/simulation/engine';
+import {
+  americanRouletteVariants,
+  europeanRouletteVariants,
+} from '@/lib/simulation/roulette';
 import type { GameVariant, SimulationRequest } from '@/lib/simulation/types';
 import { validateSimulationParams } from '@/lib/simulation/validation';
+
+const tableGameVariants = [
+  ...europeanRouletteVariants,
+  ...americanRouletteVariants,
+  ...baccaratVariants,
+  ...crapsVariants,
+];
 
 const baseRequest = (
   overrides: Partial<SimulationRequest['params']> = {},
@@ -36,6 +49,65 @@ describe('blackjack outcome calibration', () => {
       expect(rtp * 100).toBeCloseTo(variant.rtpPercent, 8);
       expect((1 - rtp) * 100).toBeCloseTo(variant.houseEdgePercent, 8);
     }
+  });
+});
+
+describe('table game outcome calibration', () => {
+  it('produces normalized probability distributions that match published RTP', () => {
+    for (const variant of tableGameVariants) {
+      const total = variant.outcomes.reduce(
+        (sum, outcome) => sum + outcome.probability,
+        0,
+      );
+      const rtp = variant.outcomes.reduce(
+        (sum, outcome) => sum + outcome.probability * outcome.payout,
+        0,
+      );
+
+      expect(total).toBeCloseTo(1, 10);
+      expect(rtp * 100).toBeCloseTo(variant.rtpPercent, 8);
+      expect((1 - rtp) * 100).toBeCloseTo(variant.houseEdgePercent, 8);
+    }
+  });
+
+  it('matches the published house edges used in the catalog', () => {
+    const expectedHouseEdge: Array<[string, number]> = [
+      ['eu-straight-up', 2.7027],
+      ['us-even-money', 5.2632],
+      ['us-five-number', 7.8947],
+      ['banker-19to20', 1.058],
+      ['player-1to1', 1.235],
+      ['tie-8to1', 14.3596],
+      ['pass-line', 1.4141],
+      ['dont-pass', 1.3636],
+      ['any-7', 16.6667],
+      ['any-craps', 11.1111],
+    ];
+
+    for (const [id, houseEdge] of expectedHouseEdge) {
+      const variant = tableGameVariants.find((entry) => entry.id === id);
+
+      expect(variant).toBeDefined();
+      expect(variant?.houseEdgePercent).toBeCloseTo(houseEdge, 3);
+    }
+  });
+
+  it('handles push outcomes and multi-outcome distributions', () => {
+    const result = runSimulation({
+      variant: baccaratVariants[0],
+      params: {
+        variantId: baccaratVariants[0].id,
+        bankroll: 1_000,
+        baseWager: 10,
+        rounds: 100,
+        players: 200,
+        strategy: 'flat',
+        seed: 42,
+      },
+    });
+
+    expect(result.theoretical.hitFrequencyFraction).toBeCloseTo(0.4585974, 6);
+    expect(result.summary.meanNetPerUnit).toBeLessThan(0);
   });
 });
 

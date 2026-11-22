@@ -37,6 +37,10 @@ full `npm run test` before finishing.
   pass unvalidated analysis into `GameDetailPage`.
 - **Simulation validation.** The form and engine share
   `src/lib/simulation/validation.ts`; do not duplicate those rules.
+- **Simulation models.** Each supported game defines calibrated outcome
+  variants in `src/lib/simulation/<game>.ts` and is attached to its catalog
+  entry through `simulation` + `variants`. The detail page renders
+  `GameSimulator` for any game with a `simulation` id.
 - **UI follows the atom → molecule → organism split** under `src/components`.
   Reuse the existing kit before adding a second convention.
 - **i18n.** User-facing strings for shared components live in
