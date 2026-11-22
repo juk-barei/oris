@@ -1,4 +1,10 @@
+import { baccaratVariants } from './simulation/baccarat';
 import { blackjackVariants, getBlackjackVariant } from './simulation/blackjack';
+import { crapsVariants } from './simulation/craps';
+import {
+  americanRouletteVariants,
+  europeanRouletteVariants,
+} from './simulation/roulette';
 import type { Game } from '@/types/game';
 
 const s17Variants = blackjackVariants.filter((variant) =>
@@ -154,6 +160,8 @@ export const games: Game[] = [
       'Single-zero wheel with the standard 37-pocket layout. Useful as the reference point for comparing wheel and payout variants.',
     ruleSet: 'Single-zero wheel · standard straight and outside payouts',
     sources: ['Wheel audit', 'Simulation corpus'],
+    simulation: 'roulette',
+    variants: europeanRouletteVariants,
     ruleVariantBadges: [
       {
         id: 'single-zero',
@@ -280,6 +288,8 @@ export const games: Game[] = [
       'Eight-deck baccarat with the Banker bet evaluated after commission. The Player-bet comparison lives in the source workbook.',
     ruleSet: '8 decks · Banker bet · 5% commission',
     sources: ['Hand history corpus', 'Commission audit'],
+    simulation: 'baccarat',
+    variants: baccaratVariants,
     ruleVariantBadges: [
       {
         id: 'banker-commission',
@@ -361,6 +371,8 @@ export const games: Game[] = [
       'Double-zero wheel included to make the single-zero versus double-zero cost visible without leaving the catalog.',
     ruleSet: 'Double-zero wheel · standard payouts',
     sources: ['Wheel audit', 'Simulation corpus'],
+    simulation: 'roulette',
+    variants: americanRouletteVariants,
     ruleVariantBadges: [
       {
         id: 'double-zero',
@@ -445,6 +457,8 @@ export const games: Game[] = [
       'Standard pass-line bet with 1× odds. Odds multipliers are tracked separately so the base-game edge stays visible.',
     ruleSet: 'Pass line · 1× odds · standard 3-4-5 payout rules',
     sources: ['Simulation corpus', 'Wager audit'],
+    simulation: 'craps',
+    variants: crapsVariants,
     ruleVariantBadges: [
       {
         id: 'pass-line-bet',
@@ -486,6 +500,8 @@ export const games: Game[] = [
       'The Player bet on an eight-deck baccarat table. Included to make the commission-adjusted Banker versus Player comparison explicit.',
     ruleSet: '8 decks · Player bet · no commission',
     sources: ['Hand history corpus', 'Commission audit'],
+    simulation: 'baccarat',
+    variants: baccaratVariants,
     ruleVariantBadges: [
       {
         id: 'player-bet-no-comm',

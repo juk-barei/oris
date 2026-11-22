@@ -5,7 +5,15 @@ import {
   type Game,
   type GameCategory,
   type GameVolatility,
+  type SimulationEngineId,
 } from './games';
+
+const SIMULATION_ENGINE_IDS: readonly SimulationEngineId[] = [
+  'blackjack',
+  'roulette',
+  'baccarat',
+  'craps',
+];
 
 /**
  * Contract for the eventual game-analysis endpoint.
@@ -213,8 +221,13 @@ export function parseGameAnalysis(
     });
   }
 
-  if (value.simulation !== undefined && value.simulation !== 'blackjack') {
-    issues.push('simulation must be "blackjack" when provided.');
+  if (
+    value.simulation !== undefined &&
+    !SIMULATION_ENGINE_IDS.includes(value.simulation as SimulationEngineId)
+  ) {
+    issues.push(
+      'simulation must be a supported simulation engine when provided.',
+    );
   }
 
   if (value.variants !== undefined) {

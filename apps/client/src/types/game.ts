@@ -57,6 +57,12 @@ export interface AssetPaths {
 }
 
 /**
+ * Simulation engines with calibrated outcome distributions.
+ */
+export type SimulationEngineId =
+  'blackjack' | 'roulette' | 'baccarat' | 'craps';
+
+/**
  * Foundational data contract for the casino game catalog.
  */
 export interface Game {
@@ -99,7 +105,7 @@ export interface Game {
   /** Primary asset path shorthand */
   assetPath: string;
   /** Optional interactive simulation engine identifier */
-  simulation?: 'blackjack';
+  simulation?: SimulationEngineId;
   /** Available simulation rule variants */
   variants?: GameVariant[];
 }

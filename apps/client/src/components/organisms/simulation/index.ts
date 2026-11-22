@@ -1,2 +1,2 @@
-export * from './blackjack-simulator';
+export * from './game-simulator';
 export * from './simulation-results';

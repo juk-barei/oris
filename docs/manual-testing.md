@@ -23,7 +23,8 @@ the text that should appear on screen.
   **“No games match those filters”** and the **“Clear search and filters”**
   button. Click it; the full grid should return.
 - Open `/games/european-roulette` — expect the heading **“European Roulette”**,
-  **“Single-zero wheel”**, and the reference figures section.
+  **“Single-zero wheel”**, the reference figures section, and **“Simulation
+  configuration”**.
 - Open `/games/blackjack-6d-s17` — expect the heading
   **“Blackjack (6D, S17)”**, **“dealer stands on soft 17”**, **“99.54%”**, and
   **“Simulation configuration”**.
@@ -62,7 +63,12 @@ parameter. Production builds ignore it.
 - Clear **Bankroll** — expect the error **“Enter a bankroll above $0.”**
 - Set **Rounds** above `5000` — expect the error
   **“Use 1–5,000 whole rounds.”**
-- Open `/games/european-roulette` — expect the note
+- Open `/games/european-roulette`, set **Players** to `200` and **Rounds** to
+  `100`, then click **“Run simulation”** — expect the same summary and charts as
+  the blackjack run.
+- Open `/games/baccarat-banker` and `/games/craps-pass-line` — expect the
+  **“Simulation configuration”** panel with their rule variants.
+- Open `/games/jacks-or-better` — expect the note
   **“Simulation for this game is not implemented yet.”**
 
 ## 4. Automated checks

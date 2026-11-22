@@ -9,7 +9,7 @@ The app has three routes:
 
 - `/` — landing page with sample statistics.
 - `/games` — searchable, filterable game catalog.
-- `/games/$gameSlug` — game detail and Blackjack simulation.
+- `/games/$gameSlug` — game detail and table-game simulation.
 
 There is no authentication, persistent database, or HTTP API yet. Game
 analysis is served by a frontend adapter over the static catalog in
