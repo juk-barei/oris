@@ -124,6 +124,18 @@ describe('catalog routes', () => {
     ).toBeTruthy();
     expect(screen.getByText(/dealer stands on soft 17/i)).toBeTruthy();
     expect(screen.getByText('99.54%')).toBeTruthy();
+    expect(screen.getByRole('banner')).toBeTruthy();
+    expect(
+      screen
+        .getByRole('link', { name: /back to catalog/i })
+        .getAttribute('href'),
+    ).toBe('/games');
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /mathematical analysis/i,
+      }),
+    ).toBeTruthy();
   });
 
   it('runs the blackjack simulation from the detail page', async () => {
