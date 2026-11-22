@@ -62,13 +62,7 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
             ))}
           </dl>
         </section>
-        {game.simulation ? (
-          <GameSimulator game={game} />
-        ) : (
-          <div className="mt-8 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="h-fit rounded-sm border border-line bg-surface p-5">
-              <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
-             </aside>
+
         <section
           aria-labelledby="mathematical-analysis-heading"
           className="mt-10"
@@ -85,23 +79,27 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
               this game.
             </p>
           </div>
-         </section>
-          {game.simulation === 'blackjack' ? (
-            <BlackjackSimulator game={game} />
+
+          {game.simulation ? (
+            <GameSimulator game={game} />
           ) : (
             <div className="mt-6 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
               <aside className="h-fit rounded-sm border border-line bg-surface p-5">
                 <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
 
                 <section className="mt-4">
-                  <h2 className="text-base font-bold tracking-tight">Rule set</h2>
+                  <h2 className="text-base font-bold tracking-tight">
+                    Rule set
+                  </h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                     {game.ruleSet}
                   </p>
                 </section>
 
                 <section className="mt-6 border-t border-line pt-4">
-                  <h2 className="text-base font-bold tracking-tight">Sources</h2>
+                  <h2 className="text-base font-bold tracking-tight">
+                    Sources
+                  </h2>
                   <ul className="mt-2 space-y-2 text-xs text-ink-muted">
                     {game.sources.map((source) => (
                       <li key={source} className="flex items-start gap-2">
