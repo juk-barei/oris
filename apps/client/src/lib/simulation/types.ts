@@ -1,4 +1,41 @@
-export type StrategyId = 'flat' | 'martingale' | 'dalembert' | 'fibonacci';
+export const BETTING_STRATEGIES = [
+  'FLAT',
+  'MARTINGALE',
+  'REVERSE_MARTINGALE',
+] as const;
+
+export type StrategyId = (typeof BETTING_STRATEGIES)[number];
+
+export interface BettingStrategyConfig {
+  strategy: StrategyId;
+  baseWager: number;
+  tableMaxBet?: number;
+}
+
+export interface WagerState {
+  currentWager: number;
+  progressionStep: number;
+}
+
+export type TrialOutcome = 'win' | 'loss' | 'push';
+export type TerminationReason = 'completed' | 'bankrupt' | 'capped';
+
+export interface SimulationRunResult {
+  strategy: StrategyId;
+  terminationReason: TerminationReason;
+  finalBankroll: number;
+  trialsPlayed: number;
+}
+
+export interface StrategySummary {
+  strategy: StrategyId;
+  runs: number;
+  bankruptCount: number;
+  cappedCount: number;
+  completedCount: number;
+  /** Percentage of runs unable to fund the next wager; capped runs are separate. */
+  ruinRate: number;
+}
 
 export interface Outcome {
   /** Total return per 1 unit staked: 0 = loss, 1 = push, 2 = even-money win. */
@@ -20,13 +57,11 @@ export interface GameVariant {
   outcomes: Outcome[];
 }
 
-export interface SimulationParams {
+export interface SimulationParams extends BettingStrategyConfig {
   variantId: string;
   bankroll: number;
-  baseWager: number;
   rounds: number;
   players: number;
-  strategy: StrategyId;
   seed: number;
 }
 
@@ -70,6 +105,8 @@ export interface SimulationResult {
   params: SimulationParams;
   theoretical: SimulationTheoretical;
   summary: SimulationSummary;
+  runResults: SimulationRunResult[];
+  strategySummaries?: StrategySummary[];
   terminalHistogram: HistogramBin[];
   convergence: number[];
   ruinCurve: number[];

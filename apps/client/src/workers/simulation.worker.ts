@@ -1,4 +1,4 @@
-import { runSimulation } from '../lib/simulation/engine';
+import { runSimulationComparison } from '../lib/simulation/comparison';
 import type { WorkerRequest, WorkerResponse } from '../lib/simulation/types';
 
 // SAFETY: this module is only loaded as a dedicated worker, so `self` exposes
@@ -12,9 +12,12 @@ scope.onmessage = (event) => {
   if (event.data?.type !== 'run') return;
 
   try {
-    const result = runSimulation(event.data.request, (completed, total) => {
-      scope.postMessage({ type: 'progress', completed, total });
-    });
+    const result = runSimulationComparison(
+      event.data.request,
+      (completed, total) => {
+        scope.postMessage({ type: 'progress', completed, total });
+      },
+    );
     scope.postMessage({ type: 'result', result });
   } catch (error) {
     scope.postMessage({

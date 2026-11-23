@@ -1,4 +1,35 @@
-import type { SimulationParams } from './types';
+import { en } from '@/i18n';
+import { BETTING_STRATEGIES } from './types';
+import type { BettingStrategyConfig, SimulationParams } from './types';
+
+export type BettingStrategyValidationErrors = Partial<
+  Record<keyof BettingStrategyConfig, string>
+>;
+
+export function validateBettingStrategyConfig(
+  config: BettingStrategyConfig,
+): BettingStrategyValidationErrors {
+  const errors: BettingStrategyValidationErrors = {};
+
+  if (!BETTING_STRATEGIES.includes(config.strategy)) {
+    errors.strategy = en.simulation.invalidStrategy;
+  }
+
+  if (!Number.isFinite(config.baseWager) || config.baseWager <= 0) {
+    errors.baseWager = 'Enter a wager above $0.';
+  }
+
+  if (
+    config.tableMaxBet !== undefined &&
+    (!Number.isFinite(config.tableMaxBet) ||
+      config.tableMaxBet <= 0 ||
+      config.tableMaxBet < config.baseWager)
+  ) {
+    errors.tableMaxBet = en.simulation.invalidTableMaxBet;
+  }
+
+  return errors;
+}
 
 export type SimulationValidationErrors = Partial<
   Record<keyof SimulationParams, string>
@@ -12,15 +43,14 @@ export type SimulationValidationErrors = Partial<
 export function validateSimulationParams(
   params: SimulationParams,
 ): SimulationValidationErrors {
-  const errors: SimulationValidationErrors = {};
+  const errors: SimulationValidationErrors =
+    validateBettingStrategyConfig(params);
 
   if (!Number.isFinite(params.bankroll) || params.bankroll <= 0) {
     errors.bankroll = 'Enter a bankroll above $0.';
   }
 
-  if (!Number.isFinite(params.baseWager) || params.baseWager <= 0) {
-    errors.baseWager = 'Enter a wager above $0.';
-  } else if (params.baseWager > params.bankroll) {
+  if (!errors.baseWager && params.baseWager > params.bankroll) {
     errors.baseWager = 'The base wager cannot exceed the bankroll.';
   }
 

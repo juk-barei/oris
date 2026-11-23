@@ -1,5 +1,8 @@
-import { Badge, Stat } from '@/components/atom';
+import { Stat } from '@/components/atom';
+import { en } from '@/i18n';
 import type { SimulationResult } from '@/lib/simulation/types';
+import { summarizeStrategyRuns } from '@/lib/simulation/strategy-stats';
+import { StrategyComparison } from './strategy-comparison';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import {
   formatCurrency,
@@ -27,11 +30,10 @@ export function SimulationSummary({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className={SECTION_LABEL_CLASS}>Simulation summary</h2>
-        <div className="flex flex-wrap gap-1.5">
-          <Badge variant="outline">{variantLabel}</Badge>
-          <Badge variant="outline">{strategyLabel}</Badge>
-          <Badge variant="outline">seed {params.seed}</Badge>
-        </div>
+        <p className="text-xs text-ink-muted">
+          {variantLabel} · {strategyLabel} · {en.simulationComparison.seed}{' '}
+          <span className="font-mono">{params.seed}</span>
+        </p>
       </div>
 
       <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
@@ -86,6 +88,11 @@ export function SimulationSummary({
         {formatCurrency(params.baseWager)} base wager ·{' '}
         {(result.durationMs / 1000).toFixed(1)}s
       </p>
+      <StrategyComparison
+        summaries={
+          result.strategySummaries ?? summarizeStrategyRuns(result.runResults)
+        }
+      />
     </section>
   );
 }
