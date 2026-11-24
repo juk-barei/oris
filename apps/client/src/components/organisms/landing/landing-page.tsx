@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { cn } from 'cn';
-import { Badge, Stat, buttonVariants } from '@/components/atom';
+import { Stat, buttonVariants } from '@/components/atom';
+import { SiteHeader } from '@/components/molecules/common';
 import { VolatilityBadge } from '@/components/molecules/game';
 import {
   formatCount,
@@ -57,47 +58,7 @@ const approach = [
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-surface text-ink">
-      <header className="sticky top-0 z-10 border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <a href="#" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-action text-sm font-bold text-on-action">
-              O
-            </span>
-            <span className="text-sm font-bold tracking-tight">Oris</span>
-            <Badge variant="outline" className="hidden sm:inline-flex">
-              Dev
-            </Badge>
-          </a>
-
-          <nav
-            aria-label="Landing sections"
-            className="hidden items-center gap-6 md:flex"
-          >
-            <a
-              href="#overview"
-              className="text-xs text-ink-muted hover:text-ink"
-            >
-              Overview
-            </a>
-            <a href="#games" className="text-xs text-ink-muted hover:text-ink">
-              Sample games
-            </a>
-            <a
-              href="#methodology"
-              className="text-xs text-ink-muted hover:text-ink"
-            >
-              Methodology
-            </a>
-          </nav>
-
-          <Link
-            to="/games"
-            className="rounded-sm bg-action px-3 py-1.5 text-xs font-semibold text-on-action hover:bg-action-strong"
-          >
-            Explore Games
-          </Link>
-        </div>
-      </header>
+      <SiteHeader variant="landing" />
 
       <main>
         <section

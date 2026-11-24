@@ -1,8 +1,39 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderRoute } from '../support/render-route';
 
 describe('LandingPage', () => {
+  it('renders the header navigation and brand identity', async () => {
+    renderRoute('/');
+
+    const header = await screen.findByRole('banner');
+    expect(header).toBeTruthy();
+
+    const brandLink = within(header).getByRole('link', { name: /oris.*dev/i });
+    expect(brandLink.getAttribute('href')).toBe('/');
+
+    const nav = within(header).getByRole('navigation', {
+      name: /landing sections/i,
+    });
+    expect(nav).toBeTruthy();
+
+    const overviewLink = within(nav).getByRole('link', { name: /overview/i });
+    expect(overviewLink.getAttribute('href')).toBe('#overview');
+
+    const gamesLink = within(nav).getByRole('link', { name: /sample games/i });
+    expect(gamesLink.getAttribute('href')).toBe('#games');
+
+    const methodologyLink = within(nav).getByRole('link', {
+      name: /methodology/i,
+    });
+    expect(methodologyLink.getAttribute('href')).toBe('#methodology');
+
+    const headerCta = within(header).getByRole('link', {
+      name: /explore games/i,
+    });
+    expect(headerCta.getAttribute('href')).toBe('/games');
+  });
+
   it('renders the headline and introduction', async () => {
     renderRoute('/');
 

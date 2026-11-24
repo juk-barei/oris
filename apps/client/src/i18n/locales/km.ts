@@ -32,6 +32,14 @@ export const km: TranslationSchema = {
     reverseMartingaleNote:
       'Martingale បញ្ច្រាស / Paroli បង្កើនប្រាក់ភ្នាល់ទ្វេដងបន្ទាប់ពីឈ្នះ ហើយកំណត់ទៅប្រាក់ភ្នាល់គោលវិញពេលចាញ់។ ពេលស្មើ ប្រាក់ភ្នាល់នៅដដែល។ ការបង្កើនប្រាក់ភ្នាល់មិនផ្លាស់ប្តូរផលត្រឡប់រំពឹងទុកតាមទ្រឹស្តីក្នុងមួយឯកតាភ្នាល់ទេ។',
   },
+  landingNav: {
+    brand: 'Oris',
+    devBadge: 'Dev',
+    overview: 'ទិដ្ឋភាពទូទៅ',
+    sampleGames: 'ហ្គេមគំរូ',
+    methodology: 'វិធីសាស្ត្រ',
+    exploreGames: 'ស្វែងយល់ពីហ្គេម',
+  },
   common: {
     save: 'រក្សាទុក',
     cancel: 'បោះបង់',
