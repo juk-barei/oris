@@ -1,5 +1,7 @@
 import { createRng } from './rng';
 import { buildHistogram, quantileFromSorted } from './stats';
+import { nextWager } from './strategies';
+import { validateSimulationParams } from './validation';
 import type {
   GameVariant,
   HistogramBin,
@@ -7,15 +9,15 @@ import type {
   SimulationParams,
   SimulationRequest,
   SimulationResult,
+  SimulationRunResult,
   SimulationSummary,
   SimulationTheoretical,
-  StrategyId,
+  TerminationReason,
 } from './types';
 
 const MAX_SAMPLE_PATHS = 500;
 const DISPLAY_PATH_COUNT = 8;
 const HISTOGRAM_BINS = 40;
-const FIBONACCI_MAX_INDEX = 40;
 
 function theoreticalFromOutcomes(variant: GameVariant): SimulationTheoretical {
   let rtpFraction = 0;
@@ -72,57 +74,6 @@ function samplePayout(
   }
 
   return outcomes[low].payout;
-}
-
-import { validateSimulationParams } from './validation';
-
-function fibonacci(index: number): number {
-  let previous = 1;
-  let current = 1;
-  for (let i = 0; i < index; i += 1) {
-    const next = previous + current;
-    previous = current;
-    current = next;
-  }
-  return previous;
-}
-
-function nextWager(
-  strategy: StrategyId,
-  currentWager: number,
-  baseWager: number,
-  payout: number,
-  fibonacciIndex: number,
-): { wager: number; fibonacciIndex: number } {
-  if (payout === 1) {
-    return { wager: currentWager, fibonacciIndex };
-  }
-
-  const won = payout > 1;
-
-  switch (strategy) {
-    case 'martingale':
-      return {
-        wager: won ? baseWager : currentWager * 2,
-        fibonacciIndex,
-      };
-    case 'dalembert':
-      return {
-        wager: won
-          ? Math.max(baseWager, currentWager - baseWager)
-          : currentWager + baseWager,
-        fibonacciIndex,
-      };
-    case 'fibonacci': {
-      const index = won
-        ? Math.max(0, fibonacciIndex - 2)
-        : Math.min(FIBONACCI_MAX_INDEX, fibonacciIndex + 1);
-      return { wager: baseWager * fibonacci(index), fibonacciIndex: index };
-    }
-    case 'flat':
-    default:
-      return { wager: baseWager, fibonacciIndex };
-  }
 }
 
 function validateParams(params: SimulationParams): void {
@@ -199,6 +150,7 @@ export function runSimulation(
 
   const { players, rounds, bankroll, baseWager, strategy } = params;
   const terminalWealth = new Array<number>(players);
+  const runResults: SimulationRunResult[] = [];
   const ruinByRound = new Int32Array(rounds + 1);
   const roundNet = new Float64Array(rounds);
   const roundStake = new Float64Array(rounds);
@@ -227,15 +179,26 @@ export function runSimulation(
     const path = sampled ? sampledWealths[sampleCursor] : null;
 
     let currentBankroll = bankroll;
-    let currentWager = baseWager;
-    let fibonacciIndex = 0;
+    let wagerState = nextWager(
+      strategy,
+      { currentWager: baseWager, progressionStep: 0 },
+      null,
+      params,
+    );
     let roundsPlayed = 0;
-    let ruined = false;
+    let terminationReason: TerminationReason = 'completed';
 
+    // Only scheduled trials are checked: no hypothetical wager after the horizon.
     for (let round = 1; round <= rounds; round += 1) {
+      const currentWager = wagerState.currentWager;
+      // Bankroll takes precedence when the required wager breaches both limits.
       if (currentBankroll < currentWager) {
         ruinByRound[round] += 1;
-        ruined = true;
+        terminationReason = 'bankrupt';
+        break;
+      }
+      if (params.tableMaxBet !== undefined && currentWager > params.tableMaxBet) {
+        terminationReason = 'capped';
         break;
       }
 
@@ -248,15 +211,12 @@ export function runSimulation(
       roundNet[round - 1] += net;
       roundStake[round - 1] += currentWager;
 
-      const next = nextWager(
+      wagerState = nextWager(
         strategy,
-        currentWager,
-        baseWager,
-        payout,
-        fibonacciIndex,
+        wagerState,
+        payout > 1 ? 'win' : payout < 1 ? 'loss' : 'push',
+        params,
       );
-      currentWager = next.wager;
-      fibonacciIndex = next.fibonacciIndex;
 
       if (path) path.push(currentBankroll);
     }
@@ -267,7 +227,13 @@ export function runSimulation(
 
     terminalWealth[player] = currentBankroll;
     roundsPlayedTotal += roundsPlayed;
-    if (ruined) ruinedPlayers += 1;
+    runResults.push({
+      strategy,
+      terminationReason,
+      finalBankroll: currentBankroll,
+      trialsPlayed: roundsPlayed,
+    });
+    if (terminationReason === 'bankrupt') ruinedPlayers += 1;
     if (sampled) sampleCursor += 1;
 
     if ((player + 1) % progressEvery === 0 || player === players - 1) {
@@ -322,6 +288,7 @@ export function runSimulation(
     variantId: variant.id,
     params,
     theoretical,
+    runResults,
     summary: buildSummary(
       terminalWealth,
       roundsPlayedTotal,

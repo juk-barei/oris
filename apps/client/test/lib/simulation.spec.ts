@@ -27,7 +27,7 @@ const baseRequest = (
     baseWager: 10,
     rounds: 100,
     players: 200,
-    strategy: 'flat',
+    strategy: 'FLAT',
     seed: 42,
     ...overrides,
   },
@@ -101,7 +101,7 @@ describe('table game outcome calibration', () => {
         baseWager: 10,
         rounds: 100,
         players: 200,
-        strategy: 'flat',
+        strategy: 'FLAT',
         seed: 42,
       },
     });
@@ -160,7 +160,7 @@ describe('runSimulation', () => {
         baseWager: 30,
         rounds: 10,
         players: 10,
-        strategy: 'flat',
+        strategy: 'FLAT',
         seed: 7,
       },
     });

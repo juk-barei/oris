@@ -1,5 +1,6 @@
 import type { SimulationResult } from '@/lib/simulation/types';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
+import { en } from '@/i18n';
 import {
   formatCurrency,
   formatFractionPercent,
@@ -12,13 +13,9 @@ export interface PedagogicalNoteProps {
 }
 
 const strategyNotes: Record<SimulationResult['params']['strategy'], string> = {
-  flat: 'Flat betting isolates the house edge: the average loss should converge toward the theoretical expected value.',
-  martingale:
-    'Martingale doubles the wager after a loss. The progression looks safe in short runs but forces a wager above the remaining bankroll during long losing streaks.',
-  dalembert:
-    "D'Alembert raises the wager by one base unit after a loss and lowers it by one unit after a win.",
-  fibonacci:
-    'Fibonacci advances one step after a loss and retreats two steps after a win. It grows more slowly than Martingale but still exposes the bankroll to long streaks.',
+  FLAT: en.simulation.flatNote,
+  MARTINGALE: en.simulation.martingaleNote,
+  REVERSE_MARTINGALE: en.simulation.reverseMartingaleNote,
 };
 
 export function PedagogicalNote({

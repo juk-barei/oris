@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { runSimulation } from '@/lib/simulation/engine';
+import { runSimulationComparison } from '@/lib/simulation/comparison';
 import type {
   SimulationRequest,
   SimulationResult,
@@ -141,7 +141,7 @@ export function useSimulation() {
       allRequests.forEach(({ request: currentRequest, isPrimary }) => {
         if (typeof Worker === 'undefined') {
           try {
-            const result = runSimulation(currentRequest);
+            const result = runSimulationComparison(currentRequest);
             finish(result, isPrimary);
           } catch (error) {
             fail(

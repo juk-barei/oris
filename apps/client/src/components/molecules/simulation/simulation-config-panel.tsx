@@ -7,6 +7,7 @@ import {
 } from '@/components/atom';
 import type { GameVariant } from '@/lib/simulation/types';
 import type { SimulationStatus } from '@/hooks/use-simulation';
+import { en } from '@/i18n';
 import { SECTION_LABEL_CLASS, FIELD_LABEL_CLASS } from '@/lib/utils';
 import {
   STRATEGY_OPTIONS,
@@ -26,7 +27,10 @@ export interface SimulationConfigPanelProps {
   comparing: boolean;
   onComparingChange: (comparing: boolean) => void;
   onVariantChange: (variantId: string) => void;
-  onNumberChange: (field: SimulationNumberField, value: number) => void;
+  onNumberChange: (
+    field: SimulationNumberField,
+    value: number | undefined,
+  ) => void;
   onStrategyChange: (strategy: SimulationFormValues['strategy']) => void;
   onRun: () => void;
   onCancel: () => void;
@@ -35,19 +39,21 @@ export interface SimulationConfigPanelProps {
 interface NumberFieldProps {
   id: string;
   label: string;
-  value: number;
+  value: number | undefined;
+  optional?: boolean;
   min?: number;
   max?: number;
-  step?: number;
+  step?: number | 'any';
   hint?: string;
   error?: string;
-  onChange: (value: number) => void;
+  onChange: (value: number | undefined) => void;
 }
 
 function NumberField({
   id,
   label,
   value,
+  optional = false,
   min,
   max,
   step,
@@ -67,10 +73,20 @@ function NumberField({
         min={min}
         max={max}
         step={step}
-        value={Number.isFinite(value) ? value : ''}
+        value={value !== undefined && Number.isFinite(value) ? value : ''}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-        onChange={(event) => onChange(event.target.valueAsNumber)}
+        aria-describedby={
+          error ? `${id}-error` : hint ? `${id}-hint` : undefined
+        }
+        onChange={(event) =>
+          onChange(
+            optional &&
+              event.target.value === '' &&
+              !event.target.validity.badInput
+              ? undefined
+              : event.target.valueAsNumber,
+          )
+        }
         className="font-mono"
       />
       {error ? (
@@ -82,7 +98,11 @@ function NumberField({
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1 text-[11px] text-ink-muted">{hint}</p>
+        hint && (
+          <p id={`${id}-hint`} className="mt-1 text-[11px] text-ink-muted">
+            {hint}
+          </p>
+        )
       )}
     </div>
   );
@@ -217,6 +237,18 @@ export function SimulationConfigPanel({
             onChange={(value) => onNumberChange('players', value)}
           />
         </div>
+
+        <NumberField
+          id="simulation-table-max-bet"
+          label={en.simulation.tableMaxBet}
+          value={values.tableMaxBet}
+          optional
+          min={values.baseWager}
+          step="any"
+          hint={en.simulation.tableMaxBetHint}
+          error={errors.tableMaxBet}
+          onChange={(value) => onNumberChange('tableMaxBet', value)}
+        />
 
         <NumberField
           id="simulation-seed"

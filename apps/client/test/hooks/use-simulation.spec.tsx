@@ -18,7 +18,7 @@ const baseRequest = (): SimulationRequest => ({
     baseWager: 10,
     rounds: 100,
     players: 200,
-    strategy: 'flat',
+    strategy: 'FLAT',
     seed: 42,
   },
 });

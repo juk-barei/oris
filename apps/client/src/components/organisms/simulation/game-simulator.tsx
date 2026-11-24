@@ -51,6 +51,7 @@ export function GameSimulator({ game }: GameSimulatorProps) {
     (simulation.result.params.variantId !== values.variantId ||
       simulation.result.params.bankroll !== values.bankroll ||
       simulation.result.params.baseWager !== values.baseWager ||
+      simulation.result.params.tableMaxBet !== values.tableMaxBet ||
       simulation.result.params.rounds !== values.rounds ||
       simulation.result.params.players !== values.players ||
       simulation.result.params.strategy !== values.strategy ||
@@ -58,10 +59,18 @@ export function GameSimulator({ game }: GameSimulatorProps) {
       comparing !== runComparing),
   );
 
-  const handleNumberChange = (field: SimulationNumberField, value: number) => {
+  const handleNumberChange = (
+    field: SimulationNumberField,
+    value: number | undefined,
+  ) => {
     setValues((previous) => ({
       ...previous,
-      [field]: Number.isFinite(value) ? value : Number.NaN,
+      [field]:
+        field === 'tableMaxBet' && value === undefined
+          ? undefined
+          : Number.isFinite(value)
+            ? value
+            : Number.NaN,
     }));
   };
 

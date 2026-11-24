@@ -1,4 +1,35 @@
 export const en = {
+  simulationComparison: {
+    title: 'Strategy comparison',
+    strategy: 'Strategy',
+    runs: 'Total runs',
+    bankrupt: 'Bankrupt',
+    capped: 'Capped',
+    completed: 'Completed',
+    ruinRate: 'Ruin rate',
+    seed: 'seed',
+    explanation:
+      'Each strategy uses the same configuration and random seed. Counts represent individual player runs; charts show the selected strategy.',
+    ruinDefinition:
+      'Ruin rate = bankrupt runs / total runs. Bankrupt means unable to fund the next scheduled wager; capped means the wager exceeds the table maximum. Capped runs are counted separately. Bankroll is checked first when both limits are exceeded.',
+  },
+  simulation: {
+    invalidStrategy: 'Choose a supported betting progression.',
+    invalidTableMaxBet:
+      'Enter a table maximum at least equal to the base wager.',
+    flatBetting: 'Flat Betting',
+    martingale: 'Martingale',
+    reverseMartingale: 'Reverse Martingale / Paroli',
+    tableMaxBet: 'Table Maximum Bet (optional)',
+    tableMaxBetHint:
+      'Leave blank for no table limit. Must be at least the base wager.',
+    flatNote:
+      'Flat betting keeps the base wager constant. Staking patterns do not change the theoretical expected return per unit staked.',
+    martingaleNote:
+      'Martingale doubles the wager after a loss and resets to the base on a win. Losing streaks can require a wager above the bankroll or table limit. Pushes keep the wager unchanged.',
+    reverseMartingaleNote:
+      'Reverse Martingale / Paroli doubles the wager after a win and resets to the base on a loss. Pushes keep the wager unchanged. Progressive staking does not change the theoretical expected return per unit staked.',
+  },
   common: {
     save: 'Save',
     cancel: 'Cancel',
