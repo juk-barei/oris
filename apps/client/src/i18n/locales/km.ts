@@ -40,6 +40,26 @@ export const km: TranslationSchema = {
     methodology: 'វិធីសាស្ត្រ',
     exploreGames: 'ស្វែងយល់ពីហ្គេម',
   },
+  landingHero: {
+    title: 'មើលការពិតដែលគណិតវិទ្យាបង្ហាញ។',
+    description:
+      'Oris បំប្លែងប្រវត្តិល្បែង ច្បាប់ល្បែង និងលទ្ធផលសាកល្បងទៅជាទិន្នន័យ RTP ផលចំណេញមេ និងកម្រិតប្រែប្រួលដែលអាចប្រៀបធៀបបានសម្រាប់ហ្គេមកាស៊ីណូ។ និយមន័យដូចគ្នាសម្រាប់គ្រប់ហ្គេម។',
+    exploreGames: 'ស្វែងយល់ពីហ្គេម',
+    readMethodology: 'អានវិធីសាស្ត្រ',
+    houseEdgeTitle: 'ផលចំណេញមេតាមហ្គេម',
+    houseEdgeNote: 'កាន់តែទាប កាន់តែល្អសម្រាប់អ្នកលេង',
+  },
+  landingMetrics: {
+    sectionLabel: 'សេចក្តីសង្ខេបទិន្នន័យគ្របដណ្តប់',
+    gamesTracked: 'ហ្គេមដែលបានតាមដាន',
+    gamesTrackedNote: 'តុ ម៉ាស៊ីនស្លុត វីដេអូបៀ',
+    roundsAnalyzed: 'ជុំដែលបានវិភាគ',
+    roundsAnalyzedNote: 'ទិន្នន័យគំរូ',
+    medianRtp: 'RTP មធ្យម',
+    medianRtpNote: 'លើគ្រប់ហ្គេមដែលបានតាមដាន',
+    dataSources: 'ប្រភពទិន្នន័យ',
+    dataSourcesNote: 'របាយការណ៍ ការសាកល្បង កំណត់ត្រាដៃ',
+  },
   common: {
     save: 'រក្សាទុក',
     cancel: 'បោះបង់',

@@ -38,6 +38,26 @@ export const en = {
     methodology: 'Methodology',
     exploreGames: 'Explore Games',
   },
+  landingHero: {
+    title: 'See what the math actually says.',
+    description:
+      'Oris turns hand histories, rule sets, and simulation output into comparable RTP, house-edge, and volatility figures for casino games. Same definitions, every title.',
+    exploreGames: 'Explore Games',
+    readMethodology: 'Read the methodology',
+    houseEdgeTitle: 'House edge by game',
+    houseEdgeNote: 'Lower is better for the player',
+  },
+  landingMetrics: {
+    sectionLabel: 'Coverage summary',
+    gamesTracked: 'Games tracked',
+    gamesTrackedNote: 'tables, slots, video poker',
+    roundsAnalyzed: 'Rounds analyzed',
+    roundsAnalyzedNote: 'sample corpus',
+    medianRtp: 'Median RTP',
+    medianRtpNote: 'across tracked titles',
+    dataSources: 'Data sources',
+    dataSourcesNote: 'reports, sims, hand logs',
+  },
   common: {
     save: 'Save',
     cancel: 'Cancel',
