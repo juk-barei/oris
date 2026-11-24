@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router';
-import { cn } from 'cn';
-import { Stat, buttonVariants } from '@/components/atom';
+import { buttonVariants } from '@/components/atom';
 import { SiteHeader } from '@/components/molecules/common';
+import { CoverageSummary, HouseEdgeCard } from '@/components/molecules/landing';
 import { VolatilityBadge } from '@/components/molecules/game';
+import { en } from '@/i18n';
 import {
   formatCount,
   formatPercentValue,
@@ -22,23 +23,10 @@ const landingGames = [
   return game ? [{ game, shortLabel }] : [];
 });
 
-const metrics = [
-  {
-    label: 'Games tracked',
-    value: String(games.length),
-    note: 'tables, slots, video poker',
-  },
-  { label: 'Rounds analyzed', value: '12.4M', note: 'sample corpus' },
-  { label: 'Median RTP', value: '97.8%', note: 'across tracked titles' },
-  { label: 'Data sources', value: '6', note: 'reports, sims, hand logs' },
-] as const;
-
 const houseEdgeRows = landingGames.map(({ game, shortLabel }) => ({
   label: shortLabel,
   value: game.houseEdgePercent,
 }));
-
-const maxEdge = Math.max(...houseEdgeRows.map((row) => row.value));
 
 const approach = [
   {
@@ -63,17 +51,16 @@ export function LandingPage() {
       <main>
         <section
           id="overview"
+          aria-label="Overview"
           className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pt-20"
         >
           <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
             <div>
               <h1 className="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
-                See what the math actually says.
+                {en.landingHero.title}
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted">
-                Oris turns hand histories, rule sets, and simulation output into
-                comparable RTP, house-edge, and volatility figures for casino
-                games. Same definitions, every title.
+                {en.landingHero.description}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -81,7 +68,7 @@ export function LandingPage() {
                   to="/games"
                   className={buttonVariants({ className: 'px-4 text-xs' })}
                 >
-                  Explore Games
+                  {en.landingHero.exploreGames}
                 </Link>
                 <a
                   href="#methodology"
@@ -90,69 +77,16 @@ export function LandingPage() {
                     className: 'px-4 text-xs',
                   })}
                 >
-                  Read the methodology
+                  {en.landingHero.readMethodology}
                 </a>
               </div>
             </div>
 
-            <div className="rounded-sm border border-line-strong bg-subtle p-5">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[11px] font-semibold text-ink-muted">
-                  House edge by game
-                </p>
-              </div>
-
-              <div className="mt-6 space-y-4" aria-hidden="true">
-                {houseEdgeRows.map((row) => (
-                  <div
-                    key={row.label}
-                    className="grid grid-cols-[76px_1fr_44px] items-center gap-3"
-                  >
-                    <span className="text-[11px] text-ink-muted">
-                      {row.label}
-                    </span>
-                    <span className="h-2.5 overflow-hidden bg-line">
-                      <span
-                        className={cn(
-                          'block h-full',
-                          row.value > 5 ? 'bg-negative' : 'bg-action',
-                        )}
-                        style={{ width: `${(row.value / maxEdge) * 100}%` }}
-                      />
-                    </span>
-                    <span className="text-right font-mono text-[11px] tabular-nums text-ink-muted">
-                      {row.value.toFixed(2)}%
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 border-t border-line-strong pt-3">
-                <p className="text-[11px] leading-relaxed text-ink-muted font-bold">
-                  Lower is better for the player
-                </p>
-              </div>
-            </div>
+            <HouseEdgeCard rows={houseEdgeRows} />
           </div>
         </section>
 
-        <section
-          aria-label="Coverage summary"
-          className="border-y border-line bg-subtle"
-        >
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-line px-0 md:grid-cols-4">
-            {metrics.map((metric) => (
-              <Stat
-                key={metric.label}
-                label={metric.label}
-                value={metric.value}
-                hint={metric.note}
-                size="lg"
-                className="bg-surface px-5 py-5"
-              />
-            ))}
-          </dl>
-        </section>
+        <CoverageSummary gamesCount={games.length} />
 
         <section id="games" className="mx-auto max-w-6xl px-5 py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
