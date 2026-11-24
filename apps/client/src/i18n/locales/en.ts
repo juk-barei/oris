@@ -30,6 +30,14 @@ export const en = {
     reverseMartingaleNote:
       'Reverse Martingale / Paroli doubles the wager after a win and resets to the base on a loss. Pushes keep the wager unchanged. Progressive staking does not change the theoretical expected return per unit staked.',
   },
+  landingNav: {
+    brand: 'Oris',
+    devBadge: 'Dev',
+    overview: 'Overview',
+    sampleGames: 'Sample games',
+    methodology: 'Methodology',
+    exploreGames: 'Explore Games',
+  },
   common: {
     save: 'Save',
     cancel: 'Cancel',
