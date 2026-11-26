@@ -184,6 +184,51 @@ describe('LandingPage', () => {
     ).toBeTruthy();
   });
 
+  it('renders the bottom CTA banner and educational disclaimer footer', async () => {
+    renderRoute('/');
+
+    const ctaRegion = await screen.findByRole('region', {
+      name: /start with the numbers/i,
+    });
+    expect(ctaRegion).toBeTruthy();
+    expect(
+      within(ctaRegion).getByText(/see a glimpse of how rigged the system is/i),
+    ).toBeTruthy();
+
+    const backToTop = within(ctaRegion).getByRole('link', {
+      name: /back to top/i,
+    });
+    expect(backToTop.getAttribute('href')).toBe('#overview');
+
+    const footer = screen.getByRole('contentinfo');
+    expect(
+      within(footer).getByText(
+        new RegExp(
+          `Copyright ${new Date().getFullYear()} Oris\\. Statistical analysis, not gambling advice\\.`,
+        ),
+      ),
+    ).toBeTruthy();
+
+    const footerNav = within(footer).getByRole('navigation', {
+      name: /footer/i,
+    });
+    expect(
+      within(footerNav)
+        .getByRole('link', { name: /sample data/i })
+        .getAttribute('href'),
+    ).toBe('#games');
+    expect(
+      within(footerNav)
+        .getByRole('link', { name: /overview/i })
+        .getAttribute('href'),
+    ).toBe('#overview');
+    expect(
+      within(footerNav)
+        .getByRole('link', { name: /methodology/i })
+        .getAttribute('href'),
+    ).toBe('#methodology');
+  });
+
   it('links to the game catalog from the landing CTAs', async () => {
     renderRoute('/');
 

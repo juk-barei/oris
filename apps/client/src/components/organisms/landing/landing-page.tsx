@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { buttonVariants } from '@/components/atom';
-import { SiteHeader } from '@/components/molecules/common';
+import { SiteFooter, SiteHeader } from '@/components/molecules/common';
 import {
   CoverageSummary,
+  CtaBanner,
   HouseEdgeCard,
   MethodologySection,
   SampleGamesTable,
@@ -81,46 +82,10 @@ export function LandingPage() {
 
         <MethodologySection />
 
-        <section className="mx-auto max-w-6xl px-5 py-14">
-          <div className="rounded-sm bg-action px-6 py-8 text-on-action md:flex md:items-center md:justify-between md:gap-8 md:px-8">
-            <div>
-              <h2 className="text-xl font-bold tracking-tight">
-                Start with the numbers.
-              </h2>
-              <h3 className="mt-1 max-w-xl text-xs leading-relaxed text-on-action-muted">
-                Before you bet all your savings or sell your family's
-                properties, see a glimpse of how rigged the system is.
-              </h3>
-            </div>
-            <a
-              href="#overview"
-              className="mt-5 inline-flex rounded-sm bg-surface px-4 py-2 text-xs font-semibold text-action hover:bg-action-soft md:mt-0"
-            >
-              Back to top
-            </a>
-          </div>
-        </section>
+        <CtaBanner />
       </main>
 
-      <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-[11px] text-ink-muted md:flex-row md:items-center md:justify-between">
-          <p>
-            Copyright {new Date().getFullYear()} Oris. Statistical analysis, not
-            gambling advice.
-          </p>
-          <nav aria-label="Footer" className="flex gap-4">
-            <a href="#games" className="hover:text-ink">
-              Sample data
-            </a>
-            <a href="#overview" className="hover:text-ink">
-              Overview
-            </a>
-            <a href="#methodology" className="hover:text-ink">
-              Methodology
-            </a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter variant="landing" />
     </div>
   );
 }
