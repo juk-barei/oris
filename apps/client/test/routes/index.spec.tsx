@@ -151,8 +151,36 @@ describe('LandingPage', () => {
     });
     expect(rouletteLink.getAttribute('href')).toBe('/games/european-roulette');
     expect(within(table).getByText('3,240,118')).toBeTruthy();
+  });
+
+  it('renders the educational methodology section with all three principles', async () => {
+    renderRoute('/');
+
+    const methodologySection = await screen.findByRole('region', {
+      name: /how the numbers are built/i,
+    });
+    expect(methodologySection.getAttribute('id')).toBe('methodology');
+
+    const articles = within(methodologySection).getAllByRole('article');
+    expect(articles).toHaveLength(3);
+
     expect(
-      screen.getByRole('heading', { name: /how the numbers are built/i }),
+      within(methodologySection).getByRole('heading', {
+        level: 3,
+        name: 'One metric vocabulary',
+      }),
+    ).toBeTruthy();
+    expect(
+      within(methodologySection).getByRole('heading', {
+        level: 3,
+        name: 'Sample-size aware',
+      }),
+    ).toBeTruthy();
+    expect(
+      within(methodologySection).getByRole('heading', {
+        level: 3,
+        name: 'Reproducible by default',
+      }),
     ).toBeTruthy();
   });
 

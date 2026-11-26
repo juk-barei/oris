@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/molecules/common';
 import {
   CoverageSummary,
   HouseEdgeCard,
+  MethodologySection,
   SampleGamesTable,
   ValuePropositionStrip,
 } from '@/components/molecules/landing';
@@ -28,21 +29,6 @@ const houseEdgeRows = landingGames.map(({ game, shortLabel }) => ({
   label: shortLabel,
   value: game.houseEdgePercent,
 }));
-
-const approach = [
-  {
-    title: 'One metric vocabulary',
-    body: 'RTP, house edge, hit frequency, and volatility share definitions across every game, so comparisons are honest.',
-  },
-  {
-    title: 'Sample-size aware',
-    body: 'Every estimate carries its round count and confidence band. Small samples are labeled, not hidden.',
-  },
-  {
-    title: 'Reproducible by default',
-    body: 'Each figure points back to its source, rule set, and calculation window — no black-box percentages.',
-  },
-] as const;
 
 export function LandingPage() {
   return (
@@ -93,31 +79,7 @@ export function LandingPage() {
 
         <SampleGamesTable games={sampleGames} />
 
-        <section id="methodology" className="border-t border-line bg-subtle">
-          <div className="mx-auto max-w-6xl px-5 py-14">
-            <h2 className="text-2xl font-bold tracking-tight">
-              How the numbers are built
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm text-ink-muted">
-              The reporting layer stays boring on purpose: fixed definitions,
-              visible sample sizes, and a trail back to source data.
-            </p>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {approach.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-sm border border-line-strong bg-surface p-5"
-                >
-                  <h3 className="text-sm font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                    {item.body}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <MethodologySection />
 
         <section className="mx-auto max-w-6xl px-5 py-14">
           <div className="rounded-sm bg-action px-6 py-8 text-on-action md:flex md:items-center md:justify-between md:gap-8 md:px-8">
