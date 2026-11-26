@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { renderRoute } from '../support/render-route';
 
@@ -240,5 +241,39 @@ describe('LandingPage', () => {
     for (const link of links) {
       expect(link.getAttribute('href')).toBe('/games');
     }
+  });
+
+  it('maintains accessible landmarks, heading hierarchy, and progressbar attributes', async () => {
+    renderRoute('/');
+
+    expect(await screen.findAllByRole('banner')).toHaveLength(1);
+    expect(screen.getAllByRole('main')).toHaveLength(1);
+    expect(screen.getAllByRole('contentinfo')).toHaveLength(1);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+
+    const progressbars = screen.getAllByRole('progressbar');
+    expect(progressbars).toHaveLength(5);
+    for (const bar of progressbars) {
+      expect(bar.getAttribute('aria-valuemin')).toBe('0');
+      expect(Number(bar.getAttribute('aria-valuemax'))).toBeGreaterThan(0);
+      expect(Number(bar.getAttribute('aria-valuenow'))).toBeGreaterThan(0);
+    }
+  });
+
+  it('navigates from the landing page to the catalog and game detail routes', async () => {
+    const user = userEvent.setup();
+    renderRoute('/');
+
+    const rouletteLink = await screen.findByRole('link', {
+      name: 'European Roulette',
+    });
+    await user.click(rouletteLink);
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /european roulette/i,
+      }),
+    ).toBeTruthy();
   });
 });
