@@ -3,6 +3,7 @@ import {
   formatCompactCurrency,
   formatCompactNumber,
 } from '@/lib/simulation/format';
+import { en } from '@/i18n';
 import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
 import {
@@ -21,12 +22,25 @@ export interface SamplePathChartProps {
 
 export function SamplePathChart({ result }: SamplePathChartProps) {
   const { rounds, p10, p50, p90 } = result.percentiles;
+  const text = en.simulationSummary;
+  const theoreticalPath = result.theoreticalPath;
   const lastRound = rounds[rounds.length - 1] ?? 1;
-  const maxWealth = Math.max(
-    100,
-    ...p90,
-    ...result.samplePaths.flatMap((path) => path.wealth),
-  );
+
+  let minWealth = 0;
+  let maxWealth = 100;
+  for (const value of p90) maxWealth = Math.max(maxWealth, value);
+  for (const path of result.samplePaths) {
+    for (const value of path.wealth) maxWealth = Math.max(maxWealth, value);
+  }
+  for (const value of theoreticalPath) {
+    maxWealth = Math.max(maxWealth, value);
+    minWealth = Math.min(minWealth, value);
+  }
+
+  const span = maxWealth - minWealth;
+  const padding = span > 0 ? span * 0.05 : 1;
+  const domainMin = minWealth < 0 ? minWealth - padding : 0;
+  const domainMax = maxWealth + padding;
 
   const x = (round: number) =>
     scaleLinear(
@@ -37,7 +51,7 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
   const y = (wealth: number) =>
     scaleLinear(
       wealth,
-      [0, maxWealth],
+      [domainMin, domainMax],
       [CHART_HEIGHT - CHART_PADDING.bottom, CHART_PADDING.top],
     );
 
@@ -50,26 +64,27 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
     'Z',
   ].join(' ');
 
-  const yTicks = ticks(0, maxWealth, 5);
+  const yTicks = ticks(domainMin, domainMax, 5);
   const xTicks = ticks(0, lastRound, 5);
 
   return (
     <ChartFrame
-      title="Sample bankroll paths"
-      description="The shaded band is the 10th–90th percentile; the solid line is the median."
+      title={text.chartTitle}
+      description={text.chartDescription}
       legend={[
-        { label: '10th–90th percentile', color: CHART_COLORS.band },
-        { label: 'Median path', color: CHART_COLORS.primary },
-        { label: 'Individual paths', color: CHART_COLORS.gray },
+        { label: text.percentileBand, color: CHART_COLORS.band },
+        { label: text.medianPath, color: CHART_COLORS.primary },
+        { label: text.individualPaths, color: CHART_COLORS.gray },
+        { label: text.theoreticalMean, color: CHART_COLORS.red },
       ]}
     >
       <svg
         role="img"
-        aria-label="Simulated bankroll paths over time"
+        aria-label={text.chartAriaLabel}
         viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
         className="h-auto w-full"
       >
-        <title>Simulated bankroll paths over time</title>
+        <title>{text.chartAriaLabel}</title>
         <ChartAxes
           xTicks={xTicks}
           yTicks={yTicks}
@@ -92,6 +107,14 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
             strokeOpacity={0.55}
           />
         ))}
+
+        <path
+          d={buildLinePath(theoreticalPath, x, y)}
+          fill="none"
+          stroke={CHART_COLORS.red}
+          strokeWidth={1.5}
+          strokeDasharray="5 4"
+        />
 
         <path
           d={buildLinePath(p50, x, y)}

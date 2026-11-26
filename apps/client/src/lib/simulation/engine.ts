@@ -1,6 +1,7 @@
 import { createRng } from './rng';
 import { buildHistogram, quantileFromSorted } from './stats';
 import { nextWager } from './strategies';
+import { buildTheoreticalPath } from './theoretical';
 import { validateSimulationParams } from './validation';
 import type {
   GameVariant,
@@ -110,21 +111,26 @@ function buildSummary(
   terminalWealth: number[],
   roundsPlayedTotal: number,
   ruinedPlayers: number,
+  profitablePlayers: number,
   totalStaked: number,
   totalNet: number,
+  startingBankroll: number,
   players: number,
 ): SimulationSummary {
   const sorted = [...terminalWealth].sort((a, b) => a - b);
   const meanNetPerUnit = totalStaked > 0 ? totalNet / totalStaked : 0;
+  const meanFinal =
+    terminalWealth.reduce((sum, value) => sum + value, 0) /
+    terminalWealth.length;
 
   return {
-    meanFinal:
-      terminalWealth.reduce((sum, value) => sum + value, 0) /
-      terminalWealth.length,
+    meanFinal,
     medianFinal: quantileFromSorted(sorted, 0.5),
     p10Final: quantileFromSorted(sorted, 0.1),
     p90Final: quantileFromSorted(sorted, 0.9),
     ruinProbability: ruinedPlayers / players,
+    profitableProbability: profitablePlayers / players,
+    meanNetProfit: meanFinal - startingBankroll,
     meanRoundsPlayed: roundsPlayedTotal / players,
     empiricalRtpFraction: totalStaked > 0 ? 1 + meanNetPerUnit : 0,
     meanNetPerUnit,
@@ -147,6 +153,8 @@ export function runSimulation(
   const cumulative = buildCumulativeProbabilities(outcomes);
   const random = createRng(params.seed);
   const theoretical = theoreticalFromOutcomes(variant);
+  const { path: theoreticalPath, expectedStaked: theoreticalExpectedStaked } =
+    buildTheoreticalPath(variant, params);
 
   const { players, rounds, bankroll, baseWager, strategy } = params;
   const terminalWealth = new Array<number>(players);
@@ -167,6 +175,7 @@ export function runSimulation(
   let totalNet = 0;
   let totalStaked = 0;
   let ruinedPlayers = 0;
+  let profitablePlayers = 0;
   let roundsPlayedTotal = 0;
 
   const startedAt =
@@ -197,7 +206,10 @@ export function runSimulation(
         terminationReason = 'bankrupt';
         break;
       }
-      if (params.tableMaxBet !== undefined && currentWager > params.tableMaxBet) {
+      if (
+        params.tableMaxBet !== undefined &&
+        currentWager > params.tableMaxBet
+      ) {
         terminationReason = 'capped';
         break;
       }
@@ -234,6 +246,7 @@ export function runSimulation(
       trialsPlayed: roundsPlayed,
     });
     if (terminationReason === 'bankrupt') ruinedPlayers += 1;
+    if (currentBankroll > bankroll) profitablePlayers += 1;
     if (sampled) sampleCursor += 1;
 
     if ((player + 1) % progressEvery === 0 || player === players - 1) {
@@ -293,11 +306,15 @@ export function runSimulation(
       terminalWealth,
       roundsPlayedTotal,
       ruinedPlayers,
+      profitablePlayers,
       totalStaked,
       totalNet,
+      bankroll,
       players,
     ),
     terminalHistogram,
+    theoreticalPath,
+    theoreticalExpectedStaked,
     convergence,
     ruinCurve,
     percentiles: buildPercentiles(sampledWealths, rounds),
