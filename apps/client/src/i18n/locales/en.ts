@@ -115,6 +115,20 @@ export const en = {
       roundsAnalyzed: 'Rounds analyzed',
     },
   },
+  landingMethodology: {
+    title: 'How the numbers are built',
+    description:
+      'The reporting layer stays boring on purpose: fixed definitions, visible sample sizes, and a trail back to source data.',
+    oneVocabularyTitle: 'One metric vocabulary',
+    oneVocabularyBody:
+      'RTP, house edge, hit frequency, and volatility share definitions across every game, so comparisons are honest.',
+    sampleSizeTitle: 'Sample-size aware',
+    sampleSizeBody:
+      'Every estimate carries its round count and confidence band. Small samples are labeled, not hidden.',
+    reproducibleTitle: 'Reproducible by default',
+    reproducibleBody:
+      'Each figure points back to its source, rule set, and calculation window — no black-box percentages.',
+  },
   common: {
     save: 'Save',
     cancel: 'Cancel',
