@@ -58,6 +58,33 @@ export const en = {
     dataSources: 'Data sources',
     dataSourcesNote: 'reports, sims, hand logs',
   },
+  landingValueProps: {
+    sectionLabel: 'Why it matters',
+    houseEdgeTitle: 'House edge compounds every round',
+    houseEdgeBody:
+      'Even a small 1% to 5% house edge steadily erodes a bankroll over hundreds of independent trials.',
+    strategiesTitle: 'Betting systems do not beat the math',
+    strategiesBody:
+      'Compare Flat, Martingale, and Paroli progressions across 10,000+ simulated runs to see how ruin rates behave under losing streaks.',
+    rulesTitle: 'Rule variants quietly shift the odds',
+    rulesBody:
+      'See how payout changes like 3:2 vs 6:5 Blackjack or single-zero vs double-zero Roulette change expected loss before you play.',
+  },
+  landingSampleGames: {
+    title: 'Sample game report',
+    description:
+      'Compare baseline RTP, house edge, and volatility across representative titles. Select any game to inspect its rule variants and run Monte Carlo simulations.',
+    caption: 'Sample casino game statistics',
+    exploreAll: 'Explore all games',
+    columns: {
+      game: 'Game',
+      category: 'Category',
+      rtp: 'RTP',
+      houseEdge: 'House edge',
+      volatility: 'Volatility',
+      roundsAnalyzed: 'Rounds analyzed',
+    },
+  },
   common: {
     save: 'Save',
     cancel: 'Cancel',

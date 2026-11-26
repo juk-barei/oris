@@ -1,15 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { buttonVariants } from '@/components/atom';
 import { SiteHeader } from '@/components/molecules/common';
-import { CoverageSummary, HouseEdgeCard } from '@/components/molecules/landing';
-import { VolatilityBadge } from '@/components/molecules/game';
-import { en } from '@/i18n';
 import {
-  formatCount,
-  formatPercentValue,
-  games,
-  getGameBySlug,
-} from '@/lib/games';
+  CoverageSummary,
+  HouseEdgeCard,
+  SampleGamesTable,
+  ValuePropositionStrip,
+} from '@/components/molecules/landing';
+import { en } from '@/i18n';
+import { games, getGameBySlug } from '@/lib/games';
 
 const landingGames = [
   { slug: 'blackjack-6d-s17', shortLabel: 'Blackjack' },
@@ -22,6 +21,8 @@ const landingGames = [
 
   return game ? [{ game, shortLabel }] : [];
 });
+
+const sampleGames = landingGames.map(({ game }) => game);
 
 const houseEdgeRows = landingGames.map(({ game, shortLabel }) => ({
   label: shortLabel,
@@ -84,90 +85,13 @@ export function LandingPage() {
 
             <HouseEdgeCard rows={houseEdgeRows} />
           </div>
+
+          <ValuePropositionStrip />
         </section>
 
         <CoverageSummary gamesCount={games.length} />
 
-        <section id="games" className="mx-auto max-w-6xl px-5 py-14">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight">
-                Sample game report
-              </h2>
-              <p className="mt-1 max-w-2xl text-sm text-ink-muted">
-                We let you run the simulation with real statistics-based
-                results. You can see if you win or lose. No bluff cuz it is
-                math.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 overflow-x-auto rounded-sm border border-line">
-            <table className="w-full min-w-[720px] border-collapse text-left">
-              <caption className="sr-only">
-                Sample casino game statistics
-              </caption>
-              <thead className="bg-subtle text-[10px] font-semibold text-ink-muted">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Game
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Category
-                  </th>
-                  <th
-                    scope="col"
-                    className="px-4 py-3 text-right font-semibold"
-                  >
-                    RTP
-                  </th>
-                  <th
-                    scope="col"
-                    className="px-4 py-3 text-right font-semibold"
-                  >
-                    House edge
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Volatility
-                  </th>
-                  <th
-                    scope="col"
-                    className="px-4 py-3 text-right font-semibold"
-                  >
-                    Rounds analyzed
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line text-xs">
-                {landingGames.map(({ game }) => (
-                  <tr key={game.slug} className="hover:bg-subtle">
-                    <th scope="row" className="px-4 py-3 font-medium text-ink">
-                      {game.name}
-                    </th>
-                    <td className="px-4 py-3 text-ink-muted">
-                      {game.category}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
-                      {formatPercentValue(game.rtpPercent)}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
-                      {formatPercentValue(game.houseEdgePercent)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <VolatilityBadge
-                        volatility={game.volatility}
-                        showLabel={false}
-                      />
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-ink-muted">
-                      {formatCount(game.rounds)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <SampleGamesTable games={sampleGames} />
 
         <section id="methodology" className="border-t border-line bg-subtle">
           <div className="mx-auto max-w-6xl px-5 py-14">
