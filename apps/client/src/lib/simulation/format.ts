@@ -16,6 +16,12 @@ export function formatCompactCurrency(value: number): string {
   }).format(value);
 }
 
+/** Formats currency with an explicit plus sign for positive values. */
+export function formatSignedCurrency(value: number, digits = 0): string {
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${formatCurrency(value, digits)}`;
+}
+
 export function formatCompactNumber(value: number): string {
   return new Intl.NumberFormat('en-US', {
     notation: 'compact',

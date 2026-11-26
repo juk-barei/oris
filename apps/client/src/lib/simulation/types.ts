@@ -92,6 +92,10 @@ export interface SimulationSummary {
   p10Final: number;
   p90Final: number;
   ruinProbability: number;
+  /** Fraction of players whose final bankroll exceeds the starting bankroll. */
+  profitableProbability: number;
+  /** Observed mean final bankroll minus the starting bankroll. */
+  meanNetProfit: number;
   meanRoundsPlayed: number;
   /** Fraction, e.g. 0.994. */
   empiricalRtpFraction: number;
@@ -108,6 +112,10 @@ export interface SimulationResult {
   runResults: SimulationRunResult[];
   strategySummaries?: StrategySummary[];
   terminalHistogram: HistogramBin[];
+  /** Expected bankroll at each round before any player is ruined. */
+  theoreticalPath: number[];
+  /** Expected total staked per player before any player is ruined. */
+  theoreticalExpectedStaked: number;
   convergence: number[];
   ruinCurve: number[];
   percentiles: {

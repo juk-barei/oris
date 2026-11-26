@@ -141,6 +141,49 @@ describe('runSimulation', () => {
     expect(result.summary.meanNetPerUnit).toBeLessThan(0);
   });
 
+  it('returns a theoretical mean path and cohort metrics', () => {
+    const result = runSimulation(baseRequest());
+
+    expect(result.theoreticalPath).toHaveLength(101);
+    expect(result.theoreticalPath[0]).toBe(1_000);
+    expect(result.theoreticalPath[100]).toBeCloseTo(
+      1_000 + 100 * 10 * result.theoretical.netPerUnit,
+      8,
+    );
+    expect(result.theoreticalExpectedStaked).toBeCloseTo(1_000, 8);
+    expect(result.summary.profitableProbability).toBeGreaterThanOrEqual(0);
+    expect(result.summary.profitableProbability).toBeLessThanOrEqual(1);
+    expect(result.summary.meanNetProfit).toBeCloseTo(
+      result.summary.meanFinal - 1_000,
+      10,
+    );
+  });
+
+  it('counts players who finish above the starting bankroll as profitable', () => {
+    const alwaysWin: GameVariant = {
+      id: 'always-win',
+      label: 'Always win',
+      ruleSet: 'Test only',
+      rtpPercent: 200,
+      houseEdgePercent: -100,
+      hitFrequencyPercent: 100,
+      outcomes: [{ payout: 2, probability: 1, label: 'Win' }],
+    };
+
+    const result = runSimulation({
+      variant: alwaysWin,
+      params: {
+        ...baseRequest().params,
+        variantId: alwaysWin.id,
+        rounds: 5,
+        players: 10,
+      },
+    });
+
+    expect(result.summary.profitableProbability).toBe(1);
+    expect(result.summary.meanNetProfit).toBe(50);
+  });
+
   it('stops a player when the next wager exceeds the bankroll', () => {
     const losingVariant: GameVariant = {
       id: 'always-loss',
