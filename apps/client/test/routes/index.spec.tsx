@@ -76,6 +76,22 @@ describe('LandingPage', () => {
     expect(
       within(overviewSection).getByText(/lower is better for the player/i),
     ).toBeTruthy();
+
+    const valuePropsRegion = within(overviewSection).getByRole('region', {
+      name: /why it matters/i,
+    });
+    expect(valuePropsRegion).toBeTruthy();
+    expect(
+      within(valuePropsRegion).getByText(/house edge compounds every round/i),
+    ).toBeTruthy();
+    expect(
+      within(valuePropsRegion).getByText(
+        /betting systems do not beat the math/i,
+      ),
+    ).toBeTruthy();
+    expect(
+      within(valuePropsRegion).getByText(/rule variants quietly shift the odds/i),
+    ).toBeTruthy();
   });
 
   it('renders the coverage summary metrics strip', async () => {
@@ -109,11 +125,32 @@ describe('LandingPage', () => {
     ).toBeTruthy();
   });
 
-  it('renders the sample game table and methodology', async () => {
+  it('renders the sample game table with semantic columns and game links', async () => {
     renderRoute('/');
 
-    expect(await screen.findByText('European Roulette')).toBeTruthy();
-    expect(screen.getByText('3,240,118')).toBeTruthy();
+    const table = await screen.findByRole('table', {
+      name: /sample casino game statistics/i,
+    });
+    expect(table).toBeTruthy();
+
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((cell) => cell.textContent),
+    ).toEqual([
+      'Game',
+      'Category',
+      'RTP',
+      'House edge',
+      'Volatility',
+      'Rounds analyzed',
+    ]);
+
+    const rouletteLink = within(table).getByRole('link', {
+      name: 'European Roulette',
+    });
+    expect(rouletteLink.getAttribute('href')).toBe('/games/european-roulette');
+    expect(within(table).getByText('3,240,118')).toBeTruthy();
     expect(
       screen.getByRole('heading', { name: /how the numbers are built/i }),
     ).toBeTruthy();
