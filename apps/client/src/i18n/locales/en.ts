@@ -129,6 +129,18 @@ export const en = {
     reproducibleBody:
       'Each figure points back to its source, rule set, and calculation window — no black-box percentages.',
   },
+  landingCta: {
+    title: 'Start with the numbers.',
+    body: "Before you bet all your savings or sell your family's properties, see a glimpse of how rigged the system is.",
+    backToTop: 'Back to top',
+  },
+  landingFooter: {
+    disclaimer: 'Statistical analysis, not gambling advice.',
+    navLabel: 'Footer',
+    sampleData: 'Sample data',
+    overview: 'Overview',
+    methodology: 'Methodology',
+  },
   common: {
     save: 'Save',
     cancel: 'Cancel',
