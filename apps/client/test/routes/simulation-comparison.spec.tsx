@@ -31,14 +31,14 @@ describe('simulation form through comparison results', () => {
         if (!game) throw new Error('Missing fixture');
         render(<GameSimulator game={{ ...game, variants: [variant] }} />);
 
-        fireEvent.change(screen.getByLabelText('Bankroll'), {
+        fireEvent.change(screen.getByLabelText('Starting bankroll'), {
           target: { value: '100' },
         });
-        fireEvent.change(screen.getByLabelText('Rounds'), {
+        fireEvent.change(screen.getByLabelText('Rounds / horizon'), {
           target: { value: '12' },
         });
-        fireEvent.change(screen.getByLabelText('Players'), {
-          target: { value: '4' },
+        fireEvent.change(screen.getByLabelText('Iteration count (M)'), {
+          target: { value: '1000' },
         });
         const user = userEvent.setup();
         await user.selectOptions(
@@ -68,15 +68,15 @@ describe('simulation form through comparison results', () => {
             .map((cell) => cell.textContent),
         );
         expect(counts).toEqual([
-          ['4', '4', '0', '0', '100.0%'],
+          ['1,000', '1,000', '0', '0', '100.0%'],
           [
-            '4',
-            tableMaxBet ? '0' : '4',
-            tableMaxBet ? '4' : '0',
+            '1,000',
+            tableMaxBet ? '0' : '1,000',
+            tableMaxBet ? '1,000' : '0',
             '0',
             tableMaxBet ? '0.0%' : '100.0%',
           ],
-          ['4', '4', '0', '0', '100.0%'],
+          ['1,000', '1,000', '0', '0', '100.0%'],
         ]);
         expect(
           screen.getByRole('region', { name: 'Simulation summary' }),

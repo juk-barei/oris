@@ -7,6 +7,7 @@ import {
 } from '@/lib/simulation/types';
 import {
   validateBettingStrategyConfig,
+  validateSimulationFormValues,
   validateSimulationParams,
 } from '@/lib/simulation/validation';
 
@@ -102,5 +103,36 @@ describe('shared simulation validation', () => {
     expect(
       validateSimulationParams({ ...params, baseWager: 101 }).baseWager,
     ).toMatch(/cannot exceed/i);
+  });
+});
+
+describe('interactive form validation', () => {
+  const formParams: SimulationParams = {
+    ...config,
+    variantId: 'test',
+    bankroll: 1_000,
+    rounds: 1_000,
+    players: 10_000,
+    seed: 1,
+  };
+
+  it('accepts the supported iteration presets', () => {
+    for (const players of [1_000, 10_000, 25_000, 50_000]) {
+      expect(validateSimulationFormValues({ ...formParams, players })).toEqual(
+        {},
+      );
+    }
+  });
+
+  it('rejects an iteration count outside the presets', () => {
+    expect(
+      validateSimulationFormValues({ ...formParams, players: 3_000 }).players,
+    ).toMatch(/1,000, 10,000, 25,000, or 50,000/i);
+  });
+
+  it('keeps the engine validator permissive for direct runs', () => {
+    expect(
+      validateSimulationParams({ ...formParams, players: 3, rounds: 1 }),
+    ).toEqual({});
   });
 });

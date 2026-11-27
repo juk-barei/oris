@@ -14,6 +14,16 @@ export const en = {
       'Ruin rate = bankrupt runs / total runs. Bankrupt means unable to fund the next scheduled wager; capped means the wager exceeds the table maximum. Capped runs are counted separately. Bankroll is checked first when both limits are exceeded.',
   },
   simulation: {
+    startingBankroll: 'Starting bankroll',
+    baseWagerSize: 'Base wager size',
+    roundsHorizon: 'Rounds / horizon',
+    iterationCount: 'Iteration count (M)',
+    bankrollHint: 'Slider covers $100–$100,000. Type any valid amount.',
+    baseWagerHint:
+      'Slider covers $1–$1,000. The wager cannot exceed the bankroll.',
+    roundsHint: 'Slider covers 10–5,000 rounds.',
+    iterationHint: 'Choose 1,000, 10,000, 25,000, or 50,000 iterations.',
+    invalidIteration: 'Choose 1,000, 10,000, 25,000, or 50,000 iterations.',
     invalidStrategy: 'Choose a supported betting progression.',
     invalidTableMaxBet:
       'Enter a table maximum at least equal to the base wager.',

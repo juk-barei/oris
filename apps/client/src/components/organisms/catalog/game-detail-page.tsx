@@ -5,13 +5,24 @@ import { SiteFooter, SiteHeader } from '@/components/molecules/common';
 import { VolatilityBadge } from '@/components/molecules/game';
 import { GameSimulator } from '@/components/organisms/simulation';
 import { formatCount, formatPercentValue, type Game } from '@/lib/games';
+import type { SimulationSearch } from '@/lib/simulation/search';
+import type { SimulationParams } from '@/lib/simulation/types';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
 
 export interface GameDetailPageProps {
   game: Game;
+  simulationSearch?: SimulationSearch;
+  onSimulationConfigChange?: (
+    values: SimulationParams,
+    comparing: boolean,
+  ) => void;
 }
 
-export function GameDetailPage({ game }: GameDetailPageProps) {
+export function GameDetailPage({
+  game,
+  simulationSearch,
+  onSimulationConfigChange,
+}: GameDetailPageProps) {
   const metrics = [
     { label: 'RTP', value: formatPercentValue(game.rtpPercent) },
     { label: 'House edge', value: formatPercentValue(game.houseEdgePercent) },
@@ -81,7 +92,12 @@ export function GameDetailPage({ game }: GameDetailPageProps) {
           </div>
 
           {game.simulation ? (
-            <GameSimulator game={game} />
+            <GameSimulator
+              key={game.slug}
+              game={game}
+              initialSearch={simulationSearch}
+              onConfigChange={onSimulationConfigChange}
+            />
           ) : (
             <div className="mt-6 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
               <aside className="h-fit rounded-sm border border-line bg-surface p-5">

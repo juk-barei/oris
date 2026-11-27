@@ -1,4 +1,5 @@
 import { en } from '@/i18n';
+import { ITERATION_OPTIONS } from './defaults';
 import { BETTING_STRATEGIES } from './types';
 import type { BettingStrategyConfig, SimulationParams } from './types';
 
@@ -72,6 +73,26 @@ export function validateSimulationParams(
 
   if (!Number.isInteger(params.seed) || params.seed < 0) {
     errors.seed = 'Use a non-negative whole-number seed.';
+  }
+
+  return errors;
+}
+
+/**
+ * Rules for the interactive form. These sit on top of the engine validator:
+ * the engine still accepts any positive whole-number iteration count, while the
+ * UI constrains the shared configuration to the supported presets.
+ */
+export function validateSimulationFormValues(
+  params: SimulationParams,
+): SimulationValidationErrors {
+  const errors = validateSimulationParams(params);
+
+  if (
+    !errors.players &&
+    !(ITERATION_OPTIONS as readonly number[]).includes(params.players)
+  ) {
+    errors.players = en.simulation.invalidIteration;
   }
 
   return errors;

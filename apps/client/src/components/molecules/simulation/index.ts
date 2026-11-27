@@ -6,5 +6,6 @@ export * from './ruin-curve-chart';
 export * from './sample-path-chart';
 export * from './simulation-config-panel';
 export * from './simulation-summary';
+export * from './slider-field';
 export * from './terminal-wealth-chart';
 export * from './types';
