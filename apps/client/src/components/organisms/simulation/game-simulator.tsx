@@ -1,35 +1,69 @@
 import { useState } from 'react';
 import { Badge } from '@/components/atom';
 import {
-  DEFAULT_SIMULATION_VALUES,
   STRATEGY_OPTIONS,
   SimulationConfigPanel,
   type SimulationFormValues,
   type SimulationNumberField,
 } from '@/components/molecules/simulation';
 import { useSimulation } from '@/hooks/use-simulation';
+import { DEFAULT_SIMULATION_VALUES } from '@/lib/simulation/defaults';
 import type { Game } from '@/lib/games';
-import type { GameVariant, SimulationRequest } from '@/lib/simulation/types';
-import { validateSimulationParams } from '@/lib/simulation/validation';
+import type { SimulationSearch } from '@/lib/simulation/search';
+import type {
+  GameVariant,
+  SimulationParams,
+  SimulationRequest,
+} from '@/lib/simulation/types';
+import { validateSimulationFormValues } from '@/lib/simulation/validation';
 import { SimulationResults } from './simulation-results';
 
 export interface GameSimulatorProps {
   game: Game;
+  initialSearch?: SimulationSearch;
+  onConfigChange?: (values: SimulationParams, comparing: boolean) => void;
 }
 
-export function GameSimulator({ game }: GameSimulatorProps) {
+function resolveInitialValues(
+  variants: GameVariant[],
+  search?: SimulationSearch,
+): SimulationFormValues {
+  const requestedVariant = search?.variantId;
+  const variantId =
+    requestedVariant && variants.some((variant) => variant.id === requestedVariant)
+      ? requestedVariant
+      : (variants[0]?.id ?? '');
+
+  return {
+    variantId,
+    bankroll: search?.bankroll ?? DEFAULT_SIMULATION_VALUES.bankroll,
+    baseWager: search?.baseWager ?? DEFAULT_SIMULATION_VALUES.baseWager,
+    rounds: search?.rounds ?? DEFAULT_SIMULATION_VALUES.rounds,
+    players: search?.players ?? DEFAULT_SIMULATION_VALUES.players,
+    strategy: search?.strategy ?? DEFAULT_SIMULATION_VALUES.strategy,
+    seed: search?.seed ?? DEFAULT_SIMULATION_VALUES.seed,
+    tableMaxBet: search?.tableMaxBet,
+  };
+}
+
+export function GameSimulator({
+  game,
+  initialSearch,
+  onConfigChange,
+}: GameSimulatorProps) {
   const variants = game.variants ?? [];
-  const [values, setValues] = useState<SimulationFormValues>(() => ({
-    ...DEFAULT_SIMULATION_VALUES,
-    variantId: variants[0]?.id ?? '',
-  }));
-  const [comparing, setComparing] = useState(false);
+  const [values, setValues] = useState<SimulationFormValues>(() =>
+    resolveInitialValues(variants, initialSearch),
+  );
+  const [comparing, setComparing] = useState(
+    () => initialSearch?.compare ?? false,
+  );
   const [runComparing, setRunComparing] = useState(false);
   const simulation = useSimulation();
 
   const selectedVariant: GameVariant | undefined =
     variants.find((variant) => variant.id === values.variantId) ?? variants[0];
-  const errors = validateSimulationParams(values);
+  const errors = validateSimulationFormValues(values);
   const canRun = Object.keys(errors).length === 0 && Boolean(selectedVariant);
   const strategyLabel =
     STRATEGY_OPTIONS.find((option) => option.value === values.strategy)
@@ -59,19 +93,39 @@ export function GameSimulator({ game }: GameSimulatorProps) {
       comparing !== runComparing),
   );
 
+  const updateValues = (next: SimulationFormValues) => {
+    setValues(next);
+    if (
+      onConfigChange &&
+      Object.keys(validateSimulationFormValues(next)).length === 0
+    ) {
+      onConfigChange(next, comparing);
+    }
+  };
+
+  const updateComparing = (next: boolean) => {
+    setComparing(next);
+    if (
+      onConfigChange &&
+      Object.keys(validateSimulationFormValues(values)).length === 0
+    ) {
+      onConfigChange(values, next);
+    }
+  };
+
   const handleNumberChange = (
     field: SimulationNumberField,
     value: number | undefined,
   ) => {
-    setValues((previous) => ({
-      ...previous,
+    updateValues({
+      ...values,
       [field]:
         field === 'tableMaxBet' && value === undefined
           ? undefined
           : Number.isFinite(value)
             ? value
             : Number.NaN,
-    }));
+    });
   };
 
   const handleRun = () => {
@@ -117,14 +171,15 @@ export function GameSimulator({ game }: GameSimulatorProps) {
         progress={simulation.progress}
         sources={game.sources}
         comparing={comparing}
-        onComparingChange={setComparing}
+        onComparingChange={updateComparing}
         onVariantChange={(variantId) =>
-          setValues((previous) => ({ ...previous, variantId }))
+          updateValues({ ...values, variantId })
         }
         onNumberChange={handleNumberChange}
         onStrategyChange={(strategy) =>
-          setValues((previous) => ({ ...previous, strategy }))
+          updateValues({ ...values, strategy })
         }
+        canRun={canRun}
         onRun={handleRun}
         onCancel={simulation.cancel}
       />

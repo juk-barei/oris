@@ -1,14 +1,20 @@
 import {
   Button,
   FilterSelect,
-  Input,
   Label,
+  NumericInput,
   ProgressBar,
+  type NumericInputMode,
 } from '@/components/atom';
 import type { GameVariant } from '@/lib/simulation/types';
+import {
+  ITERATION_OPTIONS,
+  SIMULATION_SLIDER_BOUNDS,
+} from '@/lib/simulation/defaults';
 import type { SimulationStatus } from '@/hooks/use-simulation';
 import { en } from '@/i18n';
 import { SECTION_LABEL_CLASS, FIELD_LABEL_CLASS } from '@/lib/utils';
+import { DiscreteSliderField, SliderField } from './slider-field';
 import {
   STRATEGY_OPTIONS,
   type SimulationFormErrors,
@@ -32,6 +38,7 @@ export interface SimulationConfigPanelProps {
     value: number | undefined,
   ) => void;
   onStrategyChange: (strategy: SimulationFormValues['strategy']) => void;
+  canRun: boolean;
   onRun: () => void;
   onCancel: () => void;
 }
@@ -41,9 +48,7 @@ interface NumberFieldProps {
   label: string;
   value: number | undefined;
   optional?: boolean;
-  min?: number;
-  max?: number;
-  step?: number | 'any';
+  mode?: NumericInputMode;
   hint?: string;
   error?: string;
   onChange: (value: number | undefined) => void;
@@ -54,9 +59,7 @@ function NumberField({
   label,
   value,
   optional = false,
-  min,
-  max,
-  step,
+  mode = 'integer',
   hint,
   error,
   onChange,
@@ -66,28 +69,15 @@ function NumberField({
       <Label htmlFor={id} className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}>
         {label}
       </Label>
-      <Input
+      <NumericInput
         id={id}
-        type="number"
-        inputMode="numeric"
-        min={min}
-        max={max}
-        step={step}
-        value={value !== undefined && Number.isFinite(value) ? value : ''}
+        mode={mode}
+        value={value}
         aria-invalid={Boolean(error)}
         aria-describedby={
           error ? `${id}-error` : hint ? `${id}-hint` : undefined
         }
-        onChange={(event) =>
-          onChange(
-            optional &&
-              event.target.value === '' &&
-              !event.target.validity.badInput
-              ? undefined
-              : event.target.valueAsNumber,
-          )
-        }
-        className="font-mono"
+        onChange={(next) => onChange(optional ? next : (next ?? Number.NaN))}
       />
       {error ? (
         <p
@@ -121,6 +111,7 @@ export function SimulationConfigPanel({
   onVariantChange,
   onNumberChange,
   onStrategyChange,
+  canRun,
   onRun,
   onCancel,
 }: SimulationConfigPanelProps) {
@@ -197,42 +188,50 @@ export function SimulationConfigPanel({
           </Label>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <NumberField
+        <div className="space-y-5">
+          <SliderField
             id="simulation-bankroll"
-            label="Bankroll"
+            label={en.simulation.startingBankroll}
             value={values.bankroll}
-            min={1}
-            step={100}
+            mode="decimal"
+            min={SIMULATION_SLIDER_BOUNDS.bankroll.min}
+            max={SIMULATION_SLIDER_BOUNDS.bankroll.max}
+            step={SIMULATION_SLIDER_BOUNDS.bankroll.step}
+            hint={en.simulation.bankrollHint}
             error={errors.bankroll}
+            formatValue={(value) => `$${value.toLocaleString('en-US')}`}
             onChange={(value) => onNumberChange('bankroll', value)}
           />
-          <NumberField
+          <SliderField
             id="simulation-wager"
-            label="Base wager"
+            label={en.simulation.baseWagerSize}
             value={values.baseWager}
-            min={1}
-            step={1}
+            mode="decimal"
+            min={SIMULATION_SLIDER_BOUNDS.baseWager.min}
+            max={SIMULATION_SLIDER_BOUNDS.baseWager.max}
+            step={SIMULATION_SLIDER_BOUNDS.baseWager.step}
+            hint={en.simulation.baseWagerHint}
             error={errors.baseWager}
+            formatValue={(value) => `$${value.toLocaleString('en-US')}`}
             onChange={(value) => onNumberChange('baseWager', value)}
           />
-          <NumberField
+          <SliderField
             id="simulation-rounds"
-            label="Rounds"
+            label={en.simulation.roundsHorizon}
             value={values.rounds}
-            min={1}
-            max={5_000}
-            step={100}
+            min={SIMULATION_SLIDER_BOUNDS.rounds.min}
+            max={SIMULATION_SLIDER_BOUNDS.rounds.max}
+            step={SIMULATION_SLIDER_BOUNDS.rounds.step}
+            hint={en.simulation.roundsHint}
             error={errors.rounds}
             onChange={(value) => onNumberChange('rounds', value)}
           />
-          <NumberField
+          <DiscreteSliderField
             id="simulation-players"
-            label="Players"
+            label={en.simulation.iterationCount}
             value={values.players}
-            min={1}
-            max={50_000}
-            step={1_000}
+            options={ITERATION_OPTIONS}
+            hint={en.simulation.iterationHint}
             error={errors.players}
             onChange={(value) => onNumberChange('players', value)}
           />
@@ -242,9 +241,8 @@ export function SimulationConfigPanel({
           id="simulation-table-max-bet"
           label={en.simulation.tableMaxBet}
           value={values.tableMaxBet}
+          mode="decimal"
           optional
-          min={values.baseWager}
-          step="any"
           hint={en.simulation.tableMaxBetHint}
           error={errors.tableMaxBet}
           onChange={(value) => onNumberChange('tableMaxBet', value)}
@@ -254,8 +252,6 @@ export function SimulationConfigPanel({
           id="simulation-seed"
           label="Random seed"
           value={values.seed}
-          min={0}
-          step={1}
           hint="Same seed and inputs reproduce the same run."
           error={errors.seed}
           onChange={(value) => onNumberChange('seed', value)}
@@ -280,6 +276,7 @@ export function SimulationConfigPanel({
           <Button
             type="button"
             className="w-full text-xs font-semibold"
+            disabled={!canRun}
             onClick={onRun}
           >
             Run simulation

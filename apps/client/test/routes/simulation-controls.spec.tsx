@@ -1,4 +1,10 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameSimulator } from '@/components/organisms/simulation/game-simulator';
@@ -50,7 +56,7 @@ describe('betting progression controls', () => {
         .map((option) => option.textContent),
     ).toEqual(['Flat Betting', 'Martingale', 'Reverse Martingale / Paroli']);
 
-    const tableMax = screen.getByRole('spinbutton', {
+    const tableMax = screen.getByRole('textbox', {
       name: 'Table Maximum Bet (optional)',
     }) as HTMLInputElement;
     expect(tableMax.value).toBe('');
@@ -149,5 +155,116 @@ describe('betting progression controls', () => {
     expect(screen.getByText(/Parameters changed/)).toBeTruthy();
     await user.clear(screen.getByLabelText('Table Maximum Bet (optional)'));
     expect(screen.queryByText(/Parameters changed/)).toBeNull();
+  });
+});
+
+describe('initial condition controls', () => {
+  it('keeps the bankroll slider and numeric input in sync', () => {
+    renderSimulator();
+
+    const bankroll = screen.getByLabelText(
+      'Starting bankroll',
+    ) as HTMLInputElement;
+    const slider = screen.getByLabelText(
+      'Starting bankroll slider',
+    ) as HTMLInputElement;
+
+    expect(bankroll.value).toBe('1000');
+
+    fireEvent.change(slider, { target: { value: '2500' } });
+    expect(bankroll.value).toBe('2500');
+
+    fireEvent.change(bankroll, { target: { value: '3000' } });
+    expect(slider.value).toBe('3000');
+  });
+
+  it('disables the run button when the wager exceeds the bankroll', () => {
+    renderSimulator();
+
+    fireEvent.change(screen.getByLabelText('Base wager size'), {
+      target: { value: '2000' },
+    });
+
+    expect(screen.getByRole('alert').textContent).toMatch(/cannot exceed/i);
+    expect(
+      (
+        screen.getByRole('button', {
+          name: 'Run simulation',
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+  });
+
+  it('rejects iteration counts outside the supported presets', () => {
+    renderSimulator();
+
+    const iterations = screen.getByLabelText('Iteration count (M)');
+    fireEvent.change(iterations, { target: { value: '3000' } });
+
+    expect(screen.getByRole('alert').textContent).toMatch(
+      /1,000, 10,000, 25,000, or 50,000/i,
+    );
+    expect(
+      (
+        screen.getByRole('button', {
+          name: 'Run simulation',
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+
+    fireEvent.change(iterations, { target: { value: '25000' } });
+
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(
+      (
+        screen.getByRole('button', {
+          name: 'Run simulation',
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(false);
+  });
+});
+
+describe('numeric-only inputs', () => {
+  it('strips letters and symbols from money fields', async () => {
+    const user = userEvent.setup();
+    renderSimulator();
+
+    const bankroll = screen.getByLabelText('Starting bankroll');
+    await user.clear(bankroll);
+    await user.type(bankroll, '12abc.3e4');
+
+    expect((bankroll as HTMLInputElement).value).toBe('12.34');
+  });
+
+  it('allows only one decimal point', async () => {
+    const user = userEvent.setup();
+    renderSimulator();
+
+    const wager = screen.getByLabelText('Base wager size');
+    await user.clear(wager);
+    await user.type(wager, '1.2.3');
+
+    expect((wager as HTMLInputElement).value).toBe('1.23');
+  });
+
+  it('strips non-digits from whole-number fields', async () => {
+    const user = userEvent.setup();
+    renderSimulator();
+
+    const rounds = screen.getByLabelText('Rounds / horizon');
+    await user.clear(rounds);
+    await user.type(rounds, '12abc.5e3');
+
+    expect((rounds as HTMLInputElement).value).toBe('1253');
+  });
+
+  it('sanitizes pasted currency text', () => {
+    renderSimulator();
+
+    const bankroll = screen.getByLabelText('Starting bankroll');
+    fireEvent.change(bankroll, { target: { value: '$1,000' } });
+
+    expect((bankroll as HTMLInputElement).value).toBe('1000');
   });
 });
