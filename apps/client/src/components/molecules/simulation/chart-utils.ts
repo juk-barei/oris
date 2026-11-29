@@ -51,3 +51,15 @@ export const CHART_COLORS = {
   grid: 'var(--chart-grid)',
   text: 'var(--chart-axis)',
 };
+
+export const VARIANT_SERIES_COLORS = [
+  'var(--chart-variant-1)',
+  'var(--chart-variant-2)',
+  'var(--chart-variant-3)',
+  'var(--chart-variant-4)',
+  'var(--chart-variant-5)',
+] as const;
+
+export function getVariantColor(index: number): string {
+  return VARIANT_SERIES_COLORS[index % VARIANT_SERIES_COLORS.length];
+}

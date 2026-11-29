@@ -50,6 +50,11 @@
   --chart-theoretical: var(--negative);
   --chart-ruin: var(--negative);
   --chart-axis: var(--ink-muted);
+  --chart-variant-1: var(--action);
+  --chart-variant-2: #c2410c;
+  --chart-variant-3: #0f766e;
+  --chart-variant-4: #6d28d9;
+  --chart-variant-5: #475569;
 
   /* shadcn / Base UI aliases */
   --background: var(--surface);
@@ -133,6 +138,11 @@
   --chart-theoretical: var(--negative);
   --chart-ruin: var(--negative);
   --chart-axis: var(--ink-muted);
+  --chart-variant-1: var(--action);
+  --chart-variant-2: #fb923c;
+  --chart-variant-3: #2dd4bf;
+  --chart-variant-4: #c084fc;
+  --chart-variant-5: #94a3b8;
 }
 
 @theme inline {
