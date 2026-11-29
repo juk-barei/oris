@@ -1,6 +1,7 @@
 export * from './chart-axes';
 export * from './chart-frame';
 export * from './convergence-chart';
+export * from './export-menu';
 export * from './pedagogical-note';
 export * from './ruin-curve-chart';
 export * from './sample-path-chart';

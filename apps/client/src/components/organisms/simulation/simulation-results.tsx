@@ -4,6 +4,7 @@ import { EmptyState } from '@/components/molecules/common';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import {
   ConvergenceChart,
+  ExportMenu,
   PedagogicalNote,
   RuinCurveChart,
   SamplePathChart,
@@ -13,7 +14,7 @@ import {
 } from '@/components/molecules/simulation';
 import { getVariantColor } from '@/components/molecules/simulation/chart-utils';
 import type { SimulationStatus } from '@/hooks/use-simulation';
-import type { SimulationResult } from '@/lib/simulation/types';
+import type { GameVariant, SimulationResult } from '@/lib/simulation/types';
 
 export interface SimulationResultsProps {
   status: SimulationStatus;
@@ -24,6 +25,9 @@ export interface SimulationResultsProps {
   variantLabel: string;
   strategyLabel: string;
   stale: boolean;
+  /** Rule variant the primary result was run with; enables data export. */
+  resultVariant?: GameVariant;
+  gameName?: string;
 }
 
 export function SimulationResults({
@@ -35,6 +39,8 @@ export function SimulationResults({
   variantLabel,
   strategyLabel,
   stale,
+  resultVariant,
+  gameName,
 }: SimulationResultsProps) {
   if (status === 'running') {
     return (
@@ -99,10 +105,23 @@ export function SimulationResults({
 
   return (
     <div className="space-y-6">
-      {stale && (
-        <Badge variant="warning">
-          Parameters changed — run again for fresh results
-        </Badge>
+      {(stale || (status === 'success' && resultVariant)) && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {stale ? (
+            <Badge variant="warning">
+              Parameters changed — run again for fresh results
+            </Badge>
+          ) : (
+            <span />
+          )}
+          {status === 'success' && resultVariant && (
+            <ExportMenu
+              result={result}
+              variant={resultVariant}
+              gameName={gameName}
+            />
+          )}
+        </div>
       )}
 
       <SimulationSummary
