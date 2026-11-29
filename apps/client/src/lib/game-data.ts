@@ -13,6 +13,10 @@ const s17Variants = blackjackVariants.filter((variant) =>
 const h17Variants = blackjackVariants.filter((variant) =>
   variant.id.startsWith('h17'),
 );
+const baccaratPlayerVariants = [
+  ...baccaratVariants.filter((variant) => variant.id === 'player-1to1'),
+  ...baccaratVariants.filter((variant) => variant.id !== 'player-1to1'),
+];
 
 const defaultS17Variant = getBlackjackVariant('s17-3to2');
 const defaultH17Variant = getBlackjackVariant('h17-3to2');
@@ -501,7 +505,7 @@ export const games: Game[] = [
     ruleSet: '8 decks · Player bet · no commission',
     sources: ['Hand history corpus', 'Commission audit'],
     simulation: 'baccarat',
-    variants: baccaratVariants,
+    variants: baccaratPlayerVariants,
     ruleVariantBadges: [
       {
         id: 'player-bet-no-comm',

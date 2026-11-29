@@ -33,7 +33,7 @@ export function useSimulation() {
   const stateRef = useRef(state);
   stateRef.current = state;
   const workerRefs = useRef<Set<Worker>>(new Set());
-  const workerProgress = useRef<Map<Worker, number>>(new Map());
+  const requestProgress = useRef<number[]>([]);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearTimeoutRef = useCallback(() => {
@@ -46,7 +46,7 @@ export function useSimulation() {
   const stopAllWorkers = useCallback(() => {
     workerRefs.current.forEach((worker) => worker.terminate());
     workerRefs.current.clear();
-    workerProgress.current.clear();
+    requestProgress.current = [];
     clearTimeoutRef();
   }, [clearTimeoutRef]);
 
@@ -56,7 +56,7 @@ export function useSimulation() {
   }, [stopAllWorkers]);
 
   const setAggregateProgress = useCallback(() => {
-    const values = Array.from(workerProgress.current.values());
+    const values = requestProgress.current;
     const aggregate =
       values.length > 0
         ? values.reduce((sum, value) => sum + value, 0) / values.length
@@ -74,7 +74,6 @@ export function useSimulation() {
       comparisonRequests: SimulationRequest[] = [],
     ) => {
       stopAllWorkers();
-      workerProgress.current.clear();
       setState({
         status: 'running',
         progress: 0,
@@ -84,17 +83,22 @@ export function useSimulation() {
       });
 
       const allRequests = [
-        { request, isPrimary: true },
-        ...comparisonRequests.map((req) => ({
+        { request, isPrimary: true, comparisonIndex: -1 },
+        ...comparisonRequests.map((req, index) => ({
           request: req,
           isPrimary: false,
+          comparisonIndex: index,
         })),
       ];
-      let completedCount = 0;
-      const results: Array<{ result: SimulationResult; isPrimary: boolean }> =
-        [];
+      requestProgress.current = new Array<number>(allRequests.length).fill(0);
 
-      const batchTimeout = setTimeout(() => {
+      let completedCount = 0;
+      let primaryResult: SimulationResult | null = null;
+      const orderedComparisons = new Array<SimulationResult | undefined>(
+        comparisonRequests.length,
+      );
+
+      timeoutRef.current = setTimeout(() => {
         if (stateRef.current.status === 'running') {
           stopAllWorkers();
           setState({
@@ -107,27 +111,39 @@ export function useSimulation() {
         }
       }, SIMULATION_TIMEOUT_MS);
 
-      const finish = (result: SimulationResult, isPrimary: boolean): void => {
+      const finish = (
+        result: SimulationResult,
+        isPrimary: boolean,
+        comparisonIndex: number,
+        requestIndex: number,
+      ): void => {
         completedCount += 1;
-        results.push({ result, isPrimary });
+        requestProgress.current[requestIndex] = 1;
+        if (isPrimary) {
+          primaryResult = result;
+        } else if (comparisonIndex >= 0) {
+          orderedComparisons[comparisonIndex] = result;
+        }
+
         if (completedCount === allRequests.length) {
-          clearTimeout(batchTimeout);
-          const primary = results.find((entry) => entry.isPrimary);
-          const comparisons = results
-            .filter((entry) => !entry.isPrimary)
-            .map((entry) => entry.result);
+          clearTimeoutRef();
+          const comparisons = orderedComparisons.filter(
+            (entry): entry is SimulationResult => entry !== undefined,
+          );
           setState({
             status: 'success',
             progress: 1,
-            result: primary?.result ?? null,
+            result: primaryResult,
             comparisons,
             error: null,
           });
+          return;
         }
+
+        setAggregateProgress();
       };
 
       const fail = (message: string): void => {
-        clearTimeout(batchTimeout);
         stopAllWorkers();
         setState({
           status: 'error',
@@ -138,57 +154,60 @@ export function useSimulation() {
         });
       };
 
-      allRequests.forEach(({ request: currentRequest, isPrimary }) => {
-        if (typeof Worker === 'undefined') {
-          try {
-            const result = runSimulationComparison(currentRequest);
-            finish(result, isPrimary);
-          } catch (error) {
-            fail(
-              error instanceof Error ? error.message : 'The simulation failed.',
-            );
-          }
-          return;
-        }
-
-        const worker = new Worker(
-          new URL('../workers/simulation.worker.ts', import.meta.url),
-          { type: 'module' },
-        );
-        workerRefs.current.add(worker);
-        workerProgress.current.set(worker, 0);
-
-        worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
-          const message = event.data;
-          if (message.type === 'progress') {
-            workerProgress.current.set(
-              worker,
-              message.total > 0 ? message.completed / message.total : 0,
-            );
-            setAggregateProgress();
+      allRequests.forEach(
+        (
+          { request: currentRequest, isPrimary, comparisonIndex },
+          requestIndex,
+        ) => {
+          if (typeof Worker === 'undefined') {
+            try {
+              const result = runSimulationComparison(currentRequest);
+              finish(result, isPrimary, comparisonIndex, requestIndex);
+            } catch (error) {
+              fail(
+                error instanceof Error
+                  ? error.message
+                  : 'The simulation failed.',
+              );
+            }
             return;
           }
-          if (message.type === 'result') {
-            worker.terminate();
-            workerRefs.current.delete(worker);
-            workerProgress.current.delete(worker);
-            finish(message.result, isPrimary);
-            return;
-          }
-          fail(message.message);
-        };
 
-        worker.onerror = () => {
-          fail('The simulation worker crashed.');
-        };
+          const worker = new Worker(
+            new URL('../workers/simulation.worker.ts', import.meta.url),
+            { type: 'module' },
+          );
+          workerRefs.current.add(worker);
 
-        worker.postMessage({
-          type: 'run',
-          request: currentRequest,
-        } satisfies WorkerRequest);
-      });
+          worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
+            const message = event.data;
+            if (message.type === 'progress') {
+              requestProgress.current[requestIndex] =
+                message.total > 0 ? message.completed / message.total : 0;
+              setAggregateProgress();
+              return;
+            }
+            if (message.type === 'result') {
+              worker.terminate();
+              workerRefs.current.delete(worker);
+              finish(message.result, isPrimary, comparisonIndex, requestIndex);
+              return;
+            }
+            fail(message.message);
+          };
+
+          worker.onerror = () => {
+            fail('The simulation worker crashed.');
+          };
+
+          worker.postMessage({
+            type: 'run',
+            request: currentRequest,
+          } satisfies WorkerRequest);
+        },
+      );
     },
-    [stopAllWorkers, setAggregateProgress],
+    [stopAllWorkers, setAggregateProgress, clearTimeoutRef],
   );
 
   useEffect(
