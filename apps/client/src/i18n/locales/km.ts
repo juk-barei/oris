@@ -60,6 +60,18 @@ export const km: TranslationSchema = {
     medianPath: 'ផ្លូវមេដ្យាន',
     individualPaths: 'ផ្លូវបុគ្គល',
     theoreticalMean: 'មធ្យមតាមទ្រឹស្តី (មុនទុនមិនគ្រប់)',
+    convergenceTitle: 'ការបញ្ជូលទៅតម្លៃរំពឹងទុក',
+    convergenceDescription:
+      'ផលត្រឡប់សុទ្ធសរុបក្នុង 1 ដុល្លារភ្នាល់ ធៀបនឹងគែមទ្រឹស្តី។ អូស ឬប្រើគ្រាប់ព្រួញ ដើម្បីពិនិត្យជុំនីមួយៗ។',
+    convergenceAriaLabel:
+      'ការបញ្ជូលផលត្រឡប់ពីការសាកល្បងទៅតម្លៃរំពឹងទុកតាមទ្រឹស្តី',
+    convergenceLegendEmpirical: 'ផលត្រឡប់ពីការសាកល្បង',
+    convergenceLegendTheoretical: 'គែមទ្រឹស្តី',
+    convergenceRound: 'ជុំ',
+    convergenceTheoreticalReturn: 'ទ្រឹស្តី',
+    convergenceEmpiricalReturn: 'ការសាកល្បង',
+    convergenceCaption:
+      'គំរូខ្លីៗអាចលើស ឬក្រោមការរំពឹងទុកដោយសារតែសំណាង។ នៅពេលចំនួនជុំកើនឡើង មធ្យមពីការសាកល្បងនឹងចូលទៅជិតគែមទ្រឹស្តី ហើយភាពប្រែប្រួលថយចុះប្រហែលតាម 1/√N។',
   },
   landingNav: {
     brand: 'Oris',
