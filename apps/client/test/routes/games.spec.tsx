@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { gameAnalysisClient } from '@/lib/game-analysis';
@@ -150,11 +150,11 @@ describe('catalog routes', () => {
       screen.getByRole('heading', { name: /simulation configuration/i }),
     ).toBeTruthy();
 
-    const players = screen.getByLabelText(/players/i);
+    const players = screen.getByLabelText('Iteration count (M)');
     await user.clear(players);
-    await user.type(players, '200');
+    await user.type(players, '1000');
 
-    const rounds = screen.getByLabelText(/rounds/i);
+    const rounds = screen.getByLabelText('Rounds / horizon');
     await user.clear(rounds);
     await user.type(rounds, '100');
 
@@ -180,11 +180,11 @@ describe('catalog routes', () => {
       screen.queryByText(/simulation for this game is not implemented yet/i),
     ).toBeNull();
 
-    const players = screen.getByLabelText(/players/i);
+    const players = screen.getByLabelText('Iteration count (M)');
     await user.clear(players);
-    await user.type(players, '200');
+    await user.type(players, '1000');
 
-    const rounds = screen.getByLabelText(/rounds/i);
+    const rounds = screen.getByLabelText('Rounds / horizon');
     await user.clear(rounds);
     await user.type(rounds, '100');
 
@@ -192,6 +192,117 @@ describe('catalog routes', () => {
 
     expect(await screen.findByText(/simulation summary/i)).toBeTruthy();
     expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
+  });
+
+  it('restores a shared simulation configuration from the URL', async () => {
+    renderRoute(
+      '/games/european-roulette?bankroll=2000&baseWager=20&rounds=100&players=25000&strategy=MARTINGALE&seed=7&variantId=eu-straight-up',
+    );
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /european roulette/i,
+    });
+
+    expect(
+      (screen.getByLabelText('Starting bankroll') as HTMLInputElement).value,
+    ).toBe('2000');
+    expect(
+      (screen.getByLabelText('Base wager size') as HTMLInputElement).value,
+    ).toBe('20');
+    expect(
+      (screen.getByLabelText('Rounds / horizon') as HTMLInputElement).value,
+    ).toBe('100');
+    expect(
+      (screen.getByLabelText('Iteration count (M)') as HTMLInputElement).value,
+    ).toBe('25000');
+    expect(
+      (screen.getByLabelText('Betting progression') as HTMLSelectElement).value,
+    ).toBe('MARTINGALE');
+  });
+
+  it('persists valid simulation changes in the URL and ignores invalid ones', async () => {
+    const user = userEvent.setup();
+    const router = renderRoute('/games/european-roulette');
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /european roulette/i,
+    });
+
+    const mirror = () => new URLSearchParams(window.location.search);
+
+    const bankroll = screen.getByLabelText('Starting bankroll');
+    await user.clear(bankroll);
+    await user.type(bankroll, '2000');
+
+    await waitFor(() => {
+      expect(mirror().get('bankroll')).toBe('2000');
+    });
+
+    await user.selectOptions(
+      screen.getByLabelText('Betting progression'),
+      'MARTINGALE',
+    );
+    fireEvent.change(screen.getByLabelText('Rounds / horizon'), {
+      target: { value: '10' },
+    });
+    fireEvent.change(screen.getByLabelText('Iteration count (M)'), {
+      target: { value: '1000' },
+    });
+    await user.click(
+      screen.getByRole('button', { name: /compare all variants/i }),
+    );
+
+    await waitFor(() => {
+      expect(mirror().get('strategy')).toBe('MARTINGALE');
+      expect(mirror().get('compare')).toBe('true');
+    });
+
+    const wager = screen.getByLabelText('Base wager size');
+    await user.clear(wager);
+    await user.type(wager, '5000');
+
+    expect(screen.getByRole('alert').textContent).toMatch(/cannot exceed/i);
+    expect(mirror().get('bankroll')).toBe('2000');
+    expect(mirror().get('baseWager')).not.toBe('5000');
+
+    await user.clear(wager);
+    await user.type(wager, '20');
+    await waitFor(() => {
+      expect(mirror().get('baseWager')).toBe('20');
+    });
+
+    const iterations = screen.getByLabelText('Iteration count (M)');
+    await user.clear(iterations);
+    await user.type(iterations, '3000');
+
+    expect(screen.getByRole('alert').textContent).toMatch(
+      /1,000, 10,000, 25,000, or 50,000/i,
+    );
+    expect(mirror().get('players')).not.toBe('3000');
+    expect(router.state.location.search).toEqual({});
+  });
+
+  it('ignores invalid simulation values in the URL', async () => {
+    renderRoute(
+      '/games/european-roulette?bankroll=100&baseWager=500&players=3000',
+    );
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /european roulette/i,
+    });
+
+    expect(
+      (screen.getByLabelText('Starting bankroll') as HTMLInputElement).value,
+    ).toBe('1000');
+    expect(
+      (screen.getByLabelText('Base wager size') as HTMLInputElement).value,
+    ).toBe('10');
+    expect(
+      (screen.getByLabelText('Iteration count (M)') as HTMLInputElement).value,
+    ).toBe('10000');
   });
 
   it('renders a not-found state for an unknown game slug', async () => {

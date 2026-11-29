@@ -13,7 +13,33 @@ export const en = {
     ruinDefinition:
       'Ruin rate = bankrupt runs / total runs. Bankrupt means unable to fund the next scheduled wager; capped means the wager exceeds the table maximum. Capped runs are counted separately. Bankroll is checked first when both limits are exceeded.',
   },
+  simulationExport: {
+    exportData: 'Export Data',
+    csv: 'Download CSV',
+    json: 'Download JSON',
+  },
+  variantComparison: {
+    title: 'Variant comparison',
+    explanation:
+      'All rule variants simulated with the same bankroll, wager, progression, and random seed.',
+    variant: 'Variant',
+    theoreticalRtp: 'Theoretical RTP',
+    houseEdge: 'House edge',
+    ruinRate: 'Ruin rate',
+    medianFinal: 'Median final',
+    averageNet: 'Avg. net',
+  },
   simulation: {
+    startingBankroll: 'Starting bankroll',
+    baseWagerSize: 'Base wager size',
+    roundsHorizon: 'Rounds / horizon',
+    iterationCount: 'Iteration count (M)',
+    bankrollHint: 'Slider covers $100–$100,000. Type any valid amount.',
+    baseWagerHint:
+      'Slider covers $1–$1,000. The wager cannot exceed the bankroll.',
+    roundsHint: 'Slider covers 10–5,000 rounds.',
+    iterationHint: 'Choose 1,000, 10,000, 25,000, or 50,000 iterations.',
+    invalidIteration: 'Choose 1,000, 10,000, 25,000, or 50,000 iterations.',
     invalidStrategy: 'Choose a supported betting progression.',
     invalidTableMaxBet:
       'Enter a table maximum at least equal to the base wager.',
@@ -29,6 +55,9 @@ export const en = {
       'Martingale doubles the wager after a loss and resets to the base on a win. Losing streaks can require a wager above the bankroll or table limit. Pushes keep the wager unchanged.',
     reverseMartingaleNote:
       'Reverse Martingale / Paroli doubles the wager after a win and resets to the base on a loss. Pushes keep the wager unchanged. Progressive staking does not change the theoretical expected return per unit staked.',
+    runSimulation: 'Run simulation',
+    compareAllVariants: 'Compare all variants',
+    cancelRun: 'Cancel run',
   },
   simulationSummary: {
     title: 'Simulation summary',
@@ -63,12 +92,13 @@ export const en = {
     convergenceDescription:
       'Cumulative net return per $1 staked versus the theoretical edge. Hover or use the arrow keys to inspect any round.',
     convergenceAriaLabel:
-      'Convergence of empirical return to the theoretical expected value',
+      'Convergence of empirical return to the theoretical edge',
     convergenceLegendEmpirical: 'Empirical return',
     convergenceLegendTheoretical: 'Theoretical edge',
     convergenceRound: 'Round',
     convergenceTheoreticalReturn: 'Theoretical',
     convergenceEmpiricalReturn: 'Empirical',
+    selectedVariant: 'Selected variant',
     convergenceCaption:
       'Short samples can run above or below expectation through luck alone. As rounds accumulate, the empirical average settles toward the theoretical edge and lucky streaks stop mattering; the spread shrinks roughly with 1/√N.',
   },

@@ -31,6 +31,7 @@ type MockWorker = {
 };
 
 let workerInstance: MockWorker | null = null;
+let workerInstances: MockWorker[] = [];
 
 class WorkerMock {
   constructor() {
@@ -40,6 +41,7 @@ class WorkerMock {
       onmessage: () => {},
       onerror: () => {},
     };
+    workerInstances.push(workerInstance);
     return workerInstance;
   }
 }
@@ -49,6 +51,7 @@ beforeEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
   workerInstance = null;
+  workerInstances = [];
   vi.mocked(toast.error).mockClear();
 });
 
@@ -218,5 +221,67 @@ describe('useSimulation', () => {
     expect(result.current.status).toBe('error');
     expect(result.current.error).not.toBeNull();
     expect(vi.mocked(toast.error)).toHaveBeenCalled();
+  });
+
+  it('preserves comparison variant order and monotonic progress across workers', () => {
+    vi.stubGlobal('Worker', WorkerMock);
+    const primaryReq = baseRequest();
+    const secondReq: SimulationRequest = {
+      variant: blackjackVariants[1],
+      params: { ...primaryReq.params, variantId: blackjackVariants[1].id },
+    };
+    const thirdReq: SimulationRequest = {
+      variant: blackjackVariants[2],
+      params: { ...primaryReq.params, variantId: blackjackVariants[2].id },
+    };
+
+    const primaryRes = runSimulation(primaryReq);
+    const secondRes = runSimulation(secondReq);
+    const thirdRes = runSimulation(thirdReq);
+
+    const { result } = renderHook(() => useSimulation());
+
+    act(() => {
+      result.current.run(primaryReq, [secondReq, thirdReq]);
+    });
+
+    expect(workerInstances).toHaveLength(3);
+
+    // Finish third worker first — progress should advance to 1/3 and stay monotonic
+    act(() => {
+      workerInstances[2].onmessage({
+        data: { type: 'result', result: thirdRes },
+      });
+    });
+    expect(result.current.status).toBe('running');
+    expect(result.current.progress).toBeCloseTo(1 / 3);
+
+    // Partial progress on primary worker should add on top of completed worker
+    act(() => {
+      workerInstances[0].onmessage({
+        data: { type: 'progress', completed: 100, total: 200 },
+      });
+    });
+    expect(result.current.progress).toBeCloseTo(1.5 / 3);
+
+    act(() => {
+      workerInstances[0].onmessage({
+        data: { type: 'result', result: primaryRes },
+      });
+    });
+    expect(result.current.progress).toBeCloseTo(2 / 3);
+
+    act(() => {
+      workerInstances[1].onmessage({
+        data: { type: 'result', result: secondRes },
+      });
+    });
+
+    expect(result.current.status).toBe('success');
+    expect(result.current.progress).toBe(1);
+    expect(result.current.result?.params.variantId).toBe(primaryReq.variant.id);
+    expect(
+      result.current.comparisons.map((entry) => entry.params.variantId),
+    ).toEqual([secondReq.variant.id, thirdReq.variant.id]);
   });
 });

@@ -17,33 +17,72 @@ import {
   CHART_HEIGHT,
   CHART_PADDING,
   CHART_WIDTH,
+  getVariantColor,
   nearestIndexAtX,
   scaleLinear,
   ticks,
 } from './chart-utils';
 
+interface ConvergenceSeries {
+  result: SimulationResult;
+  label: string;
+  color: string;
+  dash?: string;
+}
+
 export interface ConvergenceChartProps {
   result: SimulationResult;
+  variantLabel?: string;
+  comparisons?: Array<{
+    result: SimulationResult;
+    label: string;
+    color?: string;
+  }>;
 }
 
 const PLOT_RIGHT = CHART_WIDTH - CHART_PADDING.right;
 const PLOT_BOTTOM = CHART_HEIGHT - CHART_PADDING.bottom;
 
-export function ConvergenceChart({ result }: ConvergenceChartProps) {
+export function ConvergenceChart({
+  result,
+  variantLabel,
+  comparisons,
+}: ConvergenceChartProps) {
   const text = en.simulationSummary;
   const captionId = useId();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  const values = result.convergence;
-  const theoretical = result.theoretical.netPerUnit;
-  const hasValues = values.length > 0;
+  const hasComparisons = Boolean(comparisons && comparisons.length > 0);
+  const series: ConvergenceSeries[] = [
+    {
+      result,
+      label: hasComparisons
+        ? (variantLabel ?? text.selectedVariant)
+        : text.convergenceLegendEmpirical,
+      color: getVariantColor(0),
+    },
+    ...(comparisons ?? []).map((comparison, index) => ({
+      result: comparison.result,
+      label: comparison.label,
+      color: comparison.color ?? getVariantColor(index + 1),
+      dash: '5 3',
+    })),
+  ];
 
-  let min = Math.min(0, theoretical);
-  let max = Math.max(0, theoretical);
-  for (const value of values) {
-    if (!Number.isFinite(value)) continue;
-    min = Math.min(min, value);
-    max = Math.max(max, value);
+  let min = Math.min(0, result.theoretical.netPerUnit);
+  let max = Math.max(0, result.theoretical.netPerUnit);
+  let lastRound = Math.max(1, result.convergence.length);
+
+  for (const entry of series) {
+    const theoretical = entry.result.theoretical.netPerUnit;
+    min = Math.min(min, theoretical);
+    max = Math.max(max, theoretical);
+    lastRound = Math.max(lastRound, entry.result.convergence.length);
+    for (const value of entry.result.convergence) {
+      if (!Number.isFinite(value)) continue;
+      min = Math.min(min, value);
+      max = Math.max(max, value);
+    }
   }
 
   const span = max - min;
@@ -51,8 +90,8 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
     span > 0 ? span * 0.15 : Math.max(0.0005, Math.abs(min) * 0.5);
   const domainMin = min - padding;
   const domainMax = max + padding;
-  const lastIndex = Math.max(0, values.length - 1);
-  const lastRound = Math.max(1, values.length);
+  const lastIndex = Math.max(0, lastRound - 1);
+  const primaryLastIndex = Math.max(0, result.convergence.length - 1);
 
   const x = (index: number) =>
     scaleLinear(index, [0, lastIndex], [CHART_PADDING.left, PLOT_RIGHT]);
@@ -64,7 +103,11 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
     );
 
   const yTicks = ticks(domainMin, domainMax, 5);
-  const xTicks = ticks(1, lastRound, 5);
+  const xTicks = lastRound > 1 ? ticks(1, lastRound, 5) : [1];
+
+  const values = result.convergence;
+  const theoretical = result.theoretical.netPerUnit;
+  const hasValues = values.length > 0;
 
   const activeIndex =
     hoveredIndex !== null && hoveredIndex >= 0 && hoveredIndex < values.length
@@ -105,22 +148,20 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
     }
 
     setHoveredIndex((current) => {
-      const base = current ?? lastIndex;
+      const base = current ?? primaryLastIndex;
       if (key === 'Home') return 0;
-      if (key === 'End') return lastIndex;
+      if (key === 'End') return primaryLastIndex;
       if (key === 'ArrowLeft') return Math.max(0, base - 1);
-      return Math.min(lastIndex, base + 1);
+      return Math.min(primaryLastIndex, base + 1);
     });
   };
 
   const crosshairX = activeIndex !== null ? x(activeIndex) : 0;
   const tooltipFlips = crosshairX > (CHART_PADDING.left + PLOT_RIGHT) / 2;
 
-  return (
-    <ChartFrame
-      title={text.convergenceTitle}
-      description={text.convergenceDescription}
-      legend={[
+  const legend = hasComparisons
+    ? series.map((entry) => ({ label: entry.label, color: entry.color }))
+    : [
         {
           label: text.convergenceLegendEmpirical,
           color: CHART_COLORS.primary,
@@ -129,7 +170,13 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
           label: text.convergenceLegendTheoretical,
           color: CHART_COLORS.red,
         },
-      ]}
+      ];
+
+  return (
+    <ChartFrame
+      title={text.convergenceTitle}
+      description={text.convergenceDescription}
+      legend={legend}
     >
       <div className="relative">
         <svg
@@ -141,7 +188,9 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
           className="h-auto w-full touch-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
           onPointerMove={updateFromPointer}
           onPointerLeave={() => setHoveredIndex(null)}
-          onFocus={() => setHoveredIndex((current) => current ?? lastIndex)}
+          onFocus={() =>
+            setHoveredIndex((current) => current ?? primaryLastIndex)
+          }
           onBlur={() => setHoveredIndex(null)}
           onKeyDown={handleKeyDown}
         >
@@ -156,24 +205,37 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
             xLabel="rounds"
           />
 
-          <line
-            x1={CHART_PADDING.left}
-            x2={PLOT_RIGHT}
-            y1={y(theoretical)}
-            y2={y(theoretical)}
-            stroke={CHART_COLORS.red}
-            strokeWidth={1.5}
-            strokeDasharray="5 4"
-          />
+          {series.map((entry, index) => {
+            const entryTheoretical = entry.result.theoretical.netPerUnit;
+            const theoreticalColor = hasComparisons
+              ? entry.color
+              : CHART_COLORS.red;
 
-          {hasValues && (
-            <path
-              d={buildLinePath(values, x, y)}
-              fill="none"
-              stroke={CHART_COLORS.primary}
-              strokeWidth={2}
-            />
-          )}
+            return (
+              <g key={`${entry.label}-${index}`} aria-label={entry.label}>
+                <line
+                  x1={CHART_PADDING.left}
+                  x2={PLOT_RIGHT}
+                  y1={y(entryTheoretical)}
+                  y2={y(entryTheoretical)}
+                  stroke={theoreticalColor}
+                  strokeWidth={hasComparisons ? 1 : 1.5}
+                  strokeOpacity={hasComparisons ? 0.55 : 1}
+                  strokeDasharray="5 4"
+                />
+
+                {entry.result.convergence.length > 0 && (
+                  <path
+                    d={buildLinePath(entry.result.convergence, x, y)}
+                    fill="none"
+                    stroke={entry.color}
+                    strokeWidth={index === 0 ? 2 : 1.75}
+                    strokeDasharray={entry.dash}
+                  />
+                )}
+              </g>
+            );
+          })}
 
           {activeValue !== null && activeIndex !== null && (
             <g aria-hidden="true">
@@ -186,17 +248,24 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
                 strokeWidth={1}
                 strokeDasharray="2 3"
               />
+              {series.map((entry, index) => {
+                const value = entry.result.convergence[activeIndex];
+                if (value === undefined) return null;
+                return (
+                  <circle
+                    key={`dot-${entry.label}-${index}`}
+                    cx={crosshairX}
+                    cy={y(value)}
+                    r={index === 0 ? 3.5 : 3}
+                    fill={entry.color}
+                  />
+                );
+              })}
               <circle
                 cx={crosshairX}
                 cy={y(theoretical)}
                 r={3}
-                fill={CHART_COLORS.red}
-              />
-              <circle
-                cx={crosshairX}
-                cy={y(activeValue)}
-                r={3.5}
-                fill={CHART_COLORS.primary}
+                fill={hasComparisons ? getVariantColor(0) : CHART_COLORS.red}
               />
             </g>
           )}

@@ -1,6 +1,9 @@
 import type { SimulationParams, StrategyId } from '@/lib/simulation/types';
 import type { SimulationValidationErrors } from '@/lib/simulation/validation';
+import { DEFAULT_SIMULATION_VALUES } from '@/lib/simulation/defaults';
 import { en } from '@/i18n';
+
+export { DEFAULT_SIMULATION_VALUES };
 
 export type SimulationFormValues = SimulationParams;
 
@@ -14,15 +17,3 @@ export const STRATEGY_OPTIONS: Array<{ value: StrategyId; label: string }> = [
   { value: 'MARTINGALE', label: en.simulation.martingale },
   { value: 'REVERSE_MARTINGALE', label: en.simulation.reverseMartingale },
 ];
-
-export const DEFAULT_SIMULATION_VALUES: Omit<
-  SimulationFormValues,
-  'variantId'
-> = {
-  bankroll: 1_000,
-  baseWager: 10,
-  rounds: 1_000,
-  players: 10_000,
-  strategy: 'FLAT',
-  seed: 20_261_111,
-};
