@@ -30,8 +30,6 @@ export interface SimulationConfigPanelProps {
   status: SimulationStatus;
   progress: number;
   sources: string[];
-  comparing: boolean;
-  onComparingChange: (comparing: boolean) => void;
   onVariantChange: (variantId: string) => void;
   onNumberChange: (
     field: SimulationNumberField,
@@ -40,6 +38,7 @@ export interface SimulationConfigPanelProps {
   onStrategyChange: (strategy: SimulationFormValues['strategy']) => void;
   canRun: boolean;
   onRun: () => void;
+  onCompareAllVariants: () => void;
   onCancel: () => void;
 }
 
@@ -106,13 +105,12 @@ export function SimulationConfigPanel({
   status,
   progress,
   sources,
-  comparing,
-  onComparingChange,
   onVariantChange,
   onNumberChange,
   onStrategyChange,
   canRun,
   onRun,
+  onCompareAllVariants,
   onCancel,
 }: SimulationConfigPanelProps) {
   const running = status === 'running';
@@ -170,22 +168,6 @@ export function SimulationConfigPanel({
             wrapperClassName="w-full"
             className="w-full"
           />
-        </div>
-
-        <div className="flex items-start gap-2">
-          <input
-            id="simulation-compare"
-            type="checkbox"
-            checked={comparing}
-            onChange={(event) => onComparingChange(event.target.checked)}
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-action"
-          />
-          <Label
-            htmlFor="simulation-compare"
-            className="text-xs font-normal text-ink-muted"
-          >
-            Compare every rule variant on the survival curve
-          </Label>
         </div>
 
         <div className="space-y-5">
@@ -269,18 +251,31 @@ export function SimulationConfigPanel({
               className="w-full text-xs font-semibold"
               onClick={onCancel}
             >
-              Cancel run
+              {en.simulation.cancelRun}
             </Button>
           </div>
         ) : (
-          <Button
-            type="button"
-            className="w-full text-xs font-semibold"
-            disabled={!canRun}
-            onClick={onRun}
-          >
-            Run simulation
-          </Button>
+          <div className="space-y-2">
+            <Button
+              type="button"
+              className="w-full text-xs font-semibold"
+              disabled={!canRun}
+              onClick={onRun}
+            >
+              {en.simulation.runSimulation}
+            </Button>
+            {variants.length > 1 && (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full text-xs font-semibold"
+                disabled={!canRun}
+                onClick={onCompareAllVariants}
+              >
+                {en.simulation.compareAllVariants} ({variants.length})
+              </Button>
+            )}
+          </div>
         )}
       </div>
 

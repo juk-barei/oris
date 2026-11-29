@@ -50,6 +50,9 @@ export const en = {
       'Martingale doubles the wager after a loss and resets to the base on a win. Losing streaks can require a wager above the bankroll or table limit. Pushes keep the wager unchanged.',
     reverseMartingaleNote:
       'Reverse Martingale / Paroli doubles the wager after a win and resets to the base on a loss. Pushes keep the wager unchanged. Progressive staking does not change the theoretical expected return per unit staked.',
+    runSimulation: 'Run simulation',
+    compareAllVariants: 'Compare all variants',
+    cancelRun: 'Cancel run',
   },
   simulationSummary: {
     title: 'Simulation summary',
