@@ -13,6 +13,11 @@ export const en = {
     ruinDefinition:
       'Ruin rate = bankrupt runs / total runs. Bankrupt means unable to fund the next scheduled wager; capped means the wager exceeds the table maximum. Capped runs are counted separately. Bankroll is checked first when both limits are exceeded.',
   },
+  simulationExport: {
+    exportData: 'Export Data',
+    csv: 'Download CSV',
+    json: 'Download JSON',
+  },
   variantComparison: {
     title: 'Variant comparison',
     explanation:

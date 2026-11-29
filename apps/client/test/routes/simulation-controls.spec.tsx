@@ -27,6 +27,10 @@ vi.mock('@/hooks/use-simulation', () => ({
   useSimulation: () => simulation,
 }));
 
+const downloadFile = vi.hoisted(() => vi.fn());
+
+vi.mock('@/lib/download', () => ({ downloadFile }));
+
 function renderSimulator() {
   const game = getGameBySlug('blackjack-6d-s17');
   if (!game) throw new Error('Blackjack fixture is missing.');
@@ -37,6 +41,7 @@ beforeEach(() => {
   simulation.status = 'idle';
   simulation.result = null;
   simulation.run.mockClear();
+  downloadFile.mockClear();
 });
 
 afterEach(cleanup);
@@ -327,5 +332,64 @@ describe('one-click compare all variants button', () => {
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
+  });
+});
+
+describe('export data menu', () => {
+  function seedSuccessfulResult() {
+    const game = getGameBySlug('blackjack-6d-s17');
+    const variant = game?.variants?.[0];
+    if (!variant) throw new Error('Blackjack variant fixture is missing.');
+    simulation.result = runSimulation({
+      variant,
+      params: {
+        ...DEFAULT_SIMULATION_VALUES,
+        variantId: variant.id,
+        rounds: 5,
+        players: 20,
+      },
+    });
+    simulation.status = 'success';
+  }
+
+  it('is hidden until a simulation has completed', () => {
+    renderSimulator();
+
+    expect(screen.queryByText('Export Data')).toBeNull();
+  });
+
+  it('downloads CSV with the expected name, MIME type, and columns', async () => {
+    seedSuccessfulResult();
+    const user = userEvent.setup();
+    renderSimulator();
+
+    await user.click(screen.getByText('Export Data'));
+    await user.click(screen.getByRole('button', { name: 'Download CSV' }));
+
+    expect(downloadFile).toHaveBeenCalledTimes(1);
+    const [filename, mime, content] = downloadFile.mock.calls[0];
+    expect(filename).toMatch(/^oris-.*seed-\d+\.csv$/);
+    expect(mime).toContain('text/csv');
+    expect(content.split('\n')[0]).toBe(
+      'round,median_bankroll,p10_bankroll,p90_bankroll,ruin_percentage',
+    );
+  });
+
+  it('downloads JSON with parameters, rule variant, and timestamp metadata', async () => {
+    seedSuccessfulResult();
+    const user = userEvent.setup();
+    renderSimulator();
+
+    await user.click(screen.getByText('Export Data'));
+    await user.click(screen.getByRole('button', { name: 'Download JSON' }));
+
+    const [filename, mime, content] = downloadFile.mock.calls[0];
+    expect(filename).toMatch(/\.json$/);
+    expect(mime).toContain('application/json');
+    const parsed = JSON.parse(content);
+    expect(parsed.metadata.parameters.rounds).toBe(5);
+    expect(parsed.metadata.ruleVariant.id).toBe('s17-3to2');
+    expect(Number.isNaN(Date.parse(parsed.metadata.exportedAt))).toBe(false);
+    expect(parsed.summary).toBeTruthy();
   });
 });

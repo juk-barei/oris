@@ -69,11 +69,12 @@ export function GameSimulator({
     STRATEGY_OPTIONS.find((option) => option.value === values.strategy)
       ?.label ?? values.strategy;
   const variantLabel = selectedVariant?.label ?? 'Unknown variant';
-  const resultVariantLabel = simulation.result
-    ? (variants.find(
+  const resultVariant: GameVariant | undefined = simulation.result
+    ? variants.find(
         (variant) => variant.id === simulation.result?.params.variantId,
-      )?.label ?? variantLabel)
-    : variantLabel;
+      )
+    : undefined;
+  const resultVariantLabel = resultVariant?.label ?? variantLabel;
   const resultStrategyLabel = simulation.result
     ? (STRATEGY_OPTIONS.find(
         (option) => option.value === simulation.result?.params.strategy,
@@ -196,6 +197,8 @@ export function GameSimulator({
         variantLabel={resultVariantLabel}
         strategyLabel={resultStrategyLabel}
         stale={stale}
+        resultVariant={resultVariant}
+        gameName={game.name}
       />
     </div>
   );
