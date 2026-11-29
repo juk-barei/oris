@@ -11,23 +11,68 @@ import {
   CHART_HEIGHT,
   CHART_PADDING,
   CHART_WIDTH,
+  getVariantColor,
   scaleLinear,
   ticks,
 } from './chart-utils';
 
-export interface ConvergenceChartProps {
+interface ConvergenceSeries {
   result: SimulationResult;
+  label: string;
+  color: string;
+  dash?: string;
 }
 
-export function ConvergenceChart({ result }: ConvergenceChartProps) {
-  const values = result.convergence;
-  const theoretical = result.theoretical.netPerUnit;
-  const min = Math.min(0, theoretical, ...values);
-  const max = Math.max(0, theoretical, ...values);
+export interface ConvergenceChartProps {
+  result: SimulationResult;
+  variantLabel?: string;
+  comparisons?: Array<{
+    result: SimulationResult;
+    label: string;
+    color?: string;
+  }>;
+}
+
+export function ConvergenceChart({
+  result,
+  variantLabel,
+  comparisons,
+}: ConvergenceChartProps) {
+  const hasComparisons = Boolean(comparisons && comparisons.length > 0);
+  const series: ConvergenceSeries[] = [
+    {
+      result,
+      label: hasComparisons
+        ? (variantLabel ?? 'Selected variant')
+        : 'Empirical return',
+      color: getVariantColor(0),
+    },
+    ...(comparisons ?? []).map((comparison, index) => ({
+      result: comparison.result,
+      label: comparison.label,
+      color: comparison.color ?? getVariantColor(index + 1),
+      dash: '5 3',
+    })),
+  ];
+
+  let min = 0;
+  let max = 0;
+  let lastRound = 1;
+
+  for (const entry of series) {
+    const theoretical = entry.result.theoretical.netPerUnit;
+    min = Math.min(min, theoretical);
+    max = Math.max(max, theoretical);
+    lastRound = Math.max(lastRound, entry.result.convergence.length);
+    for (const value of entry.result.convergence) {
+      min = Math.min(min, value);
+      max = Math.max(max, value);
+    }
+  }
+
   const padding = Math.max(0.0005, (max - min) * 0.15);
   const domainMin = min - padding;
   const domainMax = max + padding;
-  const lastRound = Math.max(1, values.length);
 
   const x = (index: number) =>
     scaleLinear(
@@ -45,14 +90,18 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
   const yTicks = ticks(domainMin, domainMax, 5);
   const xTicks = ticks(1, lastRound, 5);
 
+  const legend = hasComparisons
+    ? series.map((entry) => ({ label: entry.label, color: entry.color }))
+    : [
+        { label: 'Empirical return', color: CHART_COLORS.primary },
+        { label: 'Theoretical edge', color: CHART_COLORS.red },
+      ];
+
   return (
     <ChartFrame
       title="Convergence to expected value"
       description="Cumulative net return per dollar staked versus the theoretical edge."
-      legend={[
-        { label: 'Empirical return', color: CHART_COLORS.primary },
-        { label: 'Theoretical edge', color: CHART_COLORS.red },
-      ]}
+      legend={legend}
     >
       <svg
         role="img"
@@ -71,22 +120,35 @@ export function ConvergenceChart({ result }: ConvergenceChartProps) {
           xLabel="rounds"
         />
 
-        <line
-          x1={CHART_PADDING.left}
-          x2={CHART_WIDTH - CHART_PADDING.right}
-          y1={y(theoretical)}
-          y2={y(theoretical)}
-          stroke={CHART_COLORS.red}
-          strokeWidth={1.5}
-          strokeDasharray="5 4"
-        />
+        {series.map((entry, index) => {
+          const theoretical = entry.result.theoretical.netPerUnit;
+          const theoreticalColor = hasComparisons
+            ? entry.color
+            : CHART_COLORS.red;
 
-        <path
-          d={buildLinePath(values, x, y)}
-          fill="none"
-          stroke={CHART_COLORS.primary}
-          strokeWidth={2}
-        />
+          return (
+            <g key={index} aria-label={entry.label}>
+              <line
+                x1={CHART_PADDING.left}
+                x2={CHART_WIDTH - CHART_PADDING.right}
+                y1={y(theoretical)}
+                y2={y(theoretical)}
+                stroke={theoreticalColor}
+                strokeWidth={hasComparisons ? 1 : 1.5}
+                strokeOpacity={hasComparisons ? 0.55 : 1}
+                strokeDasharray="5 4"
+              />
+
+              <path
+                d={buildLinePath(entry.result.convergence, x, y)}
+                fill="none"
+                stroke={entry.color}
+                strokeWidth={index === 0 ? 2 : 1.75}
+                strokeDasharray={entry.dash}
+              />
+            </g>
+          );
+        })}
       </svg>
     </ChartFrame>
   );

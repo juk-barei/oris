@@ -139,4 +139,32 @@ describe('gameAnalysisClient', () => {
       status: 'not-found',
     });
   });
+
+  it('fetches validated variants for a selected game', async () => {
+    const rouletteVariants =
+      await gameAnalysisClient.getVariants('european-roulette');
+    expect(rouletteVariants.map((variant) => variant.id)).toEqual([
+      'eu-even-money',
+      'eu-straight-up',
+      'eu-dozen',
+      'eu-corner',
+    ]);
+
+    const baccaratPlayerVariants =
+      await gameAnalysisClient.getVariants('baccarat-player');
+    expect(baccaratPlayerVariants.map((variant) => variant.id)).toEqual([
+      'player-1to1',
+      'banker-19to20',
+      'tie-8to1',
+    ]);
+  });
+
+  it('returns an empty variant list for unsimulated or unknown games', async () => {
+    await expect(
+      gameAnalysisClient.getVariants('jacks-or-better'),
+    ).resolves.toEqual([]);
+    await expect(
+      gameAnalysisClient.getVariants('not-a-real-game'),
+    ).resolves.toEqual([]);
+  });
 });

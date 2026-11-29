@@ -9,3 +9,4 @@ export * from './simulation-summary';
 export * from './slider-field';
 export * from './terminal-wealth-chart';
 export * from './types';
+export * from './variant-comparison';

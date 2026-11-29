@@ -268,3 +268,64 @@ describe('numeric-only inputs', () => {
     expect((bankroll as HTMLInputElement).value).toBe('1000');
   });
 });
+
+describe('one-click compare all variants button', () => {
+  it('runs all variants of the chosen game in one click with the current strategy and settings', async () => {
+    const game = getGameBySlug('european-roulette');
+    if (!game?.variants) throw new Error('European Roulette fixture missing.');
+    const user = userEvent.setup();
+    render(<GameSimulator game={game} />);
+
+    await user.selectOptions(
+      screen.getByLabelText('Betting progression'),
+      'MARTINGALE',
+    );
+    await user.click(
+      screen.getByRole('button', {
+        name: `Compare all variants (${game.variants.length})`,
+      }),
+    );
+
+    expect(simulation.run).toHaveBeenCalledTimes(1);
+    const [primaryRequest, comparisonRequests] = simulation.run.mock.calls[0];
+    expect(primaryRequest.variant.id).toBe(game.variants[0].id);
+    expect(primaryRequest.params.strategy).toBe('MARTINGALE');
+    expect(
+      comparisonRequests.map(
+        (req: { variant: { id: string } }) => req.variant.id,
+      ),
+    ).toEqual(game.variants.slice(1).map((variant) => variant.id));
+    expect(
+      comparisonRequests.every(
+        (req: { params: { strategy: string } }) =>
+          req.params.strategy === 'MARTINGALE',
+      ),
+    ).toBe(true);
+  });
+
+  it('hides the compare all variants button when a game has only one variant', () => {
+    const game = getGameBySlug('blackjack-6d-s17');
+    if (!game?.variants) throw new Error('Blackjack fixture missing.');
+    render(<GameSimulator game={{ ...game, variants: [game.variants[0]] }} />);
+
+    expect(
+      screen.queryByRole('button', { name: /Compare all variants/i }),
+    ).toBeNull();
+  });
+
+  it('disables the compare all variants button when inputs are invalid', () => {
+    renderSimulator();
+
+    fireEvent.change(screen.getByLabelText('Base wager size'), {
+      target: { value: '2000' },
+    });
+
+    expect(
+      (
+        screen.getByRole('button', {
+          name: /Compare all variants/i,
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+  });
+});

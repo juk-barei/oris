@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { gameAnalysisClient } from '@/lib/game-analysis';
@@ -244,8 +244,14 @@ describe('catalog routes', () => {
       screen.getByLabelText('Betting progression'),
       'MARTINGALE',
     );
+    fireEvent.change(screen.getByLabelText('Rounds / horizon'), {
+      target: { value: '10' },
+    });
+    fireEvent.change(screen.getByLabelText('Iteration count (M)'), {
+      target: { value: '1000' },
+    });
     await user.click(
-      screen.getByLabelText(/compare every rule variant/i),
+      screen.getByRole('button', { name: /compare all variants/i }),
     );
 
     await waitFor(() => {

@@ -13,6 +13,17 @@ export const en = {
     ruinDefinition:
       'Ruin rate = bankrupt runs / total runs. Bankrupt means unable to fund the next scheduled wager; capped means the wager exceeds the table maximum. Capped runs are counted separately. Bankroll is checked first when both limits are exceeded.',
   },
+  variantComparison: {
+    title: 'Variant comparison',
+    explanation:
+      'All rule variants simulated with the same bankroll, wager, progression, and random seed.',
+    variant: 'Variant',
+    theoreticalRtp: 'Theoretical RTP',
+    houseEdge: 'House edge',
+    ruinRate: 'Ruin rate',
+    medianFinal: 'Median final',
+    averageNet: 'Avg. net',
+  },
   simulation: {
     startingBankroll: 'Starting bankroll',
     baseWagerSize: 'Base wager size',
@@ -39,6 +50,9 @@ export const en = {
       'Martingale doubles the wager after a loss and resets to the base on a win. Losing streaks can require a wager above the bankroll or table limit. Pushes keep the wager unchanged.',
     reverseMartingaleNote:
       'Reverse Martingale / Paroli doubles the wager after a win and resets to the base on a loss. Pushes keep the wager unchanged. Progressive staking does not change the theoretical expected return per unit staked.',
+    runSimulation: 'Run simulation',
+    compareAllVariants: 'Compare all variants',
+    cancelRun: 'Cancel run',
   },
   simulationSummary: {
     title: 'Simulation summary',

@@ -128,11 +128,11 @@ export function GameSimulator({
     });
   };
 
-  const handleRun = () => {
+  const runWithMode = (compareAll: boolean) => {
     if (!canRun || !selectedVariant) return;
 
     const params = { ...values, variantId: selectedVariant.id };
-    const comparisonRequests: SimulationRequest[] = comparing
+    const comparisonRequests: SimulationRequest[] = compareAll
       ? variants
           .filter((variant) => variant.id !== selectedVariant.id)
           .map((variant) => ({
@@ -141,9 +141,13 @@ export function GameSimulator({
           }))
       : [];
 
-    setRunComparing(comparing);
+    updateComparing(compareAll);
+    setRunComparing(compareAll);
     simulation.run({ variant: selectedVariant, params }, comparisonRequests);
   };
+
+  const handleRun = () => runWithMode(false);
+  const handleCompareAllVariants = () => runWithMode(true);
 
   if (!selectedVariant) {
     return (
@@ -170,8 +174,6 @@ export function GameSimulator({
         status={simulation.status}
         progress={simulation.progress}
         sources={game.sources}
-        comparing={comparing}
-        onComparingChange={updateComparing}
         onVariantChange={(variantId) =>
           updateValues({ ...values, variantId })
         }
@@ -181,6 +183,7 @@ export function GameSimulator({
         }
         canRun={canRun}
         onRun={handleRun}
+        onCompareAllVariants={handleCompareAllVariants}
         onCancel={simulation.cancel}
       />
 

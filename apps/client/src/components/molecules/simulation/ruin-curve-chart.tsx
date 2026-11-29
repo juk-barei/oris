@@ -8,6 +8,7 @@ import {
   CHART_HEIGHT,
   CHART_PADDING,
   CHART_WIDTH,
+  getVariantColor,
   scaleLinear,
   ticks,
 } from './chart-utils';
@@ -28,17 +29,33 @@ interface SurvivalSeries {
 
 export interface RuinCurveChartProps {
   result: SimulationResult;
-  comparisons?: Array<{ result: SimulationResult; label: string }>;
+  variantLabel?: string;
+  comparisons?: Array<{
+    result: SimulationResult;
+    label: string;
+    color?: string;
+  }>;
 }
 
-export function RuinCurveChart({ result, comparisons }: RuinCurveChartProps) {
+export function RuinCurveChart({
+  result,
+  variantLabel,
+  comparisons,
+}: RuinCurveChartProps) {
+  const hasComparisons = Boolean(comparisons && comparisons.length > 0);
   const series: SurvivalSeries[] = [
-    { result, label: 'Players not ruined', color: CHART_COLORS.primary },
-    ...(comparisons ?? []).map((comparison) => ({
+    {
+      result,
+      label: hasComparisons
+        ? (variantLabel ?? 'Selected variant')
+        : 'Players not ruined',
+      color: getVariantColor(0),
+    },
+    ...(comparisons ?? []).map((comparison, index) => ({
       result: comparison.result,
       label: comparison.label,
-      color: CHART_COLORS.gray,
-      dash: '4 3',
+      color: comparison.color ?? getVariantColor(index + 1),
+      dash: '5 3',
     })),
   ];
 
@@ -103,7 +120,7 @@ export function RuinCurveChart({ result, comparisons }: RuinCurveChartProps) {
                 d={buildLinePath(survival, x, y)}
                 fill="none"
                 stroke={entry.color}
-                strokeWidth={2}
+                strokeWidth={index === 0 ? 2 : 1.75}
                 strokeDasharray={entry.dash}
               />
               {halfLife !== null && (

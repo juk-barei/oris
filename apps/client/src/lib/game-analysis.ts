@@ -7,6 +7,7 @@ import {
   type GameVolatility,
   type SimulationEngineId,
 } from './games';
+import type { GameVariant } from './simulation/types';
 
 const SIMULATION_ENGINE_IDS: readonly SimulationEngineId[] = [
   'blackjack',
@@ -30,6 +31,7 @@ export type GameAnalysisResponse =
 
 export interface GameAnalysisClient {
   get(slug: string): Promise<GameAnalysisResponse>;
+  getVariants(slug: string): Promise<GameVariant[]>;
 }
 
 /**
@@ -46,6 +48,19 @@ export const gameAnalysisClient: GameAnalysisClient = {
     }
 
     return { status: 'ok', data: game };
+  },
+  async getVariants(slug) {
+    const response = await this.get(slug);
+    if (response.status !== 'ok') {
+      return [];
+    }
+
+    const validation = parseGameAnalysis(response.data, slug);
+    if (!validation.ok) {
+      return [];
+    }
+
+    return validation.game.variants ?? [];
   },
 };
 
