@@ -1,6 +1,7 @@
 import { baccaratVariants } from './simulation/baccarat';
 import { blackjackVariants, getBlackjackVariant } from './simulation/blackjack';
 import { crapsVariants } from './simulation/craps';
+import { jokerPokerVariants } from './simulation/joker-poker';
 import {
   americanRouletteVariants,
   europeanRouletteVariants,
@@ -629,6 +630,8 @@ export const games: Game[] = [
       'Kings-or-Better Joker Poker with a wild joker. A wider payout tail than Jacks or Better at a lower published return.',
     ruleSet: 'Kings or Better · one joker wild · optimal hold strategy',
     sources: ['Pay-table audit', 'Strategy corpus'],
+    simulation: 'joker-poker',
+    variants: jokerPokerVariants,
     ruleVariantBadges: [
       {
         id: 'wild-joker-card',

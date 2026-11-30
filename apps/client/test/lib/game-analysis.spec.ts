@@ -109,6 +109,7 @@ describe('parseGameAnalysis', () => {
       'baccarat-banker',
       'baccarat-player',
       'craps-pass-line',
+      'joker-poker',
     ];
 
     for (const slug of simulatedSlugs) {
@@ -156,6 +157,13 @@ describe('gameAnalysisClient', () => {
       'player-1to1',
       'banker-19to20',
       'tie-8to1',
+    ]);
+
+    const jokerVariants = await gameAnalysisClient.getVariants('joker-poker');
+    expect(jokerVariants.map((variant) => variant.id)).toEqual([
+      'kings-17',
+      'kings-18',
+      'kings-1000',
     ]);
   });
 

@@ -3,6 +3,7 @@ import { baccaratVariants } from '@/lib/simulation/baccarat';
 import { blackjackVariants } from '@/lib/simulation/blackjack';
 import { crapsVariants } from '@/lib/simulation/craps';
 import { runSimulation } from '@/lib/simulation/engine';
+import { jokerPokerVariants } from '@/lib/simulation/joker-poker';
 import {
   americanRouletteVariants,
   europeanRouletteVariants,
@@ -15,6 +16,7 @@ const tableGameVariants = [
   ...americanRouletteVariants,
   ...baccaratVariants,
   ...crapsVariants,
+  ...jokerPokerVariants,
 ];
 
 const baseRequest = (
@@ -82,6 +84,9 @@ describe('table game outcome calibration', () => {
       ['dont-pass', 1.3636],
       ['any-7', 16.6667],
       ['any-craps', 11.1111],
+      ['kings-17', 1.5575],
+      ['kings-18', 0.7067],
+      ['kings-1000', 1.4013],
     ];
 
     for (const [id, houseEdge] of expectedHouseEdge) {
@@ -108,6 +113,29 @@ describe('table game outcome calibration', () => {
 
     expect(result.theoretical.hitFrequencyFraction).toBeCloseTo(0.4585974, 6);
     expect(result.summary.meanNetPerUnit).toBeLessThan(0);
+  });
+
+  it('runs a Joker Poker variant through the shared engine', () => {
+    const variant = jokerPokerVariants[0];
+    const result = runSimulation({
+      variant,
+      params: {
+        variantId: variant.id,
+        bankroll: 1_000,
+        baseWager: 10,
+        rounds: 100,
+        players: 200,
+        strategy: 'FLAT',
+        seed: 42,
+      },
+    });
+
+    expect(result.theoretical.rtpFraction).toBeCloseTo(0.984425, 6);
+    expect(result.theoretical.hitFrequencyFraction).toBeCloseTo(0.1909, 4);
+    expect(result.percentiles.p50).toHaveLength(101);
+    expect(
+      result.terminalHistogram.reduce((sum, bin) => sum + bin.count, 0),
+    ).toBe(200);
   });
 });
 

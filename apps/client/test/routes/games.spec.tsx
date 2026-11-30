@@ -194,6 +194,35 @@ describe('catalog routes', () => {
     expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
   });
 
+  it('runs the Joker Poker simulation from the detail page', async () => {
+    const user = userEvent.setup();
+    renderRoute('/games/joker-poker');
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /joker poker/i,
+    });
+    expect(
+      screen.getByRole('heading', { name: /simulation configuration/i }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByText(/simulation for this game is not implemented yet/i),
+    ).toBeNull();
+
+    const players = screen.getByLabelText('Iteration count (M)');
+    await user.clear(players);
+    await user.type(players, '1000');
+
+    const rounds = screen.getByLabelText('Rounds / horizon');
+    await user.clear(rounds);
+    await user.type(rounds, '100');
+
+    await user.click(screen.getByRole('button', { name: /run simulation/i }));
+
+    expect(await screen.findByText(/simulation summary/i)).toBeTruthy();
+    expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
+  });
+
   it('restores a shared simulation configuration from the URL', async () => {
     renderRoute(
       '/games/european-roulette?bankroll=2000&baseWager=20&rounds=100&players=25000&strategy=MARTINGALE&seed=7&variantId=eu-straight-up',

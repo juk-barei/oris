@@ -14,6 +14,7 @@ const SIMULATION_ENGINE_IDS: readonly SimulationEngineId[] = [
   'roulette',
   'baccarat',
   'craps',
+  'joker-poker',
 ];
 
 /**

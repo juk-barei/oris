@@ -24,10 +24,11 @@ in the existing game detail route:
 /games/baccarat-banker
 /games/baccarat-player
 /games/craps-pass-line
+/games/joker-poker
 ```
 
-Video poker and slots keep their static detail view and show a note that
-simulation is not implemented yet.
+Slots and the remaining video poker titles keep their static detail view and
+show a note that simulation is not implemented yet.
 
 The catalog roster was expanded from 9 to **15 games**.
 
@@ -73,6 +74,18 @@ Table-game calibration: roulette uses exact pocket counts (37 single-zero, 38
 double-zero); baccarat uses eight-deck frequencies (banker `0.4585974`, player
 `0.4462466`, tie `0.095156`); craps uses dice frequencies (pass-line win
 `244/495`, don't-pass win `949/1980` with a `1/36` come-out push).
+
+Joker Poker uses the published 53-card combination counts for each final hand,
+converted to probabilities by dividing by the table total.
+
+| Variant ID   | Label                    |    RTP | House edge | Pay table                      |
+| ------------ | ------------------------ | -----: | ---------: | ------------------------------ |
+| `kings-17`   | Kings or Better · 98.44% | 98.44% |      1.56% | 940/200/100/50/17/7/5/3/2/1/1  |
+| `kings-18`   | Kings or Better · 99.29% | 99.29% |      0.71% | 940/200/100/50/18/7/5/3/2/1/1  |
+| `kings-1000` | Kings or Better · 98.60% | 98.60% |      1.40% | 1000/200/100/50/17/7/5/3/2/1/1 |
+
+The 100.65% full-pay table is intentionally excluded because the analysis
+validator caps RTP at 100%.
 
 ## Roster update
 
@@ -127,6 +140,7 @@ Changing any parameter marks the last result as stale until the next run.
 - `apps/client/src/lib/simulation/roulette.ts`
 - `apps/client/src/lib/simulation/baccarat.ts`
 - `apps/client/src/lib/simulation/craps.ts`
+- `apps/client/src/lib/simulation/joker-poker.ts`
 - `apps/client/src/lib/simulation/variant.ts`
 - `apps/client/src/workers/simulation.worker.ts`
 - `apps/client/src/hooks/use-simulation.ts`
@@ -169,7 +183,7 @@ At the time of this update:
 
 - Review the calibrated distribution assumptions against a trusted blackjack
   source.
-- Add simulation definitions for the remaining 8 games (video poker and slots).
+- Add simulation definitions for the remaining 7 games (video poker and slots).
 - Replace the calibrated blackjack model with the rule-by-rule engine described
   in `docs/update-rule-engine-future.md` when the backend/data layer exists.
 - Consider persisting runs or sharing them via URL seed.
