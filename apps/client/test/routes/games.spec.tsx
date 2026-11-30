@@ -198,6 +198,98 @@ describe('catalog routes', () => {
     expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
   });
 
+  it.each([
+    [
+      'jacks-or-better',
+      /jacks or better/i,
+      'jacks-or-better-9-6',
+      '9/6 Full Pay · Optimal Hold',
+      '99.54',
+    ],
+    [
+      'deuces-wild',
+      /deuces wild/i,
+      'deuces-wild-20-12-10',
+      '20/12/10 Deuces Wild · Optimal Hold',
+      '97.58',
+    ],
+    [
+      'bonus-poker',
+      /bonus poker/i,
+      'bonus-poker-8-5',
+      '8/5 Bonus · Optimal Hold',
+      '99.17',
+    ],
+    [
+      'double-bonus',
+      /double bonus/i,
+      'double-bonus-9-7-5',
+      '9/7/5 Double Bonus · Optimal Hold',
+      '99.11',
+    ],
+    [
+      'joker-poker',
+      /joker poker/i,
+      'joker-poker-kings',
+      'Kings or Better · Wild Joker',
+      '98.44',
+    ],
+  ] as const)(
+    'runs the %s video poker simulation from the detail page',
+    async (slug, name, variantId, variantLabel, rtp) => {
+      const user = userEvent.setup();
+      renderRoute(`/games/${slug}`);
+
+      await screen.findByRole('heading', { level: 1, name });
+      expect(
+        screen.getByRole('heading', { name: /simulation configuration/i }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByText(/simulation for this game is not implemented yet/i),
+      ).toBeNull();
+      expect(
+        (screen.getByLabelText('Rule variant') as HTMLSelectElement).value,
+      ).toBe(variantId);
+      expect(screen.getByText(variantLabel)).toBeTruthy();
+      expect(
+        screen.getByText(new RegExp(`${rtp}% published RTP`)),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole('button', { name: /compare all variants/i }),
+      ).toBeNull();
+
+      const players = screen.getByLabelText('Iteration count (M)');
+      await user.clear(players);
+      await user.type(players, '1000');
+
+      const rounds = screen.getByLabelText('Rounds / horizon');
+      await user.clear(rounds);
+      await user.type(rounds, '100');
+
+      await user.click(screen.getByRole('button', { name: /run simulation/i }));
+
+      expect(await screen.findByText(/simulation summary/i)).toBeTruthy();
+      expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
+      expect(
+        screen.getByRole('heading', {
+          name: /terminal wealth distribution/i,
+        }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole('heading', {
+          name: /convergence to expected value/i,
+        }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole('heading', { name: /survival curve/i }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole('table', { name: /strategy comparison/i }),
+      ).toBeTruthy();
+      expect(screen.getByText(/what this shows/i)).toBeTruthy();
+    },
+  );
+
   it('restores a shared simulation configuration from the URL', async () => {
     renderRoute(
       '/games/european-roulette?bankroll=2000&baseWager=20&rounds=100&players=25000&strategy=MARTINGALE&seed=7&variantId=eu-straight-up',

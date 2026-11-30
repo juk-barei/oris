@@ -9,8 +9,10 @@ import {
   europeanRouletteVariants,
 } from '@/lib/simulation/roulette';
 import { slotsVariants } from '@/lib/simulation/slots';
+import { videoPokerVariants } from '@/lib/simulation/video-poker';
 import type { GameVariant, SimulationRequest } from '@/lib/simulation/types';
 import { validateSimulationParams } from '@/lib/simulation/validation';
+import { getGameBySlug } from '@/lib/games';
 
 const tableGameVariants = [
   ...europeanRouletteVariants,
@@ -152,6 +154,77 @@ describe('slots outcome calibration', () => {
       );
       expect(result.summary.empiricalRtpFraction).toBeGreaterThan(0);
       expect(result.summary.medianFinal).toBeGreaterThanOrEqual(0);
+    }
+  });
+});
+
+describe('video poker outcome calibration', () => {
+  it('produces normalized probability distributions that match published RTP', () => {
+    for (const variant of videoPokerVariants) {
+      const total = variant.outcomes.reduce(
+        (sum, outcome) => sum + outcome.probability,
+        0,
+      );
+      const rtp = variant.outcomes.reduce(
+        (sum, outcome) => sum + outcome.probability * outcome.payout,
+        0,
+      );
+
+      expect(total).toBeCloseTo(1, 10);
+      expect(rtp * 100).toBeCloseTo(variant.rtpPercent, 8);
+      expect((1 - rtp) * 100).toBeCloseTo(variant.houseEdgePercent, 8);
+      expect(variant.outcomes.length).toBeGreaterThan(0);
+
+      for (const outcome of variant.outcomes) {
+        expect(outcome.label.trim().length).toBeGreaterThan(0);
+        expect(outcome.payout).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+
+  it('matches the catalog RTP for every video poker game', () => {
+    const expectedVariants: Array<[slug: string, variantId: string]> = [
+      ['jacks-or-better', 'jacks-or-better-9-6'],
+      ['deuces-wild', 'deuces-wild-20-12-10'],
+      ['bonus-poker', 'bonus-poker-8-5'],
+      ['double-bonus', 'double-bonus-9-7-5'],
+      ['joker-poker', 'joker-poker-kings'],
+    ];
+
+    for (const [slug, variantId] of expectedVariants) {
+      const game = getGameBySlug(slug);
+      const variant = videoPokerVariants.find(
+        (entry) => entry.id === variantId,
+      );
+
+      expect(game).toBeDefined();
+      expect(variant).toBeDefined();
+      expect(Number(variant?.rtpPercent.toFixed(2))).toBe(game?.rtpPercent);
+    }
+  });
+
+  it('runs a seeded simulation for every video poker variant', () => {
+    for (const variant of videoPokerVariants) {
+      const result = runSimulation({
+        variant,
+        params: {
+          variantId: variant.id,
+          bankroll: 1_000,
+          baseWager: 10,
+          rounds: 50,
+          players: 100,
+          strategy: 'FLAT',
+          seed: 42,
+        },
+      });
+
+      expect(result.theoretical.rtpFraction * 100).toBeCloseTo(
+        variant.rtpPercent,
+        8,
+      );
+      expect(result.summary.empiricalRtpFraction).toBeGreaterThan(0);
+      expect(result.summary.medianFinal).toBeGreaterThanOrEqual(0);
+      expect(result.terminalRuinCount).toBeGreaterThanOrEqual(0);
     }
   });
 });

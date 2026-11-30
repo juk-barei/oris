@@ -26,8 +26,9 @@ in the existing game detail route:
 /games/craps-pass-line
 ```
 
-Video poker and slots keep their static detail view and show a note that
-simulation is not implemented yet.
+Slots and video poker now also define calibrated variants and render the same
+workspace. See `update-video-poker-simulation.md` for the video poker
+distributions and pay-table references.
 
 The catalog roster was expanded from 9 to **15 games**.
 
@@ -174,8 +175,10 @@ At the time of this update:
 
 - Review the calibrated distribution assumptions against a trusted blackjack
   source.
-- Add simulation definitions for the remaining 8 games (video poker and slots).
+- Replace the calibrated video poker distributions with a card-by-card hold
+  engine when the rule-by-rule engine described in
+  `docs/update/update-rule-engine-future.md` is built.
 - Replace the calibrated blackjack model with the rule-by-rule engine described
-  in `docs/update-rule-engine-future.md` when the backend/data layer exists.
+  in `docs/update/update-rule-engine-future.md` when the backend/data layer exists.
 - Consider persisting runs or sharing them via URL seed.
 ````

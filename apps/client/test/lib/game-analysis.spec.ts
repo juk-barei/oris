@@ -100,7 +100,13 @@ describe('parseGameAnalysis', () => {
     }
   });
 
-  it('wires calibrated variants into every supported table and slot game', () => {
+  it('accepts the video-poker simulation engine', () => {
+    const result = analyse({ ...validGame, simulation: 'video-poker' });
+
+    expect(result.ok).toBe(true);
+  });
+
+  it('wires calibrated variants into every simulated game', () => {
     const simulatedSlugs = [
       'blackjack-6d-s17',
       'blackjack-6d-h17',
@@ -112,6 +118,11 @@ describe('parseGameAnalysis', () => {
       'slots-sample-a',
       'slots-sample-b',
       'slots-classic-3reel',
+      'jacks-or-better',
+      'deuces-wild',
+      'bonus-poker',
+      'double-bonus',
+      'joker-poker',
     ];
 
     for (const slug of simulatedSlugs) {
@@ -128,7 +139,8 @@ describe('parseGameAnalysis', () => {
       'double-bonus',
       'joker-poker',
     ]) {
-      expect(getGameBySlug(slug)?.simulation).toBeUndefined();
+      expect(getGameBySlug(slug)?.simulation).toBe('video-poker');
+      expect(getGameBySlug(slug)?.variants).toHaveLength(1);
     }
   });
 });
@@ -166,12 +178,15 @@ describe('gameAnalysisClient', () => {
       'banker-19to20',
       'tie-8to1',
     ]);
+
+    const jacksOrBetterVariants =
+      await gameAnalysisClient.getVariants('jacks-or-better');
+    expect(jacksOrBetterVariants.map((variant) => variant.id)).toEqual([
+      'jacks-or-better-9-6',
+    ]);
   });
 
-  it('returns an empty variant list for unsimulated or unknown games', async () => {
-    await expect(
-      gameAnalysisClient.getVariants('jacks-or-better'),
-    ).resolves.toEqual([]);
+  it('returns an empty variant list for an unknown game', async () => {
     await expect(
       gameAnalysisClient.getVariants('not-a-real-game'),
     ).resolves.toEqual([]);
