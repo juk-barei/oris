@@ -81,6 +81,10 @@ export const km: TranslationSchema = {
     netPerUnit: 'ចំណេញសុទ្ធក្នុង 1 ដុល្លារភ្នាល់',
     theoretical: 'ទ្រឹស្តី',
     perPlayer: 'ក្នុងមួយអ្នកលេង',
+    roundNumber: 'លេខជុំ (t)',
+    bankrollAxis: 'ទុន (Sₜ)',
+    startingBankrollReference: 'ទុនដើម (S₀)',
+    absoluteRuin: 'អស់ទុន (S = 0)',
     chartTitle: 'ផ្លូវទុនគំរូ',
     chartDescription:
       'ចន្លោះដែលមានស្រមោលគឺជាចន្លោះភាគរយទី 10–90។ បន្ទាត់រឹងគឺមេដ្យាន ហើយបន្ទាត់ដាច់ៗគឺមធ្យមតាមទ្រឹស្តីមុនពេលទុនមិនគ្រប់។',

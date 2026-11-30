@@ -80,6 +80,10 @@ export const en = {
     netPerUnit: 'Net per $1 staked',
     theoretical: 'theoretical',
     perPlayer: 'per player',
+    roundNumber: 'Round number (t)',
+    bankrollAxis: 'Bankroll (Sₜ)',
+    startingBankrollReference: 'Starting bankroll (S₀)',
+    absoluteRuin: 'Absolute ruin (S = 0)',
     chartTitle: 'Sample bankroll paths',
     chartDescription:
       'The shaded band is the 10th–90th percentile envelope; the solid line is the median. The dashed line is the theoretical mean before ruin.',
