@@ -15,6 +15,7 @@ const SIMULATION_ENGINE_IDS: readonly SimulationEngineId[] = [
   'baccarat',
   'craps',
   'slots',
+  'video-poker',
 ];
 
 /**

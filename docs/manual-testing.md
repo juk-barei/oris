@@ -28,6 +28,9 @@ the text that should appear on screen.
 - Open `/games/blackjack-6d-s17` — expect the heading
   **“Blackjack (6D, S17)”**, **“dealer stands on soft 17”**, **“99.54%”**, and
   **“Simulation configuration”**.
+- Open `/games/jacks-or-better` — expect the heading **“Jacks or Better”**,
+  **“Simulation configuration”**, the **“9/6 Full Pay · Optimal Hold”** variant,
+  and **“99.54% published RTP”**.
 - Open `/games/not-a-real-game` — expect the heading **“Game not found”** and the
   **“Back to catalog”** link.
 
@@ -71,8 +74,12 @@ parameter. Production builds ignore it.
   the blackjack run.
 - Open `/games/baccarat-banker` and `/games/craps-pass-line` — expect the
   **“Simulation configuration”** panel with their rule variants.
-- Open `/games/jacks-or-better` — expect the note
-  **“Simulation for this game is not implemented yet.”**
+- Open each video poker page — `/games/jacks-or-better`, `/games/deuces-wild`,
+  `/games/bonus-poker`, `/games/double-bonus`, and `/games/joker-poker` — expect
+  the **“Simulation configuration”** panel, a single rule variant, and the
+  matching published RTP. Run a small simulation and expect the same summary and
+  four charts as the other games. The note **“Simulation for this game is not
+  implemented yet.”** must be absent.
 
 ## 4. Automated checks
 

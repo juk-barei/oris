@@ -10,6 +10,13 @@ import {
   slotsSampleAVariants,
   slotsSampleBVariants,
 } from './simulation/slots';
+import {
+  bonusPokerVariants,
+  deucesWildVariants,
+  doubleBonusVariants,
+  jacksOrBetterVariants,
+  jokerPokerVariants,
+} from './simulation/video-poker';
 import type { Game } from '@/types/game';
 
 const s17Variants = blackjackVariants.filter((variant) =>
@@ -230,6 +237,8 @@ export const games: Game[] = [
       },
     ],
     ruleVariants: ['9/6 Full Pay', 'Optimal Strategy'],
+    simulation: 'video-poker',
+    variants: jacksOrBetterVariants,
     assetPath: '/assets/games/jacks-or-better/thumbnail.webp',
     assetPaths: {
       icon: '/assets/games/jacks-or-better/icon.svg',
@@ -426,7 +435,7 @@ export const games: Game[] = [
     hitFrequencyPercent: 44.9,
     description:
       'A non-full-pay Deuces Wild variant. The lower RTP is intentional here so the effect of pay-table changes stays comparable.',
-    ruleSet: 'Deuces wild · 25/15/9/4/4/3 pay table · optimal hold strategy',
+    ruleSet: 'Deuces wild · 20/12/10/4/4/3 pay table · optimal hold strategy',
     sources: ['Hand history corpus', 'Pay-table audit'],
     ruleVariantBadges: [
       {
@@ -436,13 +445,15 @@ export const games: Game[] = [
           'All four 2s act as wild cards substituting for any rank or suit',
       },
       {
-        id: 'paytable-25-15',
-        label: '25/15/9 Pay Table',
+        id: 'paytable-20-12-10',
+        label: '20/12/10 Pay Table',
         description:
           'Non-full-pay schedule reflecting standard casino configurations',
       },
     ],
-    ruleVariants: ['Deuces Wild', '25/15/9 Pay Table'],
+    ruleVariants: ['Deuces Wild', '20/12/10 Pay Table'],
+    simulation: 'video-poker',
+    variants: deucesWildVariants,
     assetPath: '/assets/games/deuces-wild/thumbnail.webp',
     assetPaths: {
       icon: '/assets/games/deuces-wild/icon.svg',
@@ -570,6 +581,8 @@ export const games: Game[] = [
       },
     ],
     ruleVariants: ['8/5 Pay Table', 'Quad Bonus Payouts'],
+    simulation: 'video-poker',
+    variants: bonusPokerVariants,
     assetPath: '/assets/games/bonus-poker/thumbnail.webp',
     assetPaths: {
       icon: '/assets/games/bonus-poker/icon.svg',
@@ -611,6 +624,8 @@ export const games: Game[] = [
       },
     ],
     ruleVariants: ['9/7/5 Pay Table', 'Quad Aces (800 Coins)'],
+    simulation: 'video-poker',
+    variants: doubleBonusVariants,
     assetPath: '/assets/games/double-bonus/thumbnail.webp',
     assetPaths: {
       icon: '/assets/games/double-bonus/icon.svg',
@@ -651,6 +666,8 @@ export const games: Game[] = [
       },
     ],
     ruleVariants: ['Wild Joker (53 Cards)', 'Kings or Better'],
+    simulation: 'video-poker',
+    variants: jokerPokerVariants,
     assetPath: '/assets/games/joker-poker/thumbnail.webp',
     assetPaths: {
       icon: '/assets/games/joker-poker/icon.svg',
