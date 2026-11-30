@@ -8,6 +8,7 @@ import {
   americanRouletteVariants,
   europeanRouletteVariants,
 } from '@/lib/simulation/roulette';
+import { slotsVariants } from '@/lib/simulation/slots';
 import type { GameVariant, SimulationRequest } from '@/lib/simulation/types';
 import { validateSimulationParams } from '@/lib/simulation/validation';
 
@@ -109,6 +110,49 @@ describe('table game outcome calibration', () => {
 
     expect(result.theoretical.hitFrequencyFraction).toBeCloseTo(0.4585974, 6);
     expect(result.summary.meanNetPerUnit).toBeLessThan(0);
+  });
+});
+
+describe('slots outcome calibration', () => {
+  it('produces normalized probability distributions that match published RTP', () => {
+    for (const variant of slotsVariants) {
+      const total = variant.outcomes.reduce(
+        (sum, outcome) => sum + outcome.probability,
+        0,
+      );
+      const rtp = variant.outcomes.reduce(
+        (sum, outcome) => sum + outcome.probability * outcome.payout,
+        0,
+      );
+
+      expect(total).toBeCloseTo(1, 10);
+      expect(rtp * 100).toBeCloseTo(variant.rtpPercent, 4);
+      expect((1 - rtp) * 100).toBeCloseTo(variant.houseEdgePercent, 4);
+    }
+  });
+
+  it('runs Monte Carlo simulation for slots variants with non-negative outcomes', () => {
+    for (const variant of slotsVariants) {
+      const result = runSimulation({
+        variant,
+        params: {
+          variantId: variant.id,
+          bankroll: 1_000,
+          baseWager: 10,
+          rounds: 50,
+          players: 100,
+          strategy: 'FLAT',
+          seed: 42,
+        },
+      });
+
+      expect(result.theoretical.rtpFraction * 100).toBeCloseTo(
+        variant.rtpPercent,
+        4,
+      );
+      expect(result.summary.empiricalRtpFraction).toBeGreaterThan(0);
+      expect(result.summary.medianFinal).toBeGreaterThanOrEqual(0);
+    }
   });
 });
 
