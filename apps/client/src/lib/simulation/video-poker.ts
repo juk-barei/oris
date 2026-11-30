@@ -13,6 +13,13 @@ import { buildCalibratedVariant } from './variant';
  * convention.
  */
 
+/**
+ * Total deal-and-draw combinations for a five-card poker hand from a 52-card
+ * deck, used by the four non-Joker pay tables. Joker Poker uses a 53-card deck
+ * and therefore has its own total.
+ */
+const DEAL_AND_DRAW_COMBINATIONS = 19_933_230_517_200;
+
 interface VideoPokerOutcomeInput {
   label: string;
   /** Total return per 1 unit staked: 0 = loss, 1 = push, 940 = natural royal. */
@@ -57,7 +64,7 @@ export const jacksOrBetterVariants: GameVariant[] = [
     id: 'jacks-or-better-9-6',
     label: '9/6 Full Pay · Optimal Hold',
     ruleSet: '9/6 pay table · five-card draw · optimal hold strategy',
-    totalCombinations: 19_933_230_517_200,
+    totalCombinations: DEAL_AND_DRAW_COMBINATIONS,
     outcomes: [
       { label: 'Royal flush', payout: 800, combinations: 493_512_264 },
       { label: 'Straight flush', payout: 50, combinations: 2_178_883_296 },
@@ -83,7 +90,7 @@ export const bonusPokerVariants: GameVariant[] = [
     id: 'bonus-poker-8-5',
     label: '8/5 Bonus · Optimal Hold',
     ruleSet: '8/5 pay table · five-card draw · optimal hold strategy',
-    totalCombinations: 19_933_230_517_200,
+    totalCombinations: DEAL_AND_DRAW_COMBINATIONS,
     outcomes: [
       { label: 'Royal flush', payout: 800, combinations: 495_443_136 },
       { label: 'Straight flush', payout: 50, combinations: 2_129_604_264 },
@@ -111,7 +118,7 @@ export const doubleBonusVariants: GameVariant[] = [
     id: 'double-bonus-9-7-5',
     label: '9/7/5 Double Bonus · Optimal Hold',
     ruleSet: '9/7/5 pay table · five-card draw · optimal hold strategy',
-    totalCombinations: 19_933_230_517_200,
+    totalCombinations: DEAL_AND_DRAW_COMBINATIONS,
     outcomes: [
       { label: 'Royal flush', payout: 800, combinations: 414_973_476 },
       { label: 'Straight flush', payout: 50, combinations: 2_255_533_176 },
@@ -139,7 +146,7 @@ export const deucesWildVariants: GameVariant[] = [
     id: 'deuces-wild-20-12-10',
     label: '20/12/10 Deuces Wild · Optimal Hold',
     ruleSet: 'Deuces wild · 20/12/10/4/4/3 pay table · optimal hold strategy',
-    totalCombinations: 19_933_230_517_200,
+    totalCombinations: DEAL_AND_DRAW_COMBINATIONS,
     outcomes: [
       { label: 'Natural royal flush', payout: 800, combinations: 452_258_388 },
       { label: 'Four deuces', payout: 200, combinations: 3_681_116_136 },

@@ -173,6 +173,12 @@ describe('video poker outcome calibration', () => {
       expect(total).toBeCloseTo(1, 10);
       expect(rtp * 100).toBeCloseTo(variant.rtpPercent, 8);
       expect((1 - rtp) * 100).toBeCloseTo(variant.houseEdgePercent, 8);
+      expect(variant.outcomes.length).toBeGreaterThan(0);
+
+      for (const outcome of variant.outcomes) {
+        expect(outcome.label.trim().length).toBeGreaterThan(0);
+        expect(outcome.payout).toBeGreaterThanOrEqual(0);
+      }
     }
   });
 

@@ -4,7 +4,7 @@
 - **Owner:** current implementation
 - **Created:** 2026-11-30T06:30:00Z (2026-11-30 13:30 +07)
 - **Last updated:** 2026-11-30T06:30:00Z (2026-11-30 13:30 +07)
-- **Related spec:** `.scratch/video-poker-simulation/spec.md`
+- **Related spec:** `docs/Features_specification.md`
 - **Related design:** `docs/DESIGN.md`
 - **Related:** `docs/update/update-blackjack-simulation.md`,
   `docs/update/update-rule-engine-future.md`
