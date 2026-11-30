@@ -102,6 +102,20 @@ export const en = {
     convergenceCaption:
       'Short samples can run above or below expectation through luck alone. As rounds accumulate, the empirical average settles toward the theoretical edge and lucky streaks stop mattering; the spread shrinks roughly with 1/√N.',
   },
+  terminalWealthChart: {
+    title: 'Terminal wealth distribution',
+    description:
+      'Final bankrolls after the full horizon, as a share of all simulated players.',
+    ariaLabel: 'Terminal wealth distribution and ruin share',
+    ruinLegend: 'Ruin',
+    wealthLegend: 'Final bankroll',
+    ruinDefinition: 'Ruin means unable to fund the next scheduled wager.',
+    medianFinal: 'Median final bankroll',
+    noSurvivors: 'No surviving players — every simulated player was ruined.',
+    axisBankroll: 'final bankroll',
+    players: 'players',
+    overflowPrefix: '≥',
+  },
   landingNav: {
     brand: 'Oris',
     devBadge: 'Dev',

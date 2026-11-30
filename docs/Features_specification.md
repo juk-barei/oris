@@ -33,7 +33,7 @@ The computational core responsible for generating empirical data sets.
 Four deterministic graphs designed to visually bridge short-term variance with long-term mathematical reality.
 
 - **Sample Path Trajectory:** Plots the random walk of bankrolls over time ($S_t = S_{t-1} + X_t$). Displays 10th, 50th, and 90th percentile confidence bands alongside a select few individual chaotic paths to highlight variance.
-- **Terminal Wealth Distribution:** A probability density histogram of final bankrolls, exposing the severe right-skew and clustering at zero (absolute ruin).
+- **Terminal Wealth Distribution and Ruin:** A probability-mass histogram of survivor final bankrolls with a separate ruin bar for players who could not fund the next scheduled wager. Bar heights are shares of all simulated players; the right tail is capped at the 99th percentile with a labelled overflow bin so the distribution remains readable.
 - **Convergence Plot:** Tracks empirical average returns against the theoretical EV line as iterations scale, providing visual proof of the Law of Large Numbers.
 - **Probability of Ruin (Survival Curve):** Translates the exponential mathematical decay of Gambler's Ruin into a survival percentage at each discrete time step.
 

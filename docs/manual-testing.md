@@ -57,6 +57,9 @@ parameter. Production builds ignore it.
 - Expect the charts **“Sample bankroll paths”**, **“Terminal wealth
   distribution”**, **“Convergence to expected value”**, and **“Survival
   curve”**.
+- On **“Terminal wealth distribution”**, expect a separate red **“Ruin”** bar
+  plus **“Final bankroll”** bins, with bar heights shown as percentages of the
+  simulated players.
 - Expect the interpretation heading **“What this shows”**.
 - Change **Random seed** after a run — expect the warning
   **“Parameters changed — run again for fresh results”**.

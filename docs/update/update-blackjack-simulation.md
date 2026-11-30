@@ -55,6 +55,11 @@ The catalog roster was expanded from 9 to **15 games**.
 11. **Table games reuse the calibrated-distribution blueprint.** Roulette,
     baccarat, and craps define bet/rule variants as outcome distributions; the
     shared engine, strategies, worker, and charts are unchanged.
+12. **Terminal wealth and ruin are reported separately.** The result exposes an
+    exact `terminalRuinCount` and survivor-only `terminalWealthBins`. The chart
+    plots bar heights as shares of all players, renders ruin as its own red bar,
+    and caps the survivor right tail at the 99th percentile with an overflow
+    bin. Sum of bin counts plus `terminalRuinCount` equals the player count.
 
 ## Blackjack variants implemented
 

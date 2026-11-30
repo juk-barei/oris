@@ -74,6 +74,8 @@ export interface HistogramBin {
   start: number;
   end: number;
   count: number;
+  /** True for the capped right-tail bin, which includes every value above it. */
+  overflow: boolean;
 }
 
 export interface SimulationTheoretical {
@@ -111,7 +113,10 @@ export interface SimulationResult {
   summary: SimulationSummary;
   runResults: SimulationRunResult[];
   strategySummaries?: StrategySummary[];
-  terminalHistogram: HistogramBin[];
+  /** Players who could not fund the next scheduled wager. */
+  terminalRuinCount: number;
+  /** Final-bankroll bins for players who did not hit ruin. */
+  terminalWealthBins: HistogramBin[];
   /** Expected bankroll at each round before any player is ruined. */
   theoreticalPath: number[];
   /** Expected total staked per player before any player is ruined. */

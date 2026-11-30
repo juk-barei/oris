@@ -96,7 +96,9 @@ describe('toSimulationJson', () => {
   it('includes aggregated distribution metrics and the trajectory table', () => {
     expect(parsed.summary.ruinProbability).toBe(1);
     expect(parsed.theoretical.rtpFraction).toBe(0);
-    expect(parsed.terminalHistogram.length).toBeGreaterThan(0);
+    expect(parsed.terminalRuinCount).toBe(1000);
+    expect(parsed.terminalWealthBins).toEqual([]);
+    expect(parsed.terminalHistogram).toBeUndefined();
     expect(parsed.trajectory).toHaveLength(5);
     expect(Object.keys(parsed.trajectory[0])).toEqual([
       'round',
