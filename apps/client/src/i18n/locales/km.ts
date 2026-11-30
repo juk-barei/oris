@@ -38,13 +38,10 @@ export const km: TranslationSchema = {
     iterationCount: 'ចំនួនដំណើរការ (M)',
     bankrollHint:
       'ស្លាយគ្របដណ្តប់ $100–$100,000។ អាចវាយបញ្ចូលចំនួនត្រឹមត្រូវណាមួយ។',
-    baseWagerHint:
-      'ស្លាយគ្របដណ្តប់ $1–$1,000។ ភ្នាល់មិនអាចលើសទុនបានទេ។',
+    baseWagerHint: 'ស្លាយគ្របដណ្តប់ $1–$1,000។ ភ្នាល់មិនអាចលើសទុនបានទេ។',
     roundsHint: 'ស្លាយគ្របដណ្តប់ 10–5,000 ជុំ។',
-    iterationHint:
-      'ជ្រើសរើស 1,000, 10,000, 25,000, ឬ 50,000 ដំណើរការ។',
-    invalidIteration:
-      'ជ្រើសរើស 1,000, 10,000, 25,000, ឬ 50,000 ដំណើរការ។',
+    iterationHint: 'ជ្រើសរើស 1,000, 10,000, 25,000, ឬ 50,000 ដំណើរការ។',
+    invalidIteration: 'ជ្រើសរើស 1,000, 10,000, 25,000, ឬ 50,000 ដំណើរការ។',
     invalidStrategy: 'សូមជ្រើសរើសយុទ្ធសាស្ត្រភ្នាល់ដែលគាំទ្រ។',
     invalidTableMaxBet:
       'សូមបញ្ចូលប្រាក់ភ្នាល់អតិបរមានៃតុដែលយ៉ាងហោចណាស់ស្មើប្រាក់ភ្នាល់គោល។',
@@ -92,6 +89,19 @@ export const km: TranslationSchema = {
     medianPath: 'ផ្លូវមេដ្យាន',
     individualPaths: 'ផ្លូវបុគ្គល',
     theoreticalMean: 'មធ្យមតាមទ្រឹស្តី (មុនទុនមិនគ្រប់)',
+    convergenceTitle: 'ការបញ្ជូលទៅតម្លៃរំពឹងទុក',
+    convergenceDescription:
+      'ផលត្រឡប់សុទ្ធសរុបក្នុង 1 ដុល្លារភ្នាល់ ធៀបនឹងគែមទ្រឹស្តី។ អូស ឬប្រើគ្រាប់ព្រួញ ដើម្បីពិនិត្យជុំនីមួយៗ។',
+    convergenceAriaLabel:
+      'ការបញ្ជូលផលត្រឡប់ពីការសាកល្បងទៅតម្លៃរំពឹងទុកតាមទ្រឹស្តី',
+    convergenceLegendEmpirical: 'ផលត្រឡប់ពីការសាកល្បង',
+    convergenceLegendTheoretical: 'គែមទ្រឹស្តី',
+    convergenceRound: 'ជុំ',
+    convergenceTheoreticalReturn: 'ទ្រឹស្តី',
+    convergenceEmpiricalReturn: 'ការសាកល្បង',
+    selectedVariant: 'វ៉ារ្យ៉ង់ដែលបានជ្រើសរើស',
+    convergenceCaption:
+      'គំរូខ្លីៗអាចលើស ឬក្រោមការរំពឹងទុកដោយសារតែសំណាង។ នៅពេលចំនួនជុំកើនឡើង មធ្យមពីការសាកល្បងនឹងចូលទៅជិតគែមទ្រឹស្តី ហើយភាពប្រែប្រួលថយចុះប្រហែលតាម 1/√N។',
   },
   landingNav: {
     brand: 'Oris',

@@ -88,6 +88,19 @@ export const en = {
     medianPath: 'Median path',
     individualPaths: 'Individual paths',
     theoreticalMean: 'Theoretical mean (pre-ruin)',
+    convergenceTitle: 'Convergence to expected value',
+    convergenceDescription:
+      'Cumulative net return per $1 staked versus the theoretical edge. Hover or use the arrow keys to inspect any round.',
+    convergenceAriaLabel:
+      'Convergence of empirical return to the theoretical edge',
+    convergenceLegendEmpirical: 'Empirical return',
+    convergenceLegendTheoretical: 'Theoretical edge',
+    convergenceRound: 'Round',
+    convergenceTheoreticalReturn: 'Theoretical',
+    convergenceEmpiricalReturn: 'Empirical',
+    selectedVariant: 'Selected variant',
+    convergenceCaption:
+      'Short samples can run above or below expectation through luck alone. As rounds accumulate, the empirical average settles toward the theoretical edge and lucky streaks stop mattering; the spread shrinks roughly with 1/√N.',
   },
   landingNav: {
     brand: 'Oris',

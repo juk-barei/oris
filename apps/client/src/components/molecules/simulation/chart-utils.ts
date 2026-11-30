@@ -42,6 +42,23 @@ export function ticks(min: number, max: number, count = 5): number[] {
   );
 }
 
+/**
+ * Maps a horizontal position inside [rangeStart, rangeEnd] to the nearest
+ * index in a series of `count` evenly spaced points. Positions outside the
+ * range clamp to the first or last index.
+ */
+export function nearestIndexAtX(
+  x: number,
+  rangeStart: number,
+  rangeEnd: number,
+  count: number,
+): number {
+  if (count <= 1 || rangeEnd <= rangeStart) return 0;
+  const clamped = Math.min(Math.max(x, rangeStart), rangeEnd);
+  const ratio = (clamped - rangeStart) / (rangeEnd - rangeStart);
+  return Math.min(count - 1, Math.max(0, Math.round(ratio * (count - 1))));
+}
+
 export const CHART_COLORS = {
   primary: 'var(--chart-primary)',
   blue: 'var(--chart-primary)',
