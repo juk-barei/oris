@@ -1,5 +1,5 @@
 import { createRng } from './rng';
-import { buildHistogram, quantileFromSorted } from './stats';
+import { buildTerminalWealthBins, quantileFromSorted } from './stats';
 import { nextWager } from './strategies';
 import { buildTheoreticalPath } from './theoretical';
 import { validateSimulationParams } from './validation';
@@ -158,6 +158,7 @@ export function runSimulation(
 
   const { players, rounds, bankroll, baseWager, strategy } = params;
   const terminalWealth = new Array<number>(players);
+  const survivorWealth: number[] = [];
   const runResults: SimulationRunResult[] = [];
   const ruinByRound = new Int32Array(rounds + 1);
   const roundNet = new Float64Array(rounds);
@@ -245,7 +246,11 @@ export function runSimulation(
       finalBankroll: currentBankroll,
       trialsPlayed: roundsPlayed,
     });
-    if (terminationReason === 'bankrupt') ruinedPlayers += 1;
+    if (terminationReason === 'bankrupt') {
+      ruinedPlayers += 1;
+    } else {
+      survivorWealth.push(currentBankroll);
+    }
     if (currentBankroll > bankroll) profitablePlayers += 1;
     if (sampled) sampleCursor += 1;
 
@@ -292,8 +297,8 @@ export function runSimulation(
   const finishedAt =
     typeof performance !== 'undefined' ? performance.now() : Date.now();
 
-  const terminalHistogram: HistogramBin[] = buildHistogram(
-    terminalWealth,
+  const terminalWealthBins: HistogramBin[] = buildTerminalWealthBins(
+    survivorWealth,
     HISTOGRAM_BINS,
   );
 
@@ -312,7 +317,8 @@ export function runSimulation(
       bankroll,
       players,
     ),
-    terminalHistogram,
+    terminalRuinCount: ruinedPlayers,
+    terminalWealthBins,
     theoreticalPath,
     theoreticalExpectedStaked,
     convergence,

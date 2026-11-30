@@ -93,6 +93,22 @@ export const km: TranslationSchema = {
     individualPaths: 'ផ្លូវបុគ្គល',
     theoreticalMean: 'មធ្យមតាមទ្រឹស្តី (មុនទុនមិនគ្រប់)',
   },
+  terminalWealthChart: {
+    title: 'ការចែកចាយទុនចុងក្រោយ',
+    description:
+      'ទុនចុងក្រោយបន្ទាប់ពីរយៈពេលទាំងមូល ជាភាគរយនៃអ្នកលេងដែលបានសាកល្បងទាំងអស់។',
+    ariaLabel: 'ការចែកចាយទុនចុងក្រោយ និងភាគរយទុនមិនគ្រប់',
+    ruinLegend: 'ទុនមិនគ្រប់',
+    wealthLegend: 'ទុនចុងក្រោយ',
+    ruinDefinition:
+      'ទុនមិនគ្រប់មានន័យថាមិនអាចទូទាត់ប្រាក់ភ្នាល់បន្ទាប់តាមកាលកំណត់។',
+    medianFinal: 'ទុនចុងក្រោយមេដ្យាន',
+    noSurvivors:
+      'គ្មានអ្នកលេងនៅសល់ — អ្នកលេងដែលបានសាកល្បងទាំងអស់បានជួបទុនមិនគ្រប់។',
+    axisBankroll: 'ទុនចុងក្រោយ',
+    players: 'អ្នកលេង',
+    overflowPrefix: '≥',
+  },
   landingNav: {
     brand: 'Oris',
     devBadge: 'Dev',

@@ -3,6 +3,7 @@ import { baccaratVariants } from '@/lib/simulation/baccarat';
 import { blackjackVariants } from '@/lib/simulation/blackjack';
 import { crapsVariants } from '@/lib/simulation/craps';
 import { runSimulation } from '@/lib/simulation/engine';
+import { buildTerminalWealthBins } from '@/lib/simulation/stats';
 import {
   americanRouletteVariants,
   europeanRouletteVariants,
@@ -119,11 +120,13 @@ describe('runSimulation', () => {
     expect(first.summary).toEqual(second.summary);
     expect(first.ruinCurve).toEqual(second.ruinCurve);
     expect(first.convergence).toEqual(second.convergence);
+    expect(first.terminalWealthBins).toEqual(second.terminalWealthBins);
+    expect(first.terminalRuinCount).toBe(second.terminalRuinCount);
   });
 
   it('returns chart series with the expected shapes', () => {
     const result = runSimulation(baseRequest());
-    const histogramCount = result.terminalHistogram.reduce(
+    const wealthCount = result.terminalWealthBins.reduce(
       (sum, bin) => sum + bin.count,
       0,
     );
@@ -135,10 +138,38 @@ describe('runSimulation', () => {
     expect(result.percentiles.p50).toHaveLength(101);
     expect(result.percentiles.p90).toHaveLength(101);
     expect(result.samplePaths.length).toBeLessThanOrEqual(8);
-    expect(histogramCount).toBe(200);
+    expect(wealthCount + result.terminalRuinCount).toBe(200);
     expect(result.summary.ruinProbability).toBeGreaterThanOrEqual(0);
     expect(result.summary.ruinProbability).toBeLessThanOrEqual(1);
     expect(result.summary.meanNetPerUnit).toBeLessThan(0);
+  });
+
+  it('separates ruined players from survivor terminal wealth', () => {
+    const result = runSimulation(baseRequest());
+    const bankruptCount = result.runResults.filter(
+      (run) => run.terminationReason === 'bankrupt',
+    ).length;
+    const wealthCount = result.terminalWealthBins.reduce(
+      (sum, bin) => sum + bin.count,
+      0,
+    );
+
+    expect(result.terminalRuinCount).toBe(bankruptCount);
+    expect(result.terminalRuinCount).toBe(
+      Math.round(result.summary.ruinProbability * 200),
+    );
+    expect(wealthCount + result.terminalRuinCount).toBe(200);
+    expect(result.terminalWealthBins.at(-1)?.overflow).toBe(true);
+
+    for (const [index, bin] of result.terminalWealthBins.entries()) {
+      if (index > 0) {
+        expect(bin.start).toBeGreaterThanOrEqual(
+          result.terminalWealthBins[index - 1].end,
+        );
+      }
+      expect(bin.end).toBeGreaterThanOrEqual(bin.start);
+      expect(bin.count).toBeGreaterThanOrEqual(0);
+    }
   });
 
   it('returns a theoretical mean path and cohort metrics', () => {
@@ -182,6 +213,10 @@ describe('runSimulation', () => {
 
     expect(result.summary.profitableProbability).toBe(1);
     expect(result.summary.meanNetProfit).toBe(50);
+    expect(result.terminalRuinCount).toBe(0);
+    expect(
+      result.terminalWealthBins.reduce((sum, bin) => sum + bin.count, 0),
+    ).toBe(10);
   });
 
   it('stops a player when the next wager exceeds the bankroll', () => {
@@ -211,12 +246,55 @@ describe('runSimulation', () => {
     expect(result.summary.ruinProbability).toBe(1);
     expect(result.summary.meanRoundsPlayed).toBe(3);
     expect(result.summary.meanFinal).toBe(10);
+    expect(result.terminalRuinCount).toBe(10);
+    expect(result.terminalWealthBins).toEqual([]);
+  });
+
+  it('bins survivors who finish at zero without a fake overflow range', () => {
+    const losingVariant: GameVariant = {
+      id: 'always-loss',
+      label: 'Always loss',
+      ruleSet: 'Test only',
+      rtpPercent: 0,
+      houseEdgePercent: 100,
+      hitFrequencyPercent: 0,
+      outcomes: [{ payout: 0, probability: 1, label: 'Loss' }],
+    };
+
+    const result = runSimulation({
+      variant: losingVariant,
+      params: {
+        variantId: losingVariant.id,
+        bankroll: 100,
+        baseWager: 10,
+        rounds: 10,
+        players: 10,
+        strategy: 'FLAT',
+        seed: 7,
+      },
+    });
+
+    expect(result.terminalRuinCount).toBe(0);
+    expect(result.terminalWealthBins).toEqual([
+      { start: 0, end: 0, count: 10, overflow: false },
+    ]);
   });
 
   it('rejects a base wager larger than the bankroll', () => {
     expect(() =>
       runSimulation(baseRequest({ bankroll: 10, baseWager: 20 })),
     ).toThrow(/base wager cannot exceed/i);
+  });
+});
+
+describe('buildTerminalWealthBins', () => {
+  it('keeps positive survivors out of the zero bin when p99 is zero', () => {
+    const bins = buildTerminalWealthBins([...Array(100).fill(0), 1_000], 40);
+
+    expect(bins.reduce((sum, bin) => sum + bin.count, 0)).toBe(101);
+    expect(bins[0].count).toBe(100);
+    expect(bins.at(-1)?.overflow).toBe(true);
+    expect(bins.at(-1)?.count).toBe(1);
   });
 });
 

@@ -89,6 +89,20 @@ export const en = {
     individualPaths: 'Individual paths',
     theoreticalMean: 'Theoretical mean (pre-ruin)',
   },
+  terminalWealthChart: {
+    title: 'Terminal wealth distribution',
+    description:
+      'Final bankrolls after the full horizon, as a share of all simulated players.',
+    ariaLabel: 'Terminal wealth distribution and ruin share',
+    ruinLegend: 'Ruin',
+    wealthLegend: 'Final bankroll',
+    ruinDefinition: 'Ruin means unable to fund the next scheduled wager.',
+    medianFinal: 'Median final bankroll',
+    noSurvivors: 'No surviving players — every simulated player was ruined.',
+    axisBankroll: 'final bankroll',
+    players: 'players',
+    overflowPrefix: '≥',
+  },
   landingNav: {
     brand: 'Oris',
     devBadge: 'Dev',

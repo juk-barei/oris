@@ -1,7 +1,9 @@
+import { getTranslation, type SupportedLanguage } from '@/i18n';
 import type { SimulationResult } from '@/lib/simulation/types';
 import {
   formatCompactCurrency,
-  formatCompactNumber,
+  formatCurrency,
+  formatFractionPercent,
 } from '@/lib/simulation/format';
 import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
@@ -14,73 +16,160 @@ import {
   ticks,
 } from './chart-utils';
 
+const RUIN_SLOT_WIDTH = 56;
+const RUIN_GAP = 12;
+const MAX_BAR_WIDTH = 48;
+
 export interface TerminalWealthChartProps {
   result: SimulationResult;
+  language?: SupportedLanguage;
 }
 
-export function TerminalWealthChart({ result }: TerminalWealthChartProps) {
-  const bins = result.terminalHistogram;
-  const maxWealth = bins[bins.length - 1]?.end ?? 1;
-  const maxCount = Math.max(1, ...bins.map((bin) => bin.count));
+export function TerminalWealthChart({
+  result,
+  language = 'en',
+}: TerminalWealthChartProps) {
+  const text = getTranslation(language).terminalWealthChart;
+  const bins = result.terminalWealthBins;
+  const players = Math.max(1, result.params.players);
+  const ruinShare = result.terminalRuinCount / players;
+  const maxShare = Math.max(
+    ruinShare,
+    ...bins.map((bin) => bin.count / players),
+  );
+  const yMax = maxShare > 0 ? maxShare : 1;
+  const bottom = CHART_HEIGHT - CHART_PADDING.bottom;
+  const top = CHART_PADDING.top;
+  const plotLeft = CHART_PADDING.left;
+  const wealthLeft = plotLeft + RUIN_SLOT_WIDTH + RUIN_GAP;
+  const wealthRight = CHART_WIDTH - CHART_PADDING.right;
+  const wealthWidth = Math.max(1, wealthRight - wealthLeft);
+  const slotWidth = bins.length > 0 ? wealthWidth / bins.length : wealthWidth;
 
-  const x = (wealth: number) =>
-    scaleLinear(
-      wealth,
-      [0, maxWealth],
-      [CHART_PADDING.left, CHART_WIDTH - CHART_PADDING.right],
-    );
-  const y = (count: number) =>
-    scaleLinear(
-      count,
-      [0, maxCount],
-      [CHART_HEIGHT - CHART_PADDING.bottom, CHART_PADDING.top],
-    );
+  const y = (share: number) => scaleLinear(share, [0, yMax], [bottom, top]);
+  const yTicks = ticks(0, yMax, 4);
+  const ruinX = plotLeft + RUIN_SLOT_WIDTH / 2;
+  const ruinBarWidth = Math.min(MAX_BAR_WIDTH, RUIN_SLOT_WIDTH - 16);
+  const ruinPercent = formatFractionPercent(ruinShare, 1);
 
-  const yTicks = ticks(0, maxCount, 4);
-  const xTicks = ticks(0, maxWealth, 5);
+  const tickIndices = new Set<number>();
+  const tickStep = Math.max(1, Math.ceil(bins.length / 5));
+  for (let index = 0; index < bins.length; index += tickStep) {
+    tickIndices.add(index);
+  }
+  if (bins.length > 0) tickIndices.add(bins.length - 1);
+
+  const tickIndexByStart = new Map(
+    bins.map((bin, index) => [bin.start, index]),
+  );
+  const xTicks = Array.from(tickIndices, (index) => bins[index].start);
+  const xForTick = (tick: number) =>
+    wealthLeft + slotWidth * (tickIndexByStart.get(tick) ?? 0);
+  const formatX = (tick: number) => {
+    const bin = bins[tickIndexByStart.get(tick) ?? 0];
+    return bin?.overflow
+      ? `${text.overflowPrefix} ${formatCompactCurrency(bin.start)}`
+      : formatCompactCurrency(tick);
+  };
+
+  const noSurvivors = bins.length === 0;
+  const description = `${text.description} ${text.ruinDefinition} ${text.ruinLegend}: ${ruinPercent}. ${text.medianFinal}: ${formatCurrency(result.summary.medianFinal)}.${noSurvivors ? ` ${text.noSurvivors}` : ''}`;
 
   return (
     <ChartFrame
-      title="Terminal wealth distribution"
-      description="Where players end up after the full horizon. The first bin is ruin."
+      title={text.title}
+      description={description}
       legend={[
-        { label: 'Ruin bin', color: CHART_COLORS.red },
-        { label: 'Other outcomes', color: CHART_COLORS.primary },
+        { label: text.ruinLegend, color: CHART_COLORS.red },
+        { label: text.wealthLegend, color: CHART_COLORS.primary },
       ]}
     >
       <svg
         role="img"
-        aria-label="Histogram of final bankrolls"
+        aria-label={`${text.ariaLabel}. ${text.ruinLegend}: ${ruinPercent}.`}
         viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
         className="h-auto w-full"
       >
-        <title>Histogram of final bankrolls</title>
+        <title>{text.ariaLabel}</title>
+        <desc>{description}</desc>
+
         <ChartAxes
           xTicks={xTicks}
           yTicks={yTicks}
-          xForTick={x}
+          xForTick={xForTick}
           yForTick={y}
-          formatX={formatCompactCurrency}
-          formatY={formatCompactNumber}
-          xLabel="bankroll"
+          formatX={formatX}
+          formatY={(tick) => formatFractionPercent(tick, 1)}
+          xLabel={text.axisBankroll}
         />
 
-        {bins.map((bin, index) => {
-          const barWidth = Math.max(1, x(bin.end) - x(bin.start) - 1);
-          const barHeight = y(0) - y(bin.count);
+        <rect
+          x={ruinX - ruinBarWidth / 2}
+          y={y(ruinShare)}
+          width={ruinBarWidth}
+          height={bottom - y(ruinShare)}
+          fill={CHART_COLORS.red}
+          fillOpacity={0.9}
+        >
+          <title>
+            {`${text.ruinLegend}: ${ruinPercent} (${result.terminalRuinCount.toLocaleString('en-US')} ${text.players})`}
+          </title>
+        </rect>
+        <text
+          x={ruinX}
+          y={y(ruinShare) - 4}
+          textAnchor="middle"
+          className="fill-ink-muted font-mono"
+          fontSize={10}
+        >
+          {ruinPercent}
+        </text>
+        <text
+          x={ruinX}
+          y={CHART_HEIGHT - 12}
+          textAnchor="middle"
+          className="fill-ink-muted"
+          fontSize={12}
+        >
+          {text.ruinLegend}
+        </text>
 
-          return (
-            <rect
-              key={`${bin.start}-${index}`}
-              x={x(bin.start) + 0.5}
-              y={y(bin.count)}
-              width={barWidth}
-              height={barHeight}
-              fill={index === 0 ? CHART_COLORS.red : CHART_COLORS.primary}
-              fillOpacity={index === 0 ? 0.9 : 0.75}
-            />
-          );
-        })}
+        {noSurvivors ? (
+          <text
+            x={(wealthLeft + wealthRight) / 2}
+            y={(top + bottom) / 2}
+            textAnchor="middle"
+            className="fill-ink-muted"
+            fontSize={12}
+          >
+            {text.noSurvivors}
+          </text>
+        ) : (
+          bins.map((bin, index) => {
+            const share = bin.count / players;
+            const center = wealthLeft + slotWidth * (index + 0.5);
+            const barWidth = Math.min(MAX_BAR_WIDTH, slotWidth * 0.8);
+            const range = bin.overflow
+              ? `${text.overflowPrefix} ${formatCurrency(bin.start)}`
+              : `${formatCurrency(bin.start)}–${formatCurrency(bin.end)}`;
+
+            return (
+              <rect
+                key={`${bin.start}-${index}`}
+                x={center - barWidth / 2}
+                y={y(share)}
+                width={barWidth}
+                height={bottom - y(share)}
+                fill={CHART_COLORS.primary}
+                fillOpacity={0.75}
+              >
+                <title>
+                  {`${range}: ${formatFractionPercent(share, 1)} (${bin.count.toLocaleString('en-US')} ${text.players})`}
+                </title>
+              </rect>
+            );
+          })
+        )}
       </svg>
     </ChartFrame>
   );

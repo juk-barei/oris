@@ -162,6 +162,10 @@ describe('catalog routes', () => {
 
     expect(await screen.findByText(/simulation summary/i)).toBeTruthy();
     expect(screen.getByText(/sample bankroll paths/i)).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { name: /terminal wealth distribution/i }),
+    ).toBeTruthy();
+    expect(screen.getAllByText(/^Ruin$/).length).toBeGreaterThan(0);
     expect(screen.getByText(/what this shows/i)).toBeTruthy();
   });
 
