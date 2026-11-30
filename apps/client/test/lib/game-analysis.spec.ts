@@ -92,7 +92,7 @@ describe('parseGameAnalysis', () => {
   });
 
   it('rejects an unsupported simulation engine', () => {
-    const result = analyse({ ...validGame, simulation: 'slots' });
+    const result = analyse({ ...validGame, simulation: 'lottery' });
 
     expect(result.ok).toBe(false);
     if (!result.ok) {
@@ -100,7 +100,7 @@ describe('parseGameAnalysis', () => {
     }
   });
 
-  it('wires calibrated variants into every supported table game', () => {
+  it('wires calibrated variants into every supported table and slot game', () => {
     const simulatedSlugs = [
       'blackjack-6d-s17',
       'blackjack-6d-h17',
@@ -109,6 +109,9 @@ describe('parseGameAnalysis', () => {
       'baccarat-banker',
       'baccarat-player',
       'craps-pass-line',
+      'slots-sample-a',
+      'slots-sample-b',
+      'slots-classic-3reel',
     ];
 
     for (const slug of simulatedSlugs) {
@@ -118,7 +121,13 @@ describe('parseGameAnalysis', () => {
       expect(game?.variants?.length).toBeGreaterThan(0);
     }
 
-    for (const slug of ['jacks-or-better', 'slots-sample-a']) {
+    for (const slug of [
+      'jacks-or-better',
+      'deuces-wild',
+      'bonus-poker',
+      'double-bonus',
+      'joker-poker',
+    ]) {
       expect(getGameBySlug(slug)?.simulation).toBeUndefined();
     }
   });

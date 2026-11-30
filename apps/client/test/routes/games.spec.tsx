@@ -316,6 +316,21 @@ describe('catalog routes', () => {
     ).toBeTruthy();
     expect(screen.getByRole('link', { name: /back to catalog/i })).toBeTruthy();
   });
+
+  it('renders simulation configuration for slot games with their rule variants', async () => {
+    renderRoute('/games/slots-sample-a');
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /slots — sample a/i,
+    });
+
+    expect(
+      screen.getByRole('heading', { name: /simulation configuration/i }),
+    ).toBeTruthy();
+    expect(screen.getByLabelText('Rule variant')).toBeTruthy();
+    expect(screen.getByText('5 Reels · 243 Ways')).toBeTruthy();
+  });
 });
 
 describe('game detail analysis states', () => {

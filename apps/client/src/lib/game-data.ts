@@ -5,6 +5,11 @@ import {
   americanRouletteVariants,
   europeanRouletteVariants,
 } from './simulation/roulette';
+import {
+  slotsClassic3ReelVariants,
+  slotsSampleAVariants,
+  slotsSampleBVariants,
+} from './simulation/slots';
 import type { Game } from '@/types/game';
 
 const s17Variants = blackjackVariants.filter((variant) =>
@@ -252,6 +257,8 @@ export const games: Game[] = [
       'A five-reel, 243-way sample title. RTP is reported from a long simulation run rather than a published par sheet.',
     ruleSet: '5 reels · 243 ways · base game and free-spin feature',
     sources: ['Simulation corpus', 'Par-sheet comparison'],
+    simulation: 'slots',
+    variants: slotsSampleAVariants,
     ruleVariantBadges: [
       {
         id: 'ways-243',
@@ -335,6 +342,8 @@ export const games: Game[] = [
       'A high-volatility sample title with a wide payout tail. Small samples are flagged until the simulation window reaches ten million spins.',
     ruleSet: '5 reels · 1024 ways · expanding wild feature',
     sources: ['Simulation corpus'],
+    simulation: 'slots',
+    variants: slotsSampleBVariants,
     ruleVariantBadges: [
       {
         id: 'ways-1024',
@@ -669,6 +678,8 @@ export const games: Game[] = [
       'A three-reel, single-payline classic slot model. Lower hit frequency than the five-reel samples but a shorter payout tail.',
     ruleSet: '3 reels · 1 payline · classic symbol pay table',
     sources: ['Par-sheet audit', 'Simulation corpus'],
+    simulation: 'slots',
+    variants: slotsClassic3ReelVariants,
     ruleVariantBadges: [
       {
         id: 'reels-3-single-payline',
