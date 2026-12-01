@@ -6,9 +6,10 @@ import type {
 import type { SimulationResult } from '@/lib/simulation/types';
 import {
   formatCompactNumber,
+  formatCount,
   formatSignedFractionPercent,
-} from '@/lib/simulation/format';
-import { en } from '@/i18n';
+} from '@/lib/format';
+import { useLanguage } from '@/i18n';
 import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
 import {
@@ -48,7 +49,8 @@ export function ConvergenceChart({
   variantLabel,
   comparisons,
 }: ConvergenceChartProps) {
-  const text = en.simulationSummary;
+  const { dict, language } = useLanguage();
+  const text = dict.simulationSummary;
   const captionId = useId();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -200,9 +202,9 @@ export function ConvergenceChart({
             yTicks={yTicks}
             xForTick={(tick) => x(tick - 1)}
             yForTick={y}
-            formatX={formatCompactNumber}
-            formatY={formatSignedFractionPercent}
-            xLabel="rounds"
+            formatX={(tick) => formatCompactNumber(tick, language)}
+            formatY={(tick) => formatSignedFractionPercent(tick, 2, language)}
+            xLabel={text.axisRounds}
           />
 
           {series.map((entry, index) => {
@@ -289,20 +291,20 @@ export function ConvergenceChart({
               <p className="font-semibold text-ink">
                 {text.convergenceRound}{' '}
                 <span className="font-mono tabular-nums">
-                  {activeRound.toLocaleString('en-US')}
+                  {formatCount(activeRound, language)}
                 </span>
               </p>
               <dl className="mt-1 space-y-0.5 text-ink-muted">
                 <div className="flex justify-between gap-4">
                   <dt>{text.convergenceTheoreticalReturn}</dt>
                   <dd className="font-mono tabular-nums text-ink">
-                    {formatSignedFractionPercent(theoretical)}
+                    {formatSignedFractionPercent(theoretical, 2, language)}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt>{text.convergenceEmpiricalReturn}</dt>
                   <dd className="font-mono tabular-nums text-ink">
-                    {formatSignedFractionPercent(activeValue)}
+                    {formatSignedFractionPercent(activeValue, 2, language)}
                   </dd>
                 </div>
               </dl>

@@ -36,7 +36,7 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
         disabled={disabled}
         data-slot="filter-select"
         className={cn(
-          'appearance-none rounded-sm bg-surface pl-3 pr-8 py-1.5 text-xs font-medium text-ink border border-line-strong hover:border-line-strong focus:border-action focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50',
+          'appearance-none rounded-sm bg-surface pl-3 pr-8 py-1.5 text-xs font-medium leading-normal text-ink border border-line-strong hover:border-line-strong focus:border-action focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
         {...props}

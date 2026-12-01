@@ -1,5 +1,5 @@
 import { cn, SECTION_LABEL_CLASS } from '@/lib/utils';
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
 
 export interface ValuePropItem {
   title: string;
@@ -11,34 +11,38 @@ export interface ValuePropositionStripProps {
   className?: string;
 }
 
-const defaultItems: readonly ValuePropItem[] = [
-  {
-    title: en.landingValueProps.houseEdgeTitle,
-    body: en.landingValueProps.houseEdgeBody,
-  },
-  {
-    title: en.landingValueProps.strategiesTitle,
-    body: en.landingValueProps.strategiesBody,
-  },
-  {
-    title: en.landingValueProps.rulesTitle,
-    body: en.landingValueProps.rulesBody,
-  },
-];
-
 export function ValuePropositionStrip({
-  items = defaultItems,
+  items,
   className,
 }: ValuePropositionStripProps) {
+  const { dict } = useLanguage();
+  const defaultItems: readonly ValuePropItem[] = [
+    {
+      title: dict.landingValueProps.houseEdgeTitle,
+      body: dict.landingValueProps.houseEdgeBody,
+    },
+    {
+      title: dict.landingValueProps.strategiesTitle,
+      body: dict.landingValueProps.strategiesBody,
+    },
+    {
+      title: dict.landingValueProps.rulesTitle,
+      body: dict.landingValueProps.rulesBody,
+    },
+  ];
+  const resolvedItems = items ?? defaultItems;
+
   return (
     <div
       role="region"
-      aria-label={en.landingValueProps.sectionLabel}
+      aria-label={dict.landingValueProps.sectionLabel}
       className={cn('mt-10 border-t border-line pt-8', className)}
     >
-      <p className={SECTION_LABEL_CLASS}>{en.landingValueProps.sectionLabel}</p>
+      <p className={SECTION_LABEL_CLASS}>
+        {dict.landingValueProps.sectionLabel}
+      </p>
       <ul className="mt-4 grid gap-6 md:grid-cols-3">
-        {items.map((item) => (
+        {resolvedItems.map((item) => (
           <li key={item.title}>
             <h2 className="text-sm font-semibold text-ink">{item.title}</h2>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">

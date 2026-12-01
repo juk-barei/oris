@@ -31,14 +31,97 @@ export const km: TranslationSchema = {
     medianFinal: 'ទុនចុងក្រោយមេដ្យាន',
     averageNet: 'ចំណេញ/ខាតមធ្យម',
   },
+  language: {
+    label: 'ភាសា',
+    english: 'English',
+    khmer: 'ខ្មែរ',
+  },
+  header: {
+    primaryNav: 'មេម៉ឺនុយ',
+    landingSections: 'ផ្នែកទំព័រដើម',
+    games: 'ហ្គេម',
+  },
+  category: {
+    table: 'តុ',
+    slots: 'ស្លុត',
+    videoPoker: 'វីដេអូបៀ',
+  },
+  volatility: {
+    low: 'ទាប',
+    medium: 'មធ្យម',
+    high: 'ខ្ពស់',
+    label: 'កម្រិតប្រែប្រួល {level}',
+  },
+  metrics: {
+    rtp: 'RTP',
+    houseEdge: 'ផលចំណេញមេ',
+    hitFrequency: 'ភាពញឹកញាប់នៃការឈ្នះ',
+    roundsAnalyzed: 'ជុំដែលបានវិភាគ',
+    rounds: 'ជុំ',
+  },
+  catalog: {
+    title: 'បញ្ជីហ្គេម',
+    description:
+      'ស្វែងរកហ្គេមដែលបានតាមដាន ហើយបង្រួមបញ្ជីតាមប្រភេទ ឬកម្រិតប្រែប្រួល។ កាតនីមួយៗបើកទំព័រលម្អិតដែលបង្ហាញតួលេខ និងច្បាប់ហ្គេម។',
+    trackedGames: {
+      one: 'ហ្គេមដែលបានតាមដាន {count}',
+      other: 'ហ្គេមដែលបានតាមដាន {count}',
+    },
+    configuration: 'ការកំណត់',
+    search: 'ស្វែងរក',
+    searchPlaceholder: 'ស្វែងរកហ្គេម...',
+    category: 'ប្រភេទ',
+    volatility: 'កម្រិតប្រែប្រួល',
+    results: 'លទ្ធផលហ្គេម',
+    allGames: 'ហ្គេមទាំងអស់',
+    allVolatilities: 'កម្រិតប្រែប្រួលទាំងអស់',
+    emptyTitle: 'គ្មានហ្គេមត្រូវនឹងការត្រងទេ',
+    emptyDescription:
+      'សូមសាកល្បងឈ្មោះហ្គេម ប្រភេទ ឬកម្រិតប្រែប្រួលផ្សេង។ ហ្គេមទាំងអស់ក្នុងបញ្ជីនៅតែមាននៅពេលសម្អាតការត្រង។',
+    clearFilters: 'សម្អាតការស្វែងរក និងការត្រង',
+    entityName: 'ហ្គេម',
+  },
+  gameDetail: {
+    backToCatalog: 'ត្រឡប់ទៅបញ្ជីហ្គេម',
+    mockData: 'ទិន្នន័យគំរូ',
+    referenceFigures: 'តួលេខយោង',
+    mathematicalAnalysis: 'ការវិភាគគណិតវិទ្យា',
+    mathematicalAnalysisDescription:
+      'ស្វែងយល់ពីច្បាប់ ការសន្មត់ និងលទ្ធផលដែលផ្អែកលើប្រូបាប៊ីលីតេសម្រាប់ហ្គេមនេះ។',
+    configuration: 'ការកំណត់',
+    ruleSet: 'ច្បាប់ហ្គេម',
+    sources: 'ប្រភព',
+    simulationNotImplemented:
+      'ការប៉ាន់ស្មានគិតគូរពីទំហំគំរូ។ ការសាកល្បងសម្រាប់ហ្គេមនេះមិនទាន់បានអនុវត្តនៅឡើយទេ។',
+    browseAllGames: 'រកមើលហ្គេមទាំងអស់',
+    catalogActions: 'សកម្មភាពបញ្ជីហ្គេម',
+  },
+  gameStates: {
+    loadingTitle: 'កំពុងផ្ទុកការវិភាគហ្គេម',
+    loadingDescription: 'កំពុងទាញយកតួលេខយោង និងច្បាប់ហ្គេមសម្រាប់ហ្គេមនេះ។',
+    unavailableTitle: 'ការវិភាគហ្គេមមិនអាចប្រើបាន',
+    unavailableDescription:
+      'មិនទាន់មានការវិភាគសម្រាប់ហ្គេមនេះទេ។ វាអាចកំពុងដំណើរការ ឬសេវាទិន្នន័យអាចមិនអាចប្រើបានជាបណ្តោះអាសន្ន។',
+    invalidTitle: 'ទិន្នន័យវិភាគហ្គេមមិនត្រឹមត្រូវ',
+    invalidDescription:
+      'ការវិភាគដែលបានមកសម្រាប់ហ្គេមនេះមិនពេញលេញ ឬមានទម្រង់ខុស ដូច្នេះទំព័របានឈប់មុនពេលបង្ហាញតួលេខដែលមិនអាចទុកចិត្តបាន។ សូមព្យាយាមម្តងទៀត ឬត្រឡប់ទៅបញ្ជីហ្គេម។',
+    notFoundTitle: 'រកមិនឃើញហ្គេម',
+    notFoundDescription:
+      'គ្មានធាតុក្នុងបញ្ជីសម្រាប់ “{slug}” ទេ។ វាអាចត្រូវបានប្តូរឈ្មោះ ឬដកចេញពីទិន្នន័យគំរូ។',
+    errorTitle: 'មិនអាចបង្ហាញទំព័រហ្គេមនេះបានទេ',
+    errorDescription:
+      'កំហុសដែលមិនបានរំពឹងទុកបានរារាំងការបង្ហាញទំព័រនេះ។ សូមព្យាយាមម្តងទៀត ឬត្រឡប់ទៅបញ្ជីហ្គេម។',
+    tryAgain: 'ព្យាយាមម្តងទៀត',
+    backToCatalog: 'ត្រឡប់ទៅបញ្ជីហ្គេម',
+  },
   simulation: {
     startingBankroll: 'ទុនចាប់ផ្តើម',
     baseWagerSize: 'ទំហំភ្នាល់គោល',
     roundsHorizon: 'ចំនួនជុំ / រយៈពេល',
     iterationCount: 'ចំនួនដំណើរការ (M)',
     bankrollHint:
-      'ស្លាយគ្របដណ្តប់ $100–$100,000។ អាចវាយបញ្ចូលចំនួនត្រឹមត្រូវណាមួយ។',
-    baseWagerHint: 'ស្លាយគ្របដណ្តប់ $1–$1,000។ ភ្នាល់មិនអាចលើសទុនបានទេ។',
+      'ស្លាយគ្របដណ្តប់ 100$–100,000$។ អាចវាយបញ្ចូលចំនួនត្រឹមត្រូវណាមួយ។',
+    baseWagerHint: 'ស្លាយគ្របដណ្តប់ 1$–1,000$។ ភ្នាល់មិនអាចលើសទុនបានទេ។',
     roundsHint: 'ស្លាយគ្របដណ្តប់ 10–5,000 ជុំ។',
     iterationHint: 'ជ្រើសរើស 1,000, 10,000, 25,000, ឬ 50,000 ដំណើរការ។',
     invalidIteration: 'ជ្រើសរើស 1,000, 10,000, 25,000, ឬ 50,000 ដំណើរការ។',
@@ -60,6 +143,41 @@ export const km: TranslationSchema = {
     runSimulation: 'ដំណើរការសាកល្បង',
     compareAllVariants: 'ប្រៀបធៀបជម្រើសច្បាប់ទាំងអស់',
     cancelRun: 'បោះបង់ការសាកល្បង',
+    configuration: 'ការកំណត់ការសាកល្បង',
+    ruleVariant: 'ជម្រើសច្បាប់',
+    bettingProgression: 'លំដាប់ការភ្នាល់',
+    randomSeed: 'គ្រាប់ពូជចៃដន្យ',
+    randomSeedHint: 'គ្រាប់ពូជ និងបញ្ចូលដូចគ្នាផ្តល់លទ្ធផលដូចគ្នា។',
+    ruleSet: 'ច្បាប់ហ្គេម',
+    sources: 'ប្រភព',
+    previewNote:
+      'ការមើលជាមុននេះប្រើការចែកចាយលទ្ធផលដែលបានក្រិតសម្រាប់ជម្រើសច្បាប់នីមួយៗ មិនមែនជាម៉ាស៊ីនច្បាប់តាមកាតនីមួយៗទេ។',
+    publishedRtp: 'RTP ដែលបានផ្សព្វផ្សាយ',
+    houseEdge: 'ផលចំណេញមេ',
+    simulatingProgress: 'កំពុងសាកល្បង {percent}%',
+    noVariants: 'គ្មានជម្រើសច្បាប់សម្រាប់ការសាកល្បងទេ។',
+    parametersChanged:
+      'ប៉ារ៉ាម៉ែត្របានផ្លាស់ប្តូរ — សូមដំណើរការម្តងទៀតដើម្បីទទួលលទ្ធផលថ្មី',
+    footerNote: 'ដំណើរការការសាកល្បងជាមួយយុទ្ធសាស្ត្រភ្នាល់ផ្សេងៗ។',
+    invalidBaseWager: 'សូមបញ្ចូលប្រាក់ភ្នាល់លើសពី 0$។',
+    invalidBankroll: 'សូមបញ្ចូលទុនលើសពី 0$។',
+    baseWagerExceedsBankroll: 'ប្រាក់ភ្នាល់មិនអាចលើសទុនបានទេ។',
+    invalidRounds: 'សូមប្រើចំនួនជុំគត់ពី 1–5,000។',
+    invalidPlayers: 'សូមប្រើចំនួនអ្នកលេងគត់ពី 1–50,000។',
+    invalidSeed: 'សូមប្រើគ្រាប់ពូជជាចំនួនគត់មិនអវិជ្ជមាន។',
+    failedTitle: 'ការសាកល្បងបរាជ័យ',
+    failedDescription:
+      'ការសាកល្បងមិនអាចបញ្ចប់បានទេ។ សូមព្យាយាមម្តងទៀតជាមួយអ្នកលេង ឬជុំតិចជាង។',
+    failedToast: 'ការសាកល្បងបរាជ័យ។ សូមព្យាយាមម្តងទៀតជាមួយអ្នកលេង ឬជុំតិចជាង។',
+    runningTitle: 'កំពុងដំណើរការការសាកល្បង',
+    runningDescription:
+      'រង្វិលជុំ Monte Carlo កំពុងដំណើរការក្នុង Web Worker។ ចំណុចប្រទាក់នៅតែឆ្លើយតប ខណៈដែលអ្នកលេងកំពុងត្រូវបានវាយតម្លៃ។',
+    progressComplete: '{percent}% បានបញ្ចប់',
+    emptyTitle: 'មិនទាន់មានការសាកល្បងទេ',
+    emptyDescription:
+      'ជ្រើសរើសជម្រើសច្បាប់ និងទុននៅខាងឆ្វេង បន្ទាប់មកដំណើរការការសាកល្បងដើម្បីបង្កើតក្រាហ្វ និងការពន្យល់។',
+    unknownVariant: 'ជម្រើសច្បាប់មិនស្គាល់',
+    sliderAria: 'ស្លាយ {label}',
   },
   simulationSummary: {
     title: 'សេចក្តីសង្ខេបនៃការសាកល្បង',
@@ -102,6 +220,24 @@ export const km: TranslationSchema = {
     selectedVariant: 'វ៉ារ្យ៉ង់ដែលបានជ្រើសរើស',
     convergenceCaption:
       'គំរូខ្លីៗអាចលើស ឬក្រោមការរំពឹងទុកដោយសារតែសំណាង។ នៅពេលចំនួនជុំកើនឡើង មធ្យមពីការសាកល្បងនឹងចូលទៅជិតគែមទ្រឹស្តី ហើយភាពប្រែប្រួលថយចុះប្រហែលតាម 1/√N។',
+    axisRounds: 'ជុំ',
+    playerNoun: {
+      one: 'អ្នកលេងដែលបានសាកល្បង',
+      other: 'អ្នកលេងដែលបានសាកល្បង',
+    },
+    playerCount: { one: 'អ្នកលេង', other: 'អ្នកលេង' },
+    roundCount: { one: 'ជុំ', other: 'ជុំ' },
+    bankrollLabel: 'ទុន',
+    baseWagerLabel: 'ប្រាក់ភ្នាល់គោល',
+    pedagogicalTitle: 'តើនេះបង្ហាញអ្វី',
+    pedagogicalNoRuin:
+      'គ្មានអ្នកលេងដែលបានសាកល្បងណាម្នាក់ជួបទុនមិនគ្រប់ក្នុងរយៈពេលនេះទេ។',
+    pedagogicalEveryRuin:
+      'អ្នកលេងដែលបានសាកល្បងទាំងអស់បានជួបទុនមិនគ្រប់ក្នុងរយៈពេលនេះ។',
+    pedagogicalSomeRuin:
+      '{ruinPercent} នៃអ្នកលេងដែលបានសាកល្បងបានជួបទុនមិនគ្រប់មុនពេលរយៈពេលបញ្ចប់។',
+    pedagogicalBody:
+      'ក្នុងចំណោម {players} {playerNoun} ដែលមានទុន {bankroll} និងប្រាក់ភ្នាល់គោល {baseWager} លើ {variant}, {ruinSentence} ទុនចុងក្រោយមេដ្យានគឺ {median} (ភាគរយទី 10–90: {p10}–{p90})។ ផលត្រឡប់ពីការសាកល្បងគឺ {empiricalRtp} ធៀបនឹង RTP តាមទ្រឹស្តី {theoreticalRtp} ដែលជាចំណេញសុទ្ធ {netPerUnit} ក្នុង 1 ដុល្លារភ្នាល់។',
   },
   terminalWealthChart: {
     title: 'ការចែកចាយទុនចុងក្រោយ',
@@ -116,12 +252,23 @@ export const km: TranslationSchema = {
     noSurvivors:
       'គ្មានអ្នកលេងនៅសល់ — អ្នកលេងដែលបានសាកល្បងទាំងអស់បានជួបទុនមិនគ្រប់។',
     axisBankroll: 'ទុនចុងក្រោយ',
-    players: 'អ្នកលេង',
+    playerNoun: { one: 'អ្នកលេង', other: 'អ្នកលេង' },
     overflowPrefix: '≥',
+  },
+  ruinCurveChart: {
+    title: 'ខ្សែរយៈពេលរស់រាន',
+    description:
+      'ភាគរយអ្នកលេងដែលបានសាកល្បងដែលនៅមានប្រាក់ភ្នាល់បន្ទាប់យ៉ាងហោចណាស់។',
+    ariaLabel: 'ភាគរយអ្នកលេងដែលរស់រានតាមពេលវេលា',
+    playersNotRuined: 'អ្នកលេងដែលមិនជួបទុនមិនគ្រប់',
+    selectedVariant: 'ជម្រើសច្បាប់ដែលបានជ្រើសរើស',
+    bankrollHalfLife: 'ពាក់កណ្តាលអាយុទុន',
+    axisRounds: 'ជុំ',
   },
   landingNav: {
     brand: 'Oris',
     devBadge: 'Dev',
+    navLabel: 'ផ្នែកទំព័រដើម',
     overview: 'ទិដ្ឋភាពទូទៅ',
     sampleGames: 'ហ្គេមគំរូ',
     methodology: 'វិធីសាស្ត្រ',
@@ -135,6 +282,7 @@ export const km: TranslationSchema = {
     readMethodology: 'អានវិធីសាស្ត្រ',
     houseEdgeTitle: 'ផលចំណេញមេតាមហ្គេម',
     houseEdgeNote: 'កាន់តែទាប កាន់តែល្អសម្រាប់អ្នកលេង',
+    houseEdgeRowAria: 'ផលចំណេញមេនៃ {game}',
   },
   landingMetrics: {
     sectionLabel: 'សេចក្តីសង្ខេបទិន្នន័យគ្របដណ្តប់',
@@ -194,6 +342,7 @@ export const km: TranslationSchema = {
     backToTop: 'ត្រឡប់ទៅខាងលើ',
   },
   landingFooter: {
+    copyright: 'រក្សាសិទ្ធិ {year} {brand}។',
     disclaimer: 'ការវិភាគស្ថិតិ មិនមែនជាដំបូន្មានសម្រាប់លេងល្បែងទេ។',
     navLabel: 'បាតកថា',
     sampleData: 'ទិន្នន័យគំរូ',
@@ -201,6 +350,7 @@ export const km: TranslationSchema = {
     methodology: 'វិធីសាស្ត្រ',
   },
   common: {
+    loading: 'កំពុងផ្ទុក',
     save: 'រក្សាទុក',
     cancel: 'បោះបង់',
     delete: 'លុប',

@@ -2,13 +2,23 @@ import { Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { Badge, Stat } from '@/components/atom';
 import { VolatilityBadge } from '@/components/molecules/game/volatility-badge';
-import { formatCount, formatPercentValue, type Game } from '@/lib/games';
+import { formatCount, formatPercentValue } from '@/lib/format';
+import type { Game } from '@/lib/games';
+import { useLanguage } from '@/i18n';
 
 export interface GameCardProps {
   game: Game;
 }
 
 export function GameCard({ game }: GameCardProps) {
+  const { dict, language } = useLanguage();
+  const category =
+    game.category === 'Table'
+      ? dict.category.table
+      : game.category === 'Slot'
+        ? dict.category.slots
+        : dict.category.videoPoker;
+
   return (
     <Link
       to="/games/$gameSlug"
@@ -17,7 +27,7 @@ export function GameCard({ game }: GameCardProps) {
       className="group flex h-full flex-col rounded-sm border border-line bg-surface p-5 text-ink hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
     >
       <div className="flex items-start justify-between gap-3">
-        <Badge className="font-semibold">{game.category}</Badge>
+        <Badge className="font-semibold">{category}</Badge>
         <VolatilityBadge volatility={game.volatility} />
       </div>
 
@@ -36,12 +46,18 @@ export function GameCard({ game }: GameCardProps) {
       </p>
 
       <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-4">
-        <Stat label="RTP" value={formatPercentValue(game.rtpPercent)} />
         <Stat
-          label="House edge"
-          value={formatPercentValue(game.houseEdgePercent)}
+          label={dict.metrics.rtp}
+          value={formatPercentValue(game.rtpPercent, 2, language)}
         />
-        <Stat label="Rounds" value={formatCount(game.rounds)} />
+        <Stat
+          label={dict.metrics.houseEdge}
+          value={formatPercentValue(game.houseEdgePercent, 2, language)}
+        />
+        <Stat
+          label={dict.metrics.rounds}
+          value={formatCount(game.rounds, language)}
+        />
       </dl>
     </Link>
   );

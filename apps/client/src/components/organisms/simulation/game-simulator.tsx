@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Badge } from '@/components/atom';
 import {
-  STRATEGY_OPTIONS,
+  getStrategyOptions,
   SimulationConfigPanel,
+  type SimulationFormErrors,
   type SimulationFormValues,
   type SimulationNumberField,
 } from '@/components/molecules/simulation';
 import { useSimulation } from '@/hooks/use-simulation';
+import { useLanguage } from '@/i18n';
 import { DEFAULT_SIMULATION_VALUES } from '@/lib/simulation/defaults';
 import type { Game } from '@/lib/games';
 import type { SimulationSearch } from '@/lib/simulation/search';
@@ -15,7 +17,10 @@ import type {
   SimulationParams,
   SimulationRequest,
 } from '@/lib/simulation/types';
-import { validateSimulationFormValues } from '@/lib/simulation/validation';
+import {
+  validateSimulationFormValues,
+  type SimulationValidationCode,
+} from '@/lib/simulation/validation';
 import { SimulationResults } from './simulation-results';
 
 export interface GameSimulatorProps {
@@ -30,7 +35,8 @@ function resolveInitialValues(
 ): SimulationFormValues {
   const requestedVariant = search?.variantId;
   const variantId =
-    requestedVariant && variants.some((variant) => variant.id === requestedVariant)
+    requestedVariant &&
+    variants.some((variant) => variant.id === requestedVariant)
       ? requestedVariant
       : (variants[0]?.id ?? '');
 
@@ -60,15 +66,34 @@ export function GameSimulator({
   );
   const [runComparing, setRunComparing] = useState(false);
   const simulation = useSimulation();
+  const { dict } = useLanguage();
+  const strategyOptions = getStrategyOptions(dict);
 
   const selectedVariant: GameVariant | undefined =
     variants.find((variant) => variant.id === values.variantId) ?? variants[0];
   const errors = validateSimulationFormValues(values);
+  const validationMessages: Record<SimulationValidationCode, string> = {
+    'strategy.unsupported': dict.simulation.invalidStrategy,
+    'baseWager.invalid': dict.simulation.invalidBaseWager,
+    'baseWager.exceedsBankroll': dict.simulation.baseWagerExceedsBankroll,
+    'tableMaxBet.invalid': dict.simulation.invalidTableMaxBet,
+    'bankroll.invalid': dict.simulation.invalidBankroll,
+    'rounds.invalid': dict.simulation.invalidRounds,
+    'players.invalid': dict.simulation.invalidPlayers,
+    'players.preset': dict.simulation.invalidIteration,
+    'seed.invalid': dict.simulation.invalidSeed,
+  };
+  const formErrors = Object.fromEntries(
+    Object.entries(errors).map(([field, code]) => [
+      field,
+      validationMessages[code],
+    ]),
+  ) as SimulationFormErrors;
   const canRun = Object.keys(errors).length === 0 && Boolean(selectedVariant);
   const strategyLabel =
-    STRATEGY_OPTIONS.find((option) => option.value === values.strategy)
-      ?.label ?? values.strategy;
-  const variantLabel = selectedVariant?.label ?? 'Unknown variant';
+    strategyOptions.find((option) => option.value === values.strategy)?.label ??
+    values.strategy;
+  const variantLabel = selectedVariant?.label ?? dict.simulation.unknownVariant;
   const resultVariant: GameVariant | undefined = simulation.result
     ? variants.find(
         (variant) => variant.id === simulation.result?.params.variantId,
@@ -76,7 +101,7 @@ export function GameSimulator({
     : undefined;
   const resultVariantLabel = resultVariant?.label ?? variantLabel;
   const resultStrategyLabel = simulation.result
-    ? (STRATEGY_OPTIONS.find(
+    ? (strategyOptions.find(
         (option) => option.value === simulation.result?.params.strategy,
       )?.label ?? simulation.result.params.strategy)
     : strategyLabel;
@@ -153,7 +178,7 @@ export function GameSimulator({
   if (!selectedVariant) {
     return (
       <div className="mt-8">
-        <Badge variant="warning">No simulation variants are configured.</Badge>
+        <Badge variant="warning">{dict.simulation.noVariants}</Badge>
       </div>
     );
   }
@@ -171,17 +196,13 @@ export function GameSimulator({
         variants={variants}
         selectedVariant={selectedVariant}
         values={values}
-        errors={errors}
+        errors={formErrors}
         status={simulation.status}
         progress={simulation.progress}
         sources={game.sources}
-        onVariantChange={(variantId) =>
-          updateValues({ ...values, variantId })
-        }
+        onVariantChange={(variantId) => updateValues({ ...values, variantId })}
         onNumberChange={handleNumberChange}
-        onStrategyChange={(strategy) =>
-          updateValues({ ...values, strategy })
-        }
+        onStrategyChange={(strategy) => updateValues({ ...values, strategy })}
         canRun={canRun}
         onRun={handleRun}
         onCompareAllVariants={handleCompareAllVariants}
@@ -193,7 +214,6 @@ export function GameSimulator({
         progress={simulation.progress}
         result={simulation.result}
         comparisons={comparisons}
-        error={simulation.error}
         variantLabel={resultVariantLabel}
         strategyLabel={resultStrategyLabel}
         stale={stale}

@@ -1,4 +1,4 @@
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 export interface CtaBannerProps {
@@ -6,6 +6,8 @@ export interface CtaBannerProps {
 }
 
 export function CtaBanner({ className }: CtaBannerProps) {
+  const { dict } = useLanguage();
+
   return (
     <section
       aria-labelledby="landing-cta-heading"
@@ -17,17 +19,17 @@ export function CtaBanner({ className }: CtaBannerProps) {
             id="landing-cta-heading"
             className="text-xl font-bold tracking-tight"
           >
-            {en.landingCta.title}
+            {dict.landingCta.title}
           </h2>
           <p className="mt-1 max-w-xl text-xs leading-relaxed text-on-action-muted">
-            {en.landingCta.body}
+            {dict.landingCta.body}
           </p>
         </div>
         <a
           href="#overview"
           className="mt-5 inline-flex rounded-sm bg-surface px-4 py-2 text-xs font-semibold text-action transition-colors duration-100 hover:bg-action-soft md:mt-0"
         >
-          {en.landingCta.backToTop}
+          {dict.landingCta.backToTop}
         </a>
       </div>
     </section>

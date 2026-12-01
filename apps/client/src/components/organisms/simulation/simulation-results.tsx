@@ -13,6 +13,7 @@ import {
   VariantComparison,
 } from '@/components/molecules/simulation';
 import { getVariantColor } from '@/components/molecules/simulation/chart-utils';
+import { interpolate, useLanguage } from '@/i18n';
 import type { SimulationStatus } from '@/hooks/use-simulation';
 import type { GameVariant, SimulationResult } from '@/lib/simulation/types';
 
@@ -21,7 +22,6 @@ export interface SimulationResultsProps {
   progress: number;
   result: SimulationResult | null;
   comparisons: Array<{ result: SimulationResult; label: string }>;
-  error: string | null;
   variantLabel: string;
   strategyLabel: string;
   stale: boolean;
@@ -35,29 +35,31 @@ export function SimulationResults({
   progress,
   result,
   comparisons,
-  error,
   variantLabel,
   strategyLabel,
   stale,
   resultVariant,
   gameName,
 }: SimulationResultsProps) {
+  const { dict } = useLanguage();
+
   if (status === 'running') {
     return (
       <section
         aria-busy="true"
-        aria-label="Simulation progress"
+        aria-label={dict.simulation.runningTitle}
         className="rounded-sm border border-line bg-surface p-5"
       >
-        <h2 className={SECTION_LABEL_CLASS}>Running simulation</h2>
+        <h2 className={SECTION_LABEL_CLASS}>{dict.simulation.runningTitle}</h2>
         <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-          The Monte Carlo loop is running in a Web Worker. The interface stays
-          responsive while players are evaluated.
+          {dict.simulation.runningDescription}
         </p>
         <ProgressBar
           className="mt-4"
           value={progress}
-          label={`${Math.round(progress * 100)}% complete`}
+          label={interpolate(dict.simulation.progressComplete, {
+            percent: Math.round(progress * 100),
+          })}
         />
         <div className="mt-6 space-y-4">
           <Skeleton className="h-10 w-3/4" />
@@ -77,8 +79,8 @@ export function SimulationResults({
     return (
       <EmptyState
         icon={<BarChart3 aria-hidden="true" className="h-5 w-5" />}
-        title="Simulation failed"
-        description={error ?? 'The simulation could not be completed.'}
+        title={dict.simulation.failedTitle}
+        description={dict.simulation.failedDescription}
       />
     );
   }
@@ -87,8 +89,8 @@ export function SimulationResults({
     return (
       <EmptyState
         icon={<BarChart3 aria-hidden="true" className="h-5 w-5" />}
-        title="No simulation yet"
-        description="Choose a rule variant and bankroll on the left, then run the simulation to generate the charts and interpretation."
+        title={dict.simulation.emptyTitle}
+        description={dict.simulation.emptyDescription}
       />
     );
   }
@@ -108,9 +110,7 @@ export function SimulationResults({
       {(stale || (status === 'success' && resultVariant)) && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           {stale ? (
-            <Badge variant="warning">
-              Parameters changed — run again for fresh results
-            </Badge>
+            <Badge variant="warning">{dict.simulation.parametersChanged}</Badge>
           ) : (
             <span />
           )}

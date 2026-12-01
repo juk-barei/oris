@@ -9,12 +9,9 @@ import type { Game } from '@/lib/games';
 export type GameAnalysisState =
   | { status: 'loading' }
   | { status: 'not-found' }
-  | { status: 'unavailable'; message: string; retry: () => void }
+  | { status: 'unavailable'; retry: () => void }
   | { status: 'invalid'; issues: string[]; retry: () => void }
   | { status: 'ready'; game: Game };
-
-const UNAVAILABLE_MESSAGE =
-  'No analysis is available for this game yet. It may still be processing, or the data service may be temporarily unavailable.';
 
 export type GameAnalysisPreviewStatus =
   'loading' | 'unavailable' | 'invalid' | 'not-found';
@@ -70,7 +67,6 @@ export function useGameAnalysis(slug: string): GameAnalysisState {
   if (previewStatus === 'unavailable') {
     return {
       status: 'unavailable',
-      message: UNAVAILABLE_MESSAGE,
       retry,
     };
   }
@@ -90,7 +86,6 @@ export function useGameAnalysis(slug: string): GameAnalysisState {
   if (query.isError) {
     return {
       status: 'unavailable',
-      message: UNAVAILABLE_MESSAGE,
       retry,
     };
   }
@@ -100,7 +95,6 @@ export function useGameAnalysis(slug: string): GameAnalysisState {
   if (!response || response.status === 'unavailable') {
     return {
       status: 'unavailable',
-      message: UNAVAILABLE_MESSAGE,
       retry,
     };
   }

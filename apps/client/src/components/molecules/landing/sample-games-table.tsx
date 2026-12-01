@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { buttonVariants } from '@/components/atom';
 import { VolatilityBadge } from '@/components/molecules/game';
-import { en } from '@/i18n';
-import { formatCount, formatPercentValue } from '@/lib/games';
+import { useLanguage } from '@/i18n';
+import { formatCount, formatPercentValue } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Game } from '@/types/game';
 
@@ -12,7 +12,9 @@ export interface SampleGamesTableProps {
 }
 
 export function SampleGamesTable({ games, className }: SampleGamesTableProps) {
-  const { columns } = en.landingSampleGames;
+  const { dict, language } = useLanguage();
+  const text = dict.landingSampleGames;
+  const { columns } = text;
 
   return (
     <section
@@ -26,10 +28,10 @@ export function SampleGamesTable({ games, className }: SampleGamesTableProps) {
             id="sample-games-heading"
             className="text-2xl font-bold tracking-tight"
           >
-            {en.landingSampleGames.title}
+            {text.title}
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-ink-muted">
-            {en.landingSampleGames.description}
+            {text.description}
           </p>
         </div>
 
@@ -41,13 +43,13 @@ export function SampleGamesTable({ games, className }: SampleGamesTableProps) {
             className: 'text-xs',
           })}
         >
-          {en.landingSampleGames.exploreAll}
+          {text.exploreAll}
         </Link>
       </div>
 
       <div className="mt-6 overflow-x-auto rounded-sm border border-line">
         <table className="w-full min-w-[720px] border-collapse text-left">
-          <caption className="sr-only">{en.landingSampleGames.caption}</caption>
+          <caption className="sr-only">{text.caption}</caption>
           <thead className="bg-subtle text-[11px] font-semibold text-ink-muted">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold">
@@ -82,12 +84,18 @@ export function SampleGamesTable({ games, className }: SampleGamesTableProps) {
                     {game.name}
                   </Link>
                 </th>
-                <td className="px-4 py-3 text-ink-muted">{game.category}</td>
-                <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
-                  {formatPercentValue(game.rtpPercent)}
+                <td className="px-4 py-3 text-ink-muted">
+                  {game.category === 'Table'
+                    ? dict.category.table
+                    : game.category === 'Slot'
+                      ? dict.category.slots
+                      : dict.category.videoPoker}
                 </td>
                 <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
-                  {formatPercentValue(game.houseEdgePercent)}
+                  {formatPercentValue(game.rtpPercent, 2, language)}
+                </td>
+                <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
+                  {formatPercentValue(game.houseEdgePercent, 2, language)}
                 </td>
                 <td className="px-4 py-3">
                   <VolatilityBadge
@@ -96,7 +104,7 @@ export function SampleGamesTable({ games, className }: SampleGamesTableProps) {
                   />
                 </td>
                 <td className="px-4 py-3 text-right font-mono tabular-nums text-ink-muted">
-                  {formatCount(game.rounds)}
+                  {formatCount(game.rounds, language)}
                 </td>
               </tr>
             ))}

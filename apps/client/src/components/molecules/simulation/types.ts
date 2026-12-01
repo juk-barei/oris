@@ -1,7 +1,10 @@
-import type { SimulationParams, StrategyId } from '@/lib/simulation/types';
-import type { SimulationValidationErrors } from '@/lib/simulation/validation';
+import {
+  BETTING_STRATEGIES,
+  type SimulationParams,
+  type StrategyId,
+} from '@/lib/simulation/types';
 import { DEFAULT_SIMULATION_VALUES } from '@/lib/simulation/defaults';
-import { en } from '@/i18n';
+import type { TranslationSchema } from '@/i18n';
 
 export { DEFAULT_SIMULATION_VALUES };
 
@@ -10,10 +13,19 @@ export type SimulationFormValues = SimulationParams;
 export type SimulationNumberField =
   'bankroll' | 'baseWager' | 'tableMaxBet' | 'rounds' | 'players' | 'seed';
 
-export type SimulationFormErrors = SimulationValidationErrors;
+export type SimulationFormErrors = Partial<
+  Record<keyof SimulationParams, string>
+>;
 
-export const STRATEGY_OPTIONS: Array<{ value: StrategyId; label: string }> = [
-  { value: 'FLAT', label: en.simulation.flatBetting },
-  { value: 'MARTINGALE', label: en.simulation.martingale },
-  { value: 'REVERSE_MARTINGALE', label: en.simulation.reverseMartingale },
-];
+export function getStrategyOptions(dict: TranslationSchema): Array<{
+  value: StrategyId;
+  label: string;
+}> {
+  const labels: Record<StrategyId, string> = {
+    FLAT: dict.simulation.flatBetting,
+    MARTINGALE: dict.simulation.martingale,
+    REVERSE_MARTINGALE: dict.simulation.reverseMartingale,
+  };
+
+  return BETTING_STRATEGIES.map((value) => ({ value, label: labels[value] }));
+}

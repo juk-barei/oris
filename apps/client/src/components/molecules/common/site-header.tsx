@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { Badge, buttonVariants } from '@/components/atom';
-import { en } from '@/i18n';
+import { useLanguage, type SupportedLanguage } from '@/i18n';
 
 export interface SiteHeaderProps {
   active?: 'games' | 'overview';
@@ -12,11 +12,29 @@ export interface SiteHeaderProps {
 const navLinkClassName = 'text-xs text-ink-muted hover:text-ink';
 const activeNavLinkClassName = 'text-xs font-semibold text-action';
 
+function LanguageSwitcher() {
+  const { language, dict, setLanguage } = useLanguage();
+
+  return (
+    <select
+      aria-label={dict.language.label}
+      value={language}
+      onChange={(event) => setLanguage(event.target.value as SupportedLanguage)}
+      className="rounded-sm border border-line-strong bg-surface px-2 py-1 text-xs font-medium text-ink outline-none focus:border-action"
+    >
+      <option value="en">{dict.language.english}</option>
+      <option value="km">{dict.language.khmer}</option>
+    </select>
+  );
+}
+
 export function SiteHeader({
   active = 'games',
   variant = 'default',
   className,
 }: SiteHeaderProps) {
+  const { dict } = useLanguage();
+
   if (variant === 'landing') {
     return (
       <header
@@ -34,37 +52,40 @@ export function SiteHeader({
               O
             </span>
             <span className="text-sm font-bold tracking-tight">
-              {en.landingNav.brand}
+              {dict.landingNav.brand}
             </span>
             <Badge variant="outline" className="hidden sm:inline-flex">
-              {en.landingNav.devBadge}
+              {dict.landingNav.devBadge}
             </Badge>
           </Link>
 
           <nav
-            aria-label="Landing sections"
+            aria-label={dict.landingNav.navLabel}
             className="hidden items-center gap-6 md:flex"
           >
             <a href="#overview" className={navLinkClassName}>
-              {en.landingNav.overview}
+              {dict.landingNav.overview}
             </a>
             <a href="#games" className={navLinkClassName}>
-              {en.landingNav.sampleGames}
+              {dict.landingNav.sampleGames}
             </a>
             <a href="#methodology" className={navLinkClassName}>
-              {en.landingNav.methodology}
+              {dict.landingNav.methodology}
             </a>
           </nav>
 
-          <Link
-            to="/games"
-            className={buttonVariants({
-              size: 'sm',
-              className: 'px-3 py-1.5 text-xs font-semibold',
-            })}
-          >
-            {en.landingNav.exploreGames}
-          </Link>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
+            <Link
+              to="/games"
+              className={buttonVariants({
+                size: 'sm',
+                className: 'px-3 py-1.5 text-xs font-semibold',
+              })}
+            >
+              {dict.landingNav.exploreGames}
+            </Link>
+          </div>
         </div>
       </header>
     );
@@ -85,17 +106,22 @@ export function SiteHeader({
           >
             O
           </span>
-          <span className="text-sm font-bold tracking-tight">Oris</span>
+          <span className="text-sm font-bold tracking-tight">
+            {dict.landingNav.brand}
+          </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-5">
+        <nav
+          aria-label={dict.header.primaryNav}
+          className="flex items-center gap-5"
+        >
           <Link
             to="/games"
             className={
               active === 'games' ? activeNavLinkClassName : navLinkClassName
             }
           >
-            Games
+            {dict.header.games}
           </Link>
           <Link
             to="/"
@@ -103,8 +129,9 @@ export function SiteHeader({
               active === 'overview' ? activeNavLinkClassName : navLinkClassName
             }
           >
-            Overview
+            {dict.landingNav.overview}
           </Link>
+          <LanguageSwitcher />
         </nav>
       </div>
     </header>

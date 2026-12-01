@@ -400,7 +400,7 @@ describe('runSimulation', () => {
   it('rejects a base wager larger than the bankroll', () => {
     expect(() =>
       runSimulation(baseRequest({ bankroll: 10, baseWager: 20 })),
-    ).toThrow(/base wager cannot exceed/i);
+    ).toThrow('baseWager.exceedsBankroll');
   });
 });
 
@@ -423,7 +423,7 @@ describe('validateSimulationParams', () => {
       baseWager: 20,
     });
 
-    expect(errors.baseWager).toMatch(/cannot exceed/i);
+    expect(errors.baseWager).toBe('baseWager.exceedsBankroll');
   });
 
   it('rejects a negative seed', () => {
@@ -432,6 +432,6 @@ describe('validateSimulationParams', () => {
       seed: -1,
     });
 
-    expect(errors.seed).toMatch(/non-negative/i);
+    expect(errors.seed).toBe('seed.invalid');
   });
 });

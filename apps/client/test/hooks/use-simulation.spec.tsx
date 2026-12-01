@@ -4,6 +4,7 @@ import { blackjackVariants } from '@/lib/simulation/blackjack';
 import { runSimulation } from '@/lib/simulation/engine';
 import { SIMULATION_TIMEOUT_MS, useSimulation } from '@/hooks/use-simulation';
 import { toast } from 'sonner';
+import { en } from '@/i18n';
 import type { SimulationRequest } from '@/lib/simulation/types';
 
 vi.mock('sonner', () => ({
@@ -105,7 +106,9 @@ describe('useSimulation', () => {
 
     expect(result.current.status).toBe('error');
     expect(result.current.error).toBe('worker-side failure');
-    expect(vi.mocked(toast.error)).toHaveBeenCalledWith('worker-side failure');
+    expect(vi.mocked(toast.error)).toHaveBeenCalledWith(
+      en.simulation.failedToast,
+    );
   });
 
   it('handles a worker crash', () => {
@@ -162,7 +165,7 @@ describe('useSimulation', () => {
     expect(result.current.status).toBe('error');
     expect(result.current.error).toContain('timed out');
     expect(vi.mocked(toast.error)).toHaveBeenCalledWith(
-      expect.stringContaining('timed out'),
+      en.simulation.failedToast,
     );
 
     vi.useRealTimers();

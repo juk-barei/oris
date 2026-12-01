@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Search, X } from 'lucide-react';
 import { cn } from 'cn';
-import { getTranslation } from '@/i18n';
+import { useLanguage } from '@/i18n';
 import { Button } from '@/components/atom';
 
 export interface SearchBarWithClearProps extends Omit<
@@ -11,7 +11,6 @@ export interface SearchBarWithClearProps extends Omit<
   value: string;
   onChange: (value: string) => void;
   onClear?: () => void;
-  language?: 'km' | 'en';
   sizeVariant?: 'sm' | 'default' | 'lg';
   wrapperClassName?: string;
 }
@@ -26,7 +25,6 @@ export const SearchBarWithClear = React.forwardRef<
       onChange,
       onClear,
       placeholder,
-      language = 'en',
       sizeVariant = 'default',
       disabled = false,
       className,
@@ -39,7 +37,7 @@ export const SearchBarWithClear = React.forwardRef<
 
     React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
 
-    const dict = getTranslation(language);
+    const { dict } = useLanguage();
     const defaultPlaceholder = dict.list.searchPlaceholder;
     const clearAriaLabel = dict.list.clearSearch;
 

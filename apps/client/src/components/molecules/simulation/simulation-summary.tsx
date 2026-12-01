@@ -1,15 +1,17 @@
 import { Stat } from '@/components/atom';
-import { en } from '@/i18n';
+import { plural, useLanguage } from '@/i18n';
 import type { SimulationResult } from '@/lib/simulation/types';
 import { summarizeStrategyRuns } from '@/lib/simulation/strategy-stats';
 import { StrategyComparison } from './strategy-comparison';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
 import {
+  formatCount,
   formatCurrency,
+  formatDurationSeconds,
   formatFractionPercent,
   formatSignedCurrency,
   formatSignedFractionPercent,
-} from '@/lib/simulation/format';
+} from '@/lib/format';
 
 export interface SimulationSummaryProps {
   result: SimulationResult;
@@ -23,7 +25,8 @@ export function SimulationSummary({
   strategyLabel,
 }: SimulationSummaryProps) {
   const { summary, theoretical, params } = result;
-  const text = en.simulationSummary;
+  const { dict, language } = useLanguage();
+  const text = dict.simulationSummary;
   const theoreticalFinal =
     result.theoreticalPath[result.theoreticalPath.length - 1] ??
     params.bankroll;
@@ -46,80 +49,100 @@ export function SimulationSummary({
       <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
         <Stat
           label={text.ruinRate}
-          value={formatFractionPercent(summary.ruinProbability, 1)}
+          value={formatFractionPercent(summary.ruinProbability, 1, language)}
           hint={text.ruinHint}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.profitableCohort}
-          value={formatFractionPercent(summary.profitableProbability, 1)}
+          value={formatFractionPercent(
+            summary.profitableProbability,
+            1,
+            language,
+          )}
           hint={text.profitableCohortHint}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.averageNetProfit}
-          value={formatSignedCurrency(summary.meanNetProfit)}
+          value={formatSignedCurrency(summary.meanNetProfit, 0, language)}
           hint={`${text.theoretical} ${formatSignedCurrency(
             theoreticalFinal - params.bankroll,
+            0,
+            language,
           )}`}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.totalTurnover}
-          value={formatCurrency(summary.totalStaked)}
-          hint={`${formatCurrency(averageTurnover)} ${text.perPlayer}`}
+          value={formatCurrency(summary.totalStaked, 0, language)}
+          hint={`${formatCurrency(averageTurnover, 0, language)} ${text.perPlayer}`}
           className="bg-surface px-4 py-4"
         />
 
         <Stat
           label={text.meanFinal}
-          value={formatCurrency(summary.meanFinal)}
+          value={formatCurrency(summary.meanFinal, 0, language)}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.medianFinal}
-          value={formatCurrency(summary.medianFinal)}
+          value={formatCurrency(summary.medianFinal, 0, language)}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.p10}
-          value={formatCurrency(summary.p10Final)}
+          value={formatCurrency(summary.p10Final, 0, language)}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.p90}
-          value={formatCurrency(summary.p90Final)}
+          value={formatCurrency(summary.p90Final, 0, language)}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.meanRounds}
-          value={summary.meanRoundsPlayed.toFixed(0)}
+          value={formatCount(Math.round(summary.meanRoundsPlayed), language)}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.simulatedReturn}
-          value={formatFractionPercent(summary.empiricalRtpFraction)}
+          value={formatFractionPercent(
+            summary.empiricalRtpFraction,
+            2,
+            language,
+          )}
           hint={`${text.theoretical} ${formatFractionPercent(
             theoretical.rtpFraction,
+            2,
+            language,
           )}`}
           className="bg-surface px-4 py-4"
         />
         <Stat
           label={text.netPerUnit}
-          value={formatSignedFractionPercent(summary.meanNetPerUnit)}
+          value={formatSignedFractionPercent(
+            summary.meanNetPerUnit,
+            2,
+            language,
+          )}
           hint={`${text.theoretical} ${formatSignedFractionPercent(
             theoretical.netPerUnit,
+            2,
+            language,
           )}`}
           className="bg-surface px-4 py-4"
         />
       </dl>
 
       <p className="mt-3 font-mono text-[10px] text-ink-muted">
-        {params.players.toLocaleString('en-US')} players ·{' '}
-        {params.rounds.toLocaleString('en-US')} rounds ·{' '}
-        {formatCurrency(params.bankroll)} bankroll ·{' '}
-        {formatCurrency(params.baseWager)} base wager ·{' '}
-        {(result.durationMs / 1000).toFixed(1)}s
+        {formatCount(params.players, language)}{' '}
+        {plural(params.players, text.playerCount)} ·{' '}
+        {formatCount(params.rounds, language)}{' '}
+        {plural(params.rounds, text.roundCount)} ·{' '}
+        {formatCurrency(params.bankroll, 0, language)} {text.bankrollLabel} ·{' '}
+        {formatCurrency(params.baseWager, 0, language)} {text.baseWagerLabel} ·{' '}
+        {formatDurationSeconds(result.durationMs, language)}
       </p>
       <StrategyComparison
         summaries={

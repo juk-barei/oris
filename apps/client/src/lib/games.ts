@@ -86,11 +86,3 @@ export function getVolatilityOptions(): Array<{
     label: volatility === 'All' ? 'All volatilities' : volatility,
   }));
 }
-
-export function formatPercentValue(value: number, digits = 2): string {
-  return `${value.toFixed(digits)}%`;
-}
-
-export function formatCount(value: number): string {
-  return value.toLocaleString('en-US');
-}

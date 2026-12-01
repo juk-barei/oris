@@ -1,12 +1,12 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource/hanuman";
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/hanuman';
 
-@import "./styles/tokens.css";
+@import './styles/tokens.css';
 
 @source "../";
 
@@ -41,4 +41,24 @@ html {
 body {
   @apply bg-canvas text-ink;
   overscroll-behavior-y: none;
+}
+
+/*
+ * Khmer glyphs carry stacked vowels and tall ascenders. Give the script more
+ * vertical room without inflating the English interface.
+ */
+html[lang='km'] body {
+  line-height: 1.65;
+}
+
+html[lang='km'] [data-slot='button'] {
+  white-space: normal;
+  line-height: 1.5;
+}
+
+html[lang='km'] [data-slot='filter-pill'],
+html[lang='km'] [data-slot='badge'],
+html[lang='km'] [data-slot='filter-select'],
+html[lang='km'] [data-slot='input'] {
+  line-height: 1.6;
 }

@@ -8,7 +8,7 @@ import {
   formatCurrency,
   formatFractionPercent,
   formatSignedCurrency,
-} from '@/lib/simulation/format';
+} from '@/lib/format';
 import { en } from '@/i18n';
 
 afterEach(cleanup);

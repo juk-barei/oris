@@ -1,9 +1,6 @@
 import type { SimulationResult } from '@/lib/simulation/types';
-import {
-  formatCompactCurrency,
-  formatCompactNumber,
-} from '@/lib/simulation/format';
-import { en } from '@/i18n';
+import { formatCompactCurrency, formatCompactNumber } from '@/lib/format';
+import { useLanguage } from '@/i18n';
 import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
 import {
@@ -21,8 +18,9 @@ export interface SamplePathChartProps {
 }
 
 export function SamplePathChart({ result }: SamplePathChartProps) {
+  const { dict, language } = useLanguage();
   const { rounds, p10, p50, p90 } = result.percentiles;
-  const text = en.simulationSummary;
+  const text = dict.simulationSummary;
   const theoreticalPath = result.theoreticalPath;
   const lastRound = rounds[rounds.length - 1] ?? 1;
 
@@ -90,9 +88,9 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
           yTicks={yTicks}
           xForTick={x}
           yForTick={y}
-          formatX={formatCompactNumber}
-          formatY={formatCompactCurrency}
-          xLabel="rounds"
+          formatX={(tick) => formatCompactNumber(tick, language)}
+          formatY={(tick) => formatCompactCurrency(tick, language)}
+          xLabel={text.axisRounds}
         />
 
         <path d={bandPath} fill={CHART_COLORS.band} />

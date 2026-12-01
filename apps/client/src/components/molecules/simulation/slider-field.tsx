@@ -1,9 +1,7 @@
-import {
-  Label,
-  NumericInput,
-  type NumericInputMode,
-} from '@/components/atom';
+import { Label, NumericInput, type NumericInputMode } from '@/components/atom';
 import { FIELD_LABEL_CLASS } from '@/lib/utils';
+import { interpolate, useLanguage } from '@/i18n';
+import { formatCount } from '@/lib/format';
 
 export interface SliderFieldProps {
   id: string;
@@ -38,6 +36,7 @@ export function SliderField({
   formatValue = (next) => String(next),
   onChange,
 }: SliderFieldProps) {
+  const { dict } = useLanguage();
   const valid = Number.isFinite(value);
   const sliderValue = valid ? Math.min(max, Math.max(min, value)) : min;
   const description = describedBy(id, error, hint);
@@ -65,7 +64,7 @@ export function SliderField({
         max={max}
         step={step}
         value={sliderValue}
-        aria-label={`${label} slider`}
+        aria-label={interpolate(dict.simulation.sliderAria, { label })}
         aria-invalid={Boolean(error)}
         aria-describedby={description}
         aria-valuetext={formatValue(sliderValue)}
@@ -111,12 +110,13 @@ export function DiscreteSliderField({
   error,
   onChange,
 }: DiscreteSliderFieldProps) {
+  const { dict, language } = useLanguage();
   const listId = `${id}-options`;
   const valid = Number.isFinite(value);
   const selectedIndex = options.indexOf(value);
   const sliderIndex = selectedIndex >= 0 ? selectedIndex : 0;
   const description = describedBy(id, error, hint);
-  const format = (next: number) => next.toLocaleString('en-US');
+  const format = (next: number) => formatCount(next, language);
 
   return (
     <div data-slot="discrete-slider-field">
@@ -147,7 +147,7 @@ export function DiscreteSliderField({
         max={Math.max(0, options.length - 1)}
         step={1}
         value={sliderIndex}
-        aria-label={`${label} slider`}
+        aria-label={interpolate(dict.simulation.sliderAria, { label })}
         aria-describedby={description}
         aria-valuetext={format(options[sliderIndex])}
         onChange={(event) => {

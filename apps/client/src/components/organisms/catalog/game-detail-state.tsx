@@ -8,6 +8,7 @@ import {
   SiteFooter,
   SiteHeader,
 } from '@/components/molecules/common';
+import { interpolate, useLanguage } from '@/i18n';
 
 function GamePageShell({ children }: { children: ReactNode }) {
   return (
@@ -24,6 +25,8 @@ function GamePageShell({ children }: { children: ReactNode }) {
 }
 
 function GameStateActions({ onRetry }: { onRetry?: () => void }) {
+  const { dict } = useLanguage();
+
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       {onRetry && (
@@ -33,7 +36,7 @@ function GameStateActions({ onRetry }: { onRetry?: () => void }) {
           onClick={onRetry}
           className="text-xs font-semibold"
         >
-          Try again
+          {dict.gameStates.tryAgain}
         </Button>
       )}
       <Link
@@ -44,7 +47,7 @@ function GameStateActions({ onRetry }: { onRetry?: () => void }) {
           className: 'text-xs font-semibold',
         })}
       >
-        Back to catalog
+        {dict.gameStates.backToCatalog}
       </Link>
     </div>
   );
@@ -78,35 +81,32 @@ function GameStatePanel({
 }
 
 export function GameDetailLoading() {
+  const { dict } = useLanguage();
+
   return (
     <GamePageShell>
       <LoadingState
         className="w-full max-w-md px-6"
         headingLevel={1}
-        title="Loading game analysis"
-        description="Fetching the reference figures and rule set for this game."
+        title={dict.gameStates.loadingTitle}
+        description={dict.gameStates.loadingDescription}
       />
     </GamePageShell>
   );
 }
 
 export interface GameDetailUnavailableProps {
-  message?: string;
   onRetry?: () => void;
 }
 
-export function GameDetailUnavailable({
-  message,
-  onRetry,
-}: GameDetailUnavailableProps) {
+export function GameDetailUnavailable({ onRetry }: GameDetailUnavailableProps) {
+  const { dict } = useLanguage();
+
   return (
     <GameStatePanel
       icon={<WifiOff aria-hidden="true" className="h-5 w-5" />}
-      title="Game analysis unavailable"
-      description={
-        message ??
-        'No analysis is available for this game yet. It may still be processing, or the data service may be temporarily unavailable.'
-      }
+      title={dict.gameStates.unavailableTitle}
+      description={dict.gameStates.unavailableDescription}
       onRetry={onRetry}
     />
   );
@@ -117,11 +117,13 @@ export interface GameDetailInvalidProps {
 }
 
 export function GameDetailInvalid({ onRetry }: GameDetailInvalidProps) {
+  const { dict } = useLanguage();
+
   return (
     <GameStatePanel
       icon={<TriangleAlert aria-hidden="true" className="h-5 w-5" />}
-      title="Game analysis data is invalid"
-      description="The analysis returned for this game is incomplete or malformed, so the page stopped before showing unreliable figures. Retry, or return to the catalog."
+      title={dict.gameStates.invalidTitle}
+      description={dict.gameStates.invalidDescription}
       onRetry={onRetry}
     />
   );
@@ -132,21 +134,25 @@ export interface GameDetailNotFoundProps {
 }
 
 export function GameDetailNotFound({ slug }: GameDetailNotFoundProps) {
+  const { dict } = useLanguage();
+
   return (
     <GameStatePanel
       icon={<Search aria-hidden="true" className="h-5 w-5" />}
-      title="Game not found"
-      description={`No catalog entry exists for “${slug}”. It may have been renamed or removed from the mock data set.`}
+      title={dict.gameStates.notFoundTitle}
+      description={interpolate(dict.gameStates.notFoundDescription, { slug })}
     />
   );
 }
 
 export function GameDetailError({ reset }: ErrorComponentProps) {
+  const { dict } = useLanguage();
+
   return (
     <GameStatePanel
       icon={<TriangleAlert aria-hidden="true" className="h-5 w-5" />}
-      title="This game page could not be displayed"
-      description="An unexpected error stopped this page from rendering. Retry, or return to the catalog."
+      title={dict.gameStates.errorTitle}
+      description={dict.gameStates.errorDescription}
       onRetry={reset}
     />
   );

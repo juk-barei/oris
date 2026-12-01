@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { interpolate, plural, useLanguage } from '@/i18n';
+import { formatCount } from '@/lib/format';
 import { Search } from 'lucide-react';
 import { SECTION_LABEL_CLASS, FIELD_LABEL_CLASS } from '@/lib/utils';
 import { Badge, Button } from '@/components/atom';
@@ -24,6 +26,7 @@ import {
 } from '@/lib/games';
 
 export function CatalogPage() {
+  const { dict, language } = useLanguage();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('All');
   const [volatility, setVolatility] = useState<VolatilityFilter>('All');
@@ -33,8 +36,30 @@ export function CatalogPage() {
     [query, category, volatility],
   );
 
-  const categoryOptions = useMemo(() => getCategoryOptions(games), []);
-  const volatilityOptions = useMemo(() => getVolatilityOptions(), []);
+  const categoryLabels = {
+    Table: dict.category.table,
+    Slot: dict.category.slots,
+    'Video poker': dict.category.videoPoker,
+  };
+  const volatilityLabels = {
+    Low: dict.volatility.low,
+    Medium: dict.volatility.medium,
+    High: dict.volatility.high,
+  };
+  const categoryOptions = getCategoryOptions(games).map((option) => ({
+    ...option,
+    label:
+      option.value === 'All'
+        ? dict.catalog.allGames
+        : categoryLabels[option.value],
+  }));
+  const volatilityOptions = getVolatilityOptions().map((option) => ({
+    ...option,
+    label:
+      option.value === 'All'
+        ? dict.catalog.allVolatilities
+        : volatilityLabels[option.value],
+  }));
   const hasActiveFilters =
     query.trim().length > 0 || category !== 'All' || volatility !== 'All';
 
@@ -52,25 +77,27 @@ export function CatalogPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
-              Game catalog
+              {dict.catalog.title}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-              Search the tracked titles and narrow the grid by category or
-              volatility. Every card opens a deep dive with the underlying
-              figures and rule set.
+              {dict.catalog.description}
             </p>
           </div>
           <Badge variant="outline" className="font-semibold">
-            {games.length} tracked games
+            {interpolate(plural(games.length, dict.catalog.trackedGames), {
+              count: formatCount(games.length, language),
+            })}
           </Badge>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
           <aside
-            aria-label="Catalog filters"
+            aria-label={dict.catalog.configuration}
             className="h-fit rounded-sm border border-line bg-surface p-4 lg:sticky lg:top-20"
           >
-            <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
+            <h2 className={SECTION_LABEL_CLASS}>
+              {dict.catalog.configuration}
+            </h2>
 
             <div className="mt-4 space-y-5">
               <div>
@@ -78,20 +105,20 @@ export function CatalogPage() {
                   htmlFor="catalog-search"
                   className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}
                 >
-                  Search
+                  {dict.catalog.search}
                 </label>
                 <SearchBarWithClear
                   id="catalog-search"
                   value={query}
                   onChange={setQuery}
-                  placeholder="Search games..."
+                  placeholder={dict.catalog.searchPlaceholder}
                   wrapperClassName="max-w-none"
                 />
               </div>
 
               <div>
                 <span className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}>
-                  Category
+                  {dict.catalog.category}
                 </span>
                 <FilterPillGroup
                   options={categoryOptions}
@@ -104,7 +131,7 @@ export function CatalogPage() {
               </div>
 
               <FilterSelectField
-                label="Volatility"
+                label={dict.catalog.volatility}
                 value={volatility}
                 onChange={(value) => setVolatility(value as VolatilityFilter)}
                 options={volatilityOptions}
@@ -118,12 +145,12 @@ export function CatalogPage() {
                 totalCount={games.length}
                 hasActiveFilters={hasActiveFilters}
                 onClearAll={clearAll}
-                entityName="games"
+                entityName={dict.catalog.entityName}
               />
             </div>
           </aside>
 
-          <section aria-label="Game results">
+          <section aria-label={dict.catalog.results}>
             {filteredGames.length > 0 ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 {filteredGames.map((game) => (
@@ -134,8 +161,8 @@ export function CatalogPage() {
               <EmptyState
                 role="status"
                 icon={<Search aria-hidden="true" className="h-5 w-5" />}
-                title="No games match those filters"
-                description="Try a different game name, category, or volatility band. Every game in the catalog is still available once the filters are cleared."
+                title={dict.catalog.emptyTitle}
+                description={dict.catalog.emptyDescription}
                 action={
                   <Button
                     type="button"
@@ -144,7 +171,7 @@ export function CatalogPage() {
                     onClick={clearAll}
                     className="text-xs font-semibold"
                   >
-                    Clear search and filters
+                    {dict.catalog.clearFilters}
                   </Button>
                 }
               />

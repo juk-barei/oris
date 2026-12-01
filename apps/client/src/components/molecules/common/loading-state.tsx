@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from 'cn';
+import { useLanguage } from '@/i18n';
 
 export interface LoadingStateProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -11,12 +12,14 @@ export interface LoadingStateProps extends Omit<
 }
 
 export function LoadingState({
-  title = 'Loading…',
+  title,
   description,
   headingLevel = 2,
   className,
   ...props
 }: LoadingStateProps) {
+  const { dict } = useLanguage();
+  const resolvedTitle = title ?? dict.common.loading;
   const Heading = `h${headingLevel}` as 'h1' | 'h2' | 'h3';
 
   return (
@@ -37,7 +40,7 @@ export function LoadingState({
           headingLevel === 1 ? 'text-lg' : 'text-base',
         )}
       >
-        {title}
+        {resolvedTitle}
       </Heading>
       {description && (
         <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-ink-muted">

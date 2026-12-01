@@ -10,7 +10,7 @@ import { ConvergenceChart } from '@/components/molecules/simulation/convergence-
 import { en } from '@/i18n';
 import { blackjackVariants } from '@/lib/simulation/blackjack';
 import { runSimulation } from '@/lib/simulation/engine';
-import { formatSignedFractionPercent } from '@/lib/simulation/format';
+import { formatSignedFractionPercent } from '@/lib/format';
 
 afterEach(cleanup);
 
