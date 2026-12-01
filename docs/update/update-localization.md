@@ -24,17 +24,18 @@ pedagogical explanations.
   and compact chart labels are localized; numeric and monetary values keep the
   monospace data style.
 - Khmer typography uses the existing Hanuman face and Khmer-scoped line-height
-  rules. Text controls use minimum heights instead of fixed heights so Khmer
-  diacritics and stacked vowels are not clipped.
+  rules. Khmer-scoped CSS gives text controls automatic heights and minimum
+  heights so diacritics and stacked vowels are not clipped without changing the
+  English control sizing.
 - Catalog game names, descriptions, categories, volatility tiers, rule-set
-  text, and source citations remain catalog data in this change. UI labels and
-  taxonomy display names are localized.
+  text, and source citations remain catalog data in this change. UI labels are
+  localized; taxonomy values stay in the catalog data.
 
 ## Verification
 
 - Route-level localization tests cover the header switcher, persistence,
-  document language, form copy, simulation results, chart copy, and localized
-  currency output.
+  document language, form copy, simulation results, chart copy, pedagogical
+  copy, localized currency/percentage output, and monospace data styling.
 - `npm run lint`, `npm run typecheck`, and `npm run test` pass.
 - Desktop and mobile Khmer layouts were inspected with a completed simulation;
   the header switcher, long form labels, chart axes, and tables fit without

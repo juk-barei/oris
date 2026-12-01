@@ -84,6 +84,9 @@ describe('application language', () => {
         formatFractionPercent(result.summary.ruinProbability, 1, 'km'),
       ).length,
     ).toBeGreaterThan(0);
+    expect(formatCurrency(1_000, 0, 'km')).not.toBe(
+      formatCurrency(1_000, 0, 'en'),
+    );
     const median = formatCurrency(result.summary.medianFinal, 0, 'km');
     expect(
       screen
