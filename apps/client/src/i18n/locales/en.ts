@@ -36,19 +36,7 @@ export const en = {
   },
   header: {
     primaryNav: 'Primary',
-    landingSections: 'Landing sections',
     games: 'Games',
-  },
-  category: {
-    table: 'Table',
-    slots: 'Slots',
-    videoPoker: 'Video Poker',
-  },
-  volatility: {
-    low: 'Low',
-    medium: 'Medium',
-    high: 'High',
-    label: '{level} volatility',
   },
   metrics: {
     rtp: 'RTP',

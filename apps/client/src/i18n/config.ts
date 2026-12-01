@@ -28,18 +28,7 @@ export function isSupportedLanguage(
 export function getTranslation(
   lang: SupportedLanguage = DEFAULT_LANGUAGE,
 ): TranslationSchema {
-  return translations[lang] ?? translations.en;
-}
-
-/**
- * Returns a translated string via a type-safe selector function.
- * Example: t('en', (d) => d.common.save) -> "Save"
- */
-export function t(
-  lang: SupportedLanguage,
-  selector: (dict: TranslationSchema) => string,
-): string {
-  return selector(getTranslation(lang));
+  return translations[lang];
 }
 
 /**

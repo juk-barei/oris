@@ -1,9 +1,9 @@
 import { LOCALE_TAGS, type SupportedLanguage } from '@/i18n';
 
-export function formatNumber(
+function formatNumber(
   value: number,
-  language: SupportedLanguage = 'en',
-  digits?: number,
+  digits: number | undefined,
+  language: SupportedLanguage,
 ): string {
   return new Intl.NumberFormat(LOCALE_TAGS[language], {
     minimumFractionDigits: digits,
@@ -115,5 +115,5 @@ export function formatDurationSeconds(
   milliseconds: number,
   language: SupportedLanguage = 'en',
 ): string {
-  return `${formatNumber(milliseconds / 1000, language, 1)}s`;
+  return `${formatNumber(milliseconds / 1000, 1, language)}s`;
 }

@@ -2,7 +2,7 @@ import { cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { en, km } from '@/i18n';
-import { formatCurrency } from '@/lib/format';
+import { formatCurrency, formatFractionPercent } from '@/lib/format';
 import { getGameBySlug } from '@/lib/games';
 import { DEFAULT_SIMULATION_VALUES } from '@/lib/simulation/defaults';
 import { runSimulation } from '@/lib/simulation/engine';
@@ -70,6 +70,28 @@ describe('application language', () => {
     expect(
       screen.getByRole('heading', { name: km.simulation.configuration }),
     ).toBeTruthy();
+    expect(screen.getByRole('link', { name: km.header.games })).toBeTruthy();
+    expect(screen.getByText(km.simulationSummary.title)).toBeTruthy();
+    expect(screen.getByText(km.simulationSummary.chartTitle)).toBeTruthy();
+    expect(
+      screen.getByText(km.simulationSummary.pedagogicalTitle),
+    ).toBeTruthy();
+
+    const result = simulation.result;
+    if (!result) throw new Error('Simulation result fixture is missing.');
+    expect(
+      screen.getAllByText(
+        formatFractionPercent(result.summary.ruinProbability, 1, 'km'),
+      ).length,
+    ).toBeGreaterThan(0);
+    const median = formatCurrency(result.summary.medianFinal, 0, 'km');
+    expect(
+      screen
+        .getAllByText(median)
+        .some((element) =>
+          element.closest('dd')?.className.includes('font-mono'),
+        ),
+    ).toBe(true);
 
     const bankroll = screen.getByLabelText(
       km.simulation.startingBankroll,
@@ -85,6 +107,12 @@ describe('application language', () => {
     expect(localStorage.getItem(LANGUAGE_KEY)).toBe('en');
     expect(
       screen.getByRole('heading', { name: en.simulation.configuration }),
+    ).toBeTruthy();
+    expect(screen.getByRole('link', { name: en.header.games })).toBeTruthy();
+    expect(screen.getByText(en.simulationSummary.title)).toBeTruthy();
+    expect(screen.getByText(en.simulationSummary.chartTitle)).toBeTruthy();
+    expect(
+      screen.getByText(en.simulationSummary.pedagogicalTitle),
     ).toBeTruthy();
     expect(
       (

@@ -51,14 +51,27 @@ html[lang='km'] body {
   line-height: 1.65;
 }
 
-html[lang='km'] [data-slot='button'] {
+html[lang='km'] [data-slot='button']:not([class*='size-']) {
+  height: auto;
+  min-height: 2rem;
   white-space: normal;
   line-height: 1.5;
 }
 
 html[lang='km'] [data-slot='filter-pill'],
-html[lang='km'] [data-slot='badge'],
 html[lang='km'] [data-slot='filter-select'],
 html[lang='km'] [data-slot='input'] {
+  height: auto;
+  min-height: 2rem;
+  line-height: 1.6;
+}
+
+html[lang='km'] [data-slot='badge'] {
+  height: auto;
+  min-height: 1.5rem;
+  line-height: 1.6;
+}
+
+html[lang='km'] [data-slot='label'] {
   line-height: 1.6;
 }

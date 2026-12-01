@@ -1,6 +1,5 @@
 import { Badge } from '@/components/atom';
 import type { GameVolatility } from '@/lib/games';
-import { interpolate, useLanguage } from '@/i18n';
 
 export interface VolatilityBadgeProps {
   volatility: GameVolatility;
@@ -17,17 +16,10 @@ export function VolatilityBadge({
   showLabel = true,
   className,
 }: VolatilityBadgeProps) {
-  const { dict } = useLanguage();
-  const level =
-    volatility === 'Low'
-      ? dict.volatility.low
-      : volatility === 'Medium'
-        ? dict.volatility.medium
-        : dict.volatility.high;
-
   return (
     <Badge variant="outline" className={className}>
-      {showLabel ? interpolate(dict.volatility.label, { level }) : level}
+      {volatility}
+      {showLabel ? ' volatility' : null}
     </Badge>
   );
 }

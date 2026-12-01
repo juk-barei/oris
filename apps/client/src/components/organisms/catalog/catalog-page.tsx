@@ -36,30 +36,16 @@ export function CatalogPage() {
     [query, category, volatility],
   );
 
-  const categoryLabels = {
-    Table: dict.category.table,
-    Slot: dict.category.slots,
-    'Video poker': dict.category.videoPoker,
-  };
-  const volatilityLabels = {
-    Low: dict.volatility.low,
-    Medium: dict.volatility.medium,
-    High: dict.volatility.high,
-  };
-  const categoryOptions = getCategoryOptions(games).map((option) => ({
-    ...option,
-    label:
-      option.value === 'All'
-        ? dict.catalog.allGames
-        : categoryLabels[option.value],
-  }));
-  const volatilityOptions = getVolatilityOptions().map((option) => ({
-    ...option,
-    label:
-      option.value === 'All'
-        ? dict.catalog.allVolatilities
-        : volatilityLabels[option.value],
-  }));
+  const categoryOptions = getCategoryOptions(games).map((option) =>
+    option.value === 'All'
+      ? { ...option, label: dict.catalog.allGames }
+      : option,
+  );
+  const volatilityOptions = getVolatilityOptions().map((option) =>
+    option.value === 'All'
+      ? { ...option, label: dict.catalog.allVolatilities }
+      : option,
+  );
   const hasActiveFilters =
     query.trim().length > 0 || category !== 'All' || volatility !== 'All';
 

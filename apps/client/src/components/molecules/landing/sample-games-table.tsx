@@ -84,13 +84,7 @@ export function SampleGamesTable({ games, className }: SampleGamesTableProps) {
                     {game.name}
                   </Link>
                 </th>
-                <td className="px-4 py-3 text-ink-muted">
-                  {game.category === 'Table'
-                    ? dict.category.table
-                    : game.category === 'Slot'
-                      ? dict.category.slots
-                      : dict.category.videoPoker}
-                </td>
+                <td className="px-4 py-3 text-ink-muted">{game.category}</td>
                 <td className="px-4 py-3 text-right font-mono tabular-nums text-ink">
                   {formatPercentValue(game.rtpPercent, 2, language)}
                 </td>

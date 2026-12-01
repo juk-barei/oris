@@ -53,7 +53,7 @@ function stubChartRect(chart: SVGSVGElement) {
 
 function pointerMoveToRound(chart: SVGSVGElement, roundIndex: number) {
   stubChartRect(chart);
-  const plotLeft = 64;
+  const plotLeft = 80;
   const plotRight = 700;
   const ratio = roundIndex / (result.convergence.length - 1);
   const clientX = plotLeft + ratio * (plotRight - plotLeft);

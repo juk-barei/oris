@@ -7,7 +7,7 @@ import { formatCount } from '@/lib/format';
 export type FilterPillActiveVariant = 'dark' | 'action';
 
 const filterPillVariants = cva(
-  'inline-flex items-center justify-center gap-1.5 rounded-sm border text-xs font-medium leading-normal cursor-pointer select-none transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-1.5 rounded-sm border text-xs font-medium cursor-pointer select-none transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       activeVariant: {
@@ -20,9 +20,9 @@ const filterPillVariants = cva(
           'bg-surface text-ink-muted border-line-strong hover:bg-subtle hover:text-ink',
       },
       size: {
-        sm: 'min-h-6 px-2.5 text-[11px]',
-        default: 'min-h-7 px-3 text-xs',
-        lg: 'min-h-8 px-4 text-sm',
+        sm: 'h-6 px-2.5 text-[11px]',
+        default: 'h-7 px-3 text-xs',
+        lg: 'h-8 px-4 text-sm',
       },
     },
     compoundVariants: [

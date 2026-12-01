@@ -38,19 +38,7 @@ export const km: TranslationSchema = {
   },
   header: {
     primaryNav: 'មេម៉ឺនុយ',
-    landingSections: 'ផ្នែកទំព័រដើម',
     games: 'ហ្គេម',
-  },
-  category: {
-    table: 'តុ',
-    slots: 'ស្លុត',
-    videoPoker: 'វីដេអូបៀ',
-  },
-  volatility: {
-    low: 'ទាប',
-    medium: 'មធ្យម',
-    high: 'ខ្ពស់',
-    label: 'កម្រិតប្រែប្រួល {level}',
   },
   metrics: {
     rtp: 'RTP',

@@ -8,7 +8,6 @@ export {
   isSupportedLanguage,
   km,
   plural,
-  t,
   translations,
   type SupportedLanguage,
   type TranslationSchema,

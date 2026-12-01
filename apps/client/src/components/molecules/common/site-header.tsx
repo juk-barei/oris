@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { cn } from 'cn';
-import { Badge, buttonVariants } from '@/components/atom';
+import { Badge, FilterSelect, buttonVariants } from '@/components/atom';
 import { useLanguage, type SupportedLanguage } from '@/i18n';
 
 export interface SiteHeaderProps {
@@ -16,15 +16,16 @@ function LanguageSwitcher() {
   const { language, dict, setLanguage } = useLanguage();
 
   return (
-    <select
+    <FilterSelect
       aria-label={dict.language.label}
       value={language}
-      onChange={(event) => setLanguage(event.target.value as SupportedLanguage)}
-      className="rounded-sm border border-line-strong bg-surface px-2 py-1 text-xs font-medium text-ink outline-none focus:border-action"
-    >
-      <option value="en">{dict.language.english}</option>
-      <option value="km">{dict.language.khmer}</option>
-    </select>
+      onChange={(value) => setLanguage(value as SupportedLanguage)}
+      options={[
+        { value: 'en', label: dict.language.english },
+        { value: 'km', label: dict.language.khmer },
+      ]}
+      wrapperClassName="shrink-0"
+    />
   );
 }
 

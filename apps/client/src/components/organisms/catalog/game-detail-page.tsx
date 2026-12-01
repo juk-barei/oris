@@ -26,12 +26,6 @@ export function GameDetailPage({
   onSimulationConfigChange,
 }: GameDetailPageProps) {
   const { dict, language } = useLanguage();
-  const category =
-    game.category === 'Table'
-      ? dict.category.table
-      : game.category === 'Slot'
-        ? dict.category.slots
-        : dict.category.videoPoker;
   const metrics = [
     {
       label: dict.metrics.rtp,
@@ -65,7 +59,7 @@ export function GameDetailPage({
         </Link>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <Badge className="font-semibold">{category}</Badge>
+          <Badge className="font-semibold">{game.category}</Badge>
           <VolatilityBadge volatility={game.volatility} />
           <Badge variant="dashed">{dict.gameDetail.mockData}</Badge>
         </div>
