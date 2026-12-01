@@ -1,5 +1,6 @@
 import type { SimulationResult } from '@/lib/simulation/types';
-import { formatCompactNumber } from '@/lib/simulation/format';
+import { formatCompactNumber, formatFractionPercent } from '@/lib/format';
+import { useLanguage } from '@/i18n';
 import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
 import {
@@ -42,13 +43,15 @@ export function RuinCurveChart({
   variantLabel,
   comparisons,
 }: RuinCurveChartProps) {
+  const { dict, language } = useLanguage();
+  const text = dict.ruinCurveChart;
   const hasComparisons = Boolean(comparisons && comparisons.length > 0);
   const series: SurvivalSeries[] = [
     {
       result,
       label: hasComparisons
-        ? (variantLabel ?? 'Selected variant')
-        : 'Players not ruined',
+        ? (variantLabel ?? text.selectedVariant)
+        : text.playersNotRuined,
       color: getVariantColor(0),
     },
     ...(comparisons ?? []).map((comparison, index) => ({
@@ -82,30 +85,30 @@ export function RuinCurveChart({
 
   const legend = [
     ...series.map((entry) => ({ label: entry.label, color: entry.color })),
-    { label: 'Bankroll half-life', color: CHART_COLORS.gray },
+    { label: text.bankrollHalfLife, color: CHART_COLORS.gray },
   ];
 
   return (
     <ChartFrame
-      title="Survival curve"
-      description="Share of simulated players who still have at least their next wager available."
+      title={text.title}
+      description={text.description}
       legend={legend}
     >
       <svg
         role="img"
-        aria-label="Share of players surviving over time"
+        aria-label={text.ariaLabel}
         viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
         className="h-auto w-full"
       >
-        <title>Share of players surviving over time</title>
+        <title>{text.ariaLabel}</title>
         <ChartAxes
           xTicks={xTicks}
           yTicks={yTicks}
           xForTick={x}
           yForTick={y}
-          formatX={formatCompactNumber}
-          formatY={(tick) => `${Math.round(tick * 100)}%`}
-          xLabel="rounds"
+          formatX={(tick) => formatCompactNumber(tick, language)}
+          formatY={(tick) => formatFractionPercent(tick, 0, language)}
+          xLabel={text.axisRounds}
         />
 
         {series.map((entry, index) => {

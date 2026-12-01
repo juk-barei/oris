@@ -133,7 +133,6 @@ describe('multi-variant color visualization', () => {
           { result: secondResult, label: secondVariant.label },
           { result: thirdResult, label: thirdVariant.label },
         ]}
-        error={null}
         variantLabel={primaryVariant.label}
         strategyLabel="Flat Betting"
         stale={false}

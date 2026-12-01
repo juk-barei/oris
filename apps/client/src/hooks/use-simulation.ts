@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { useLanguage } from '@/i18n';
 import { runSimulationComparison } from '@/lib/simulation/comparison';
 import type {
   SimulationRequest,
@@ -29,6 +30,7 @@ const initialState: SimulationState = {
 };
 
 export function useSimulation() {
+  const { dict } = useLanguage();
   const [state, setState] = useState<SimulationState>(initialState);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -219,10 +221,10 @@ export function useSimulation() {
   );
 
   useEffect(() => {
-    if (state.status === 'error' && state.error) {
-      toast.error(state.error);
+    if (state.status === 'error') {
+      toast.error(dict.simulation.failedToast);
     }
-  }, [state.status, state.error]);
+  }, [dict.simulation.failedToast, state.status]);
 
   return { ...state, run, cancel };
 }

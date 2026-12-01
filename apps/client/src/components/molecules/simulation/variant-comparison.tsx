@@ -1,9 +1,9 @@
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
 import {
   formatCurrency,
   formatFractionPercent,
   formatSignedCurrency,
-} from '@/lib/simulation/format';
+} from '@/lib/format';
 import type { SimulationResult } from '@/lib/simulation/types';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
 
@@ -18,11 +18,13 @@ export interface VariantComparisonProps {
 }
 
 export function VariantComparison({ entries }: VariantComparisonProps) {
+  const { dict, language } = useLanguage();
+
   if (entries.length < 2) {
     return null;
   }
 
-  const text = en.variantComparison;
+  const text = dict.variantComparison;
 
   return (
     <section
@@ -76,22 +78,35 @@ export function VariantComparison({ entries }: VariantComparisonProps) {
                     </span>
                   </th>
                   <td className="px-2 py-2 text-right font-mono">
-                    {formatFractionPercent(entry.result.theoretical.rtpFraction)}
+                    {formatFractionPercent(
+                      entry.result.theoretical.rtpFraction,
+                      2,
+                      language,
+                    )}
                   </td>
                   <td className="px-2 py-2 text-right font-mono">
-                    {formatFractionPercent(houseEdge)}
+                    {formatFractionPercent(houseEdge, 2, language)}
                   </td>
                   <td className="px-2 py-2 text-right font-mono">
                     {formatFractionPercent(
                       entry.result.summary.ruinProbability,
                       1,
+                      language,
                     )}
                   </td>
                   <td className="px-2 py-2 text-right font-mono">
-                    {formatCurrency(entry.result.summary.medianFinal)}
+                    {formatCurrency(
+                      entry.result.summary.medianFinal,
+                      0,
+                      language,
+                    )}
                   </td>
                   <td className="px-2 py-2 text-right font-mono">
-                    {formatSignedCurrency(entry.result.summary.meanNetProfit)}
+                    {formatSignedCurrency(
+                      entry.result.summary.meanNetProfit,
+                      0,
+                      language,
+                    )}
                   </td>
                 </tr>
               );

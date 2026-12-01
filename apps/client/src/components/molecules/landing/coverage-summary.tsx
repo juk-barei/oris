@@ -1,6 +1,11 @@
 import { cn } from '@/lib/utils';
 import { Stat } from '@/components/atom';
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
+import {
+  formatCompactNumber,
+  formatCount,
+  formatPercentValue,
+} from '@/lib/format';
 
 export interface CoverageMetricItem {
   label: string;
@@ -19,26 +24,27 @@ export function CoverageSummary({
   gamesCount,
   className,
 }: CoverageSummaryProps) {
+  const { dict, language } = useLanguage();
   const defaultMetrics: CoverageMetricItem[] = [
     {
-      label: en.landingMetrics.gamesTracked,
-      value: String(gamesCount ?? 15),
-      note: en.landingMetrics.gamesTrackedNote,
+      label: dict.landingMetrics.gamesTracked,
+      value: formatCount(gamesCount ?? 15, language),
+      note: dict.landingMetrics.gamesTrackedNote,
     },
     {
-      label: en.landingMetrics.roundsAnalyzed,
-      value: '12.4M',
-      note: en.landingMetrics.roundsAnalyzedNote,
+      label: dict.landingMetrics.roundsAnalyzed,
+      value: formatCompactNumber(12_400_000, language),
+      note: dict.landingMetrics.roundsAnalyzedNote,
     },
     {
-      label: en.landingMetrics.medianRtp,
-      value: '97.8%',
-      note: en.landingMetrics.medianRtpNote,
+      label: dict.landingMetrics.medianRtp,
+      value: formatPercentValue(97.8, 1, language),
+      note: dict.landingMetrics.medianRtpNote,
     },
     {
-      label: en.landingMetrics.dataSources,
-      value: '6',
-      note: en.landingMetrics.dataSourcesNote,
+      label: dict.landingMetrics.dataSources,
+      value: formatCount(6, language),
+      note: dict.landingMetrics.dataSourcesNote,
     },
   ];
 
@@ -46,7 +52,7 @@ export function CoverageSummary({
 
   return (
     <section
-      aria-label={en.landingMetrics.sectionLabel}
+      aria-label={dict.landingMetrics.sectionLabel}
       className={cn('border-y border-line bg-subtle', className)}
     >
       <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-line px-0 md:grid-cols-4">

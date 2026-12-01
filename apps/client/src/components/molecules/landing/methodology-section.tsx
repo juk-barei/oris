@@ -1,4 +1,4 @@
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 export interface MethodologyCardItem {
@@ -11,25 +11,27 @@ export interface MethodologySectionProps {
   className?: string;
 }
 
-const defaultItems: readonly MethodologyCardItem[] = [
-  {
-    title: en.landingMethodology.oneVocabularyTitle,
-    body: en.landingMethodology.oneVocabularyBody,
-  },
-  {
-    title: en.landingMethodology.sampleSizeTitle,
-    body: en.landingMethodology.sampleSizeBody,
-  },
-  {
-    title: en.landingMethodology.reproducibleTitle,
-    body: en.landingMethodology.reproducibleBody,
-  },
-];
-
 export function MethodologySection({
-  items = defaultItems,
+  items,
   className,
 }: MethodologySectionProps) {
+  const { dict } = useLanguage();
+  const defaultItems: readonly MethodologyCardItem[] = [
+    {
+      title: dict.landingMethodology.oneVocabularyTitle,
+      body: dict.landingMethodology.oneVocabularyBody,
+    },
+    {
+      title: dict.landingMethodology.sampleSizeTitle,
+      body: dict.landingMethodology.sampleSizeBody,
+    },
+    {
+      title: dict.landingMethodology.reproducibleTitle,
+      body: dict.landingMethodology.reproducibleBody,
+    },
+  ];
+  const resolvedItems = items ?? defaultItems;
+
   return (
     <section
       id="methodology"
@@ -41,14 +43,14 @@ export function MethodologySection({
           id="methodology-heading"
           className="text-2xl font-bold tracking-tight"
         >
-          {en.landingMethodology.title}
+          {dict.landingMethodology.title}
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-ink-muted">
-          {en.landingMethodology.description}
+          {dict.landingMethodology.description}
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {items.map((item) => (
+          {resolvedItems.map((item) => (
             <article
               key={item.title}
               className="rounded-sm border border-line-strong bg-surface p-5"

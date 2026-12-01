@@ -10,7 +10,7 @@ import { ConvergenceChart } from '@/components/molecules/simulation/convergence-
 import { en } from '@/i18n';
 import { blackjackVariants } from '@/lib/simulation/blackjack';
 import { runSimulation } from '@/lib/simulation/engine';
-import { formatSignedFractionPercent } from '@/lib/simulation/format';
+import { formatSignedFractionPercent } from '@/lib/format';
 
 afterEach(cleanup);
 
@@ -53,7 +53,7 @@ function stubChartRect(chart: SVGSVGElement) {
 
 function pointerMoveToRound(chart: SVGSVGElement, roundIndex: number) {
   stubChartRect(chart);
-  const plotLeft = 64;
+  const plotLeft = 80;
   const plotRight = 700;
   const ratio = roundIndex / (result.convergence.length - 1);
   const clientX = plotLeft + ratio * (plotRight - plotLeft);

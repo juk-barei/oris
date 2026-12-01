@@ -4,10 +4,12 @@ import { Badge, Stat, buttonVariants } from '@/components/atom';
 import { SiteFooter, SiteHeader } from '@/components/molecules/common';
 import { VolatilityBadge } from '@/components/molecules/game';
 import { GameSimulator } from '@/components/organisms/simulation';
-import { formatCount, formatPercentValue, type Game } from '@/lib/games';
+import { formatCount, formatPercentValue } from '@/lib/format';
+import type { Game } from '@/lib/games';
 import type { SimulationSearch } from '@/lib/simulation/search';
 import type { SimulationParams } from '@/lib/simulation/types';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
+import { useLanguage } from '@/i18n';
 
 export interface GameDetailPageProps {
   game: Game;
@@ -23,14 +25,24 @@ export function GameDetailPage({
   simulationSearch,
   onSimulationConfigChange,
 }: GameDetailPageProps) {
+  const { dict, language } = useLanguage();
   const metrics = [
-    { label: 'RTP', value: formatPercentValue(game.rtpPercent) },
-    { label: 'House edge', value: formatPercentValue(game.houseEdgePercent) },
     {
-      label: 'Hit frequency',
-      value: formatPercentValue(game.hitFrequencyPercent),
+      label: dict.metrics.rtp,
+      value: formatPercentValue(game.rtpPercent, 2, language),
     },
-    { label: 'Rounds analyzed', value: formatCount(game.rounds) },
+    {
+      label: dict.metrics.houseEdge,
+      value: formatPercentValue(game.houseEdgePercent, 2, language),
+    },
+    {
+      label: dict.metrics.hitFrequency,
+      value: formatPercentValue(game.hitFrequencyPercent, 2, language),
+    },
+    {
+      label: dict.metrics.roundsAnalyzed,
+      value: formatCount(game.rounds, language),
+    },
   ];
 
   return (
@@ -43,13 +55,13 @@ export function GameDetailPage({
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink"
         >
           <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
-          Back to catalog
+          {dict.gameDetail.backToCatalog}
         </Link>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <Badge className="font-semibold">{game.category}</Badge>
           <VolatilityBadge volatility={game.volatility} />
-          <Badge variant="dashed">Mock data</Badge>
+          <Badge variant="dashed">{dict.gameDetail.mockData}</Badge>
         </div>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
@@ -59,8 +71,10 @@ export function GameDetailPage({
           {game.description}
         </p>
 
-        <section aria-label="Reference figures" className="mt-8">
-          <h2 className={SECTION_LABEL_CLASS}>Reference figures</h2>
+        <section aria-label={dict.gameDetail.referenceFigures} className="mt-8">
+          <h2 className={SECTION_LABEL_CLASS}>
+            {dict.gameDetail.referenceFigures}
+          </h2>
           <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
             {metrics.map((metric) => (
               <Stat
@@ -83,11 +97,10 @@ export function GameDetailPage({
               id="mathematical-analysis-heading"
               className="text-xl font-bold tracking-tight"
             >
-              Mathematical analysis
+              {dict.gameDetail.mathematicalAnalysis}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              Explore the rules, assumptions, and probability-based results for
-              this game.
+              {dict.gameDetail.mathematicalAnalysisDescription}
             </p>
           </div>
 
@@ -101,11 +114,13 @@ export function GameDetailPage({
           ) : (
             <div className="mt-6 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
               <aside className="h-fit rounded-sm border border-line bg-surface p-5">
-                <h2 className={SECTION_LABEL_CLASS}>Configuration</h2>
+                <h2 className={SECTION_LABEL_CLASS}>
+                  {dict.gameDetail.configuration}
+                </h2>
 
                 <section className="mt-4">
                   <h2 className="text-base font-bold tracking-tight">
-                    Rule set
+                    {dict.gameDetail.ruleSet}
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                     {game.ruleSet}
@@ -114,7 +129,7 @@ export function GameDetailPage({
 
                 <section className="mt-6 border-t border-line pt-4">
                   <h2 className="text-base font-bold tracking-tight">
-                    Sources
+                    {dict.gameDetail.sources}
                   </h2>
                   <ul className="mt-2 space-y-2 text-xs text-ink-muted">
                     {game.sources.map((source) => (
@@ -130,12 +145,11 @@ export function GameDetailPage({
                 </section>
 
                 <p className="mt-6 rounded-sm border border-line-strong bg-subtle px-3 py-2 text-[11px] leading-relaxed text-ink-muted">
-                  Estimates are sample-size aware. Simulation for this game is
-                  not implemented yet.
+                  {dict.gameDetail.simulationNotImplemented}
                 </p>
               </aside>
 
-              <section aria-label="Catalog actions">
+              <section aria-label={dict.gameDetail.catalogActions}>
                 <div className="flex flex-wrap gap-3">
                   <Link
                     to="/games"
@@ -143,7 +157,7 @@ export function GameDetailPage({
                       className: 'px-4 text-xs font-semibold',
                     })}
                   >
-                    Browse all games
+                    {dict.gameDetail.browseAllGames}
                   </Link>
                   <Link
                     to="/games"
@@ -152,7 +166,7 @@ export function GameDetailPage({
                       className: 'px-4 text-xs font-semibold',
                     })}
                   >
-                    Back to catalog
+                    {dict.gameDetail.backToCatalog}
                   </Link>
                 </div>
               </section>

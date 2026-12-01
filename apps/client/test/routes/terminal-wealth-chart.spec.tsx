@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { TerminalWealthChart } from '@/components/molecules/simulation/terminal-wealth-chart';
-import { en, km } from '@/i18n';
+import { en, km, LanguageProvider } from '@/i18n';
 import { blackjackVariants } from '@/lib/simulation/blackjack';
 import { runSimulation } from '@/lib/simulation/engine';
 import type { GameVariant, SimulationResult } from '@/lib/simulation/types';
@@ -101,10 +101,9 @@ describe('terminal wealth chart', () => {
 
   it('renders Khmer chart copy when asked', () => {
     render(
-      <TerminalWealthChart
-        result={simulate(blackjackVariants[0])}
-        language="km"
-      />,
+      <LanguageProvider initialLanguage="km">
+        <TerminalWealthChart result={simulate(blackjackVariants[0])} />
+      </LanguageProvider>,
     );
 
     expect(screen.getByText(km.terminalWealthChart.title)).toBeTruthy();

@@ -106,10 +106,10 @@ describe('strategy comparison integration', () => {
 
   it('rejects invalid inputs before running any comparison', () => {
     expect(() => runSimulationComparison(request({ tableMaxBet: 9 }))).toThrow(
-      /table/i,
+      'tableMaxBet.invalid',
     );
     expect(() =>
       runSimulationComparison(request({ strategy: 'unknown' as never })),
-    ).toThrow(/supported betting/i);
+    ).toThrow('strategy.unsupported');
   });
 });

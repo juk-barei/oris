@@ -3,8 +3,8 @@ export const CHART_HEIGHT = 260;
 export const CHART_PADDING = {
   top: 16,
   right: 20,
-  bottom: 36,
-  left: 64,
+  bottom: 44,
+  left: 80,
 };
 
 export function scaleLinear(

@@ -2,13 +2,17 @@ import { Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { Badge, Stat } from '@/components/atom';
 import { VolatilityBadge } from '@/components/molecules/game/volatility-badge';
-import { formatCount, formatPercentValue, type Game } from '@/lib/games';
+import { formatCount, formatPercentValue } from '@/lib/format';
+import type { Game } from '@/lib/games';
+import { useLanguage } from '@/i18n';
 
 export interface GameCardProps {
   game: Game;
 }
 
 export function GameCard({ game }: GameCardProps) {
+  const { dict, language } = useLanguage();
+
   return (
     <Link
       to="/games/$gameSlug"
@@ -36,12 +40,18 @@ export function GameCard({ game }: GameCardProps) {
       </p>
 
       <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-4">
-        <Stat label="RTP" value={formatPercentValue(game.rtpPercent)} />
         <Stat
-          label="House edge"
-          value={formatPercentValue(game.houseEdgePercent)}
+          label={dict.metrics.rtp}
+          value={formatPercentValue(game.rtpPercent, 2, language)}
         />
-        <Stat label="Rounds" value={formatCount(game.rounds)} />
+        <Stat
+          label={dict.metrics.houseEdge}
+          value={formatPercentValue(game.houseEdgePercent, 2, language)}
+        />
+        <Stat
+          label={dict.metrics.rounds}
+          value={formatCount(game.rounds, language)}
+        />
       </dl>
     </Link>
   );

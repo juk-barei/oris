@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Download } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/atom';
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
 import { downloadFile } from '@/lib/download';
 import {
   buildExportFilename,
@@ -19,7 +19,8 @@ export interface ExportMenuProps {
 }
 
 export function ExportMenu({ result, variant, gameName }: ExportMenuProps) {
-  const text = en.simulationExport;
+  const { dict } = useLanguage();
+  const text = dict.simulationExport;
   const menuRef = useRef<HTMLDetailsElement>(null);
 
   const handleExport = (format: ExportFormat) => {

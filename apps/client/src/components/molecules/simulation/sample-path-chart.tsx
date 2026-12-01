@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import type { SimulationResult } from '@/lib/simulation/types';
-import {
-  formatCompactCurrency,
-  formatCompactNumber,
-} from '@/lib/simulation/format';
-import { en } from '@/i18n';
+import { formatCompactCurrency, formatCompactNumber } from '@/lib/format';
+import { useLanguage } from '@/i18n';
 import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
 import {
@@ -22,9 +19,10 @@ export interface SamplePathChartProps {
 }
 
 export function SamplePathChart({ result }: SamplePathChartProps) {
+  const { dict, language } = useLanguage();
   const [activeRound, setActiveRound] = useState<number | null>(null);
   const { rounds, p10, p50, p90 } = result.percentiles;
-  const text = en.simulationSummary;
+  const text = dict.simulationSummary;
   const theoreticalPath = result.theoreticalPath;
   const lastRound = rounds[rounds.length - 1] ?? 1;
 
@@ -92,8 +90,8 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
           yTicks={yTicks}
           xForTick={x}
           yForTick={y}
-          formatX={formatCompactNumber}
-          formatY={formatCompactCurrency}
+          formatX={(tick) => formatCompactNumber(tick, language)}
+          formatY={(tick) => formatCompactCurrency(tick, language)}
           xLabel={text.roundNumber}
         />
 
@@ -228,7 +226,7 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
                 {text.individualPaths} {index + 1}:{' '}
               </span>
               <span className="font-mono">
-                {formatCompactCurrency(path.wealth[activeRound])}
+                {formatCompactCurrency(path.wealth[activeRound], language)}
               </span>
             </div>
           ))}

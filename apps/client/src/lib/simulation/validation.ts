@@ -1,10 +1,20 @@
-import { en } from '@/i18n';
 import { ITERATION_OPTIONS } from './defaults';
 import { BETTING_STRATEGIES } from './types';
 import type { BettingStrategyConfig, SimulationParams } from './types';
 
+export type SimulationValidationCode =
+  | 'strategy.unsupported'
+  | 'baseWager.invalid'
+  | 'baseWager.exceedsBankroll'
+  | 'tableMaxBet.invalid'
+  | 'bankroll.invalid'
+  | 'rounds.invalid'
+  | 'players.invalid'
+  | 'players.preset'
+  | 'seed.invalid';
+
 export type BettingStrategyValidationErrors = Partial<
-  Record<keyof BettingStrategyConfig, string>
+  Record<keyof BettingStrategyConfig, SimulationValidationCode>
 >;
 
 export function validateBettingStrategyConfig(
@@ -13,11 +23,11 @@ export function validateBettingStrategyConfig(
   const errors: BettingStrategyValidationErrors = {};
 
   if (!BETTING_STRATEGIES.includes(config.strategy)) {
-    errors.strategy = en.simulation.invalidStrategy;
+    errors.strategy = 'strategy.unsupported';
   }
 
   if (!Number.isFinite(config.baseWager) || config.baseWager <= 0) {
-    errors.baseWager = 'Enter a wager above $0.';
+    errors.baseWager = 'baseWager.invalid';
   }
 
   if (
@@ -26,14 +36,14 @@ export function validateBettingStrategyConfig(
       config.tableMaxBet <= 0 ||
       config.tableMaxBet < config.baseWager)
   ) {
-    errors.tableMaxBet = en.simulation.invalidTableMaxBet;
+    errors.tableMaxBet = 'tableMaxBet.invalid';
   }
 
   return errors;
 }
 
 export type SimulationValidationErrors = Partial<
-  Record<keyof SimulationParams, string>
+  Record<keyof SimulationParams, SimulationValidationCode>
 >;
 
 /**
@@ -48,11 +58,11 @@ export function validateSimulationParams(
     validateBettingStrategyConfig(params);
 
   if (!Number.isFinite(params.bankroll) || params.bankroll <= 0) {
-    errors.bankroll = 'Enter a bankroll above $0.';
+    errors.bankroll = 'bankroll.invalid';
   }
 
   if (!errors.baseWager && params.baseWager > params.bankroll) {
-    errors.baseWager = 'The base wager cannot exceed the bankroll.';
+    errors.baseWager = 'baseWager.exceedsBankroll';
   }
 
   if (
@@ -60,7 +70,7 @@ export function validateSimulationParams(
     params.rounds < 1 ||
     params.rounds > 5_000
   ) {
-    errors.rounds = 'Use 1–5,000 whole rounds.';
+    errors.rounds = 'rounds.invalid';
   }
 
   if (
@@ -68,11 +78,11 @@ export function validateSimulationParams(
     params.players < 1 ||
     params.players > 50_000
   ) {
-    errors.players = 'Use 1–50,000 whole players.';
+    errors.players = 'players.invalid';
   }
 
   if (!Number.isInteger(params.seed) || params.seed < 0) {
-    errors.seed = 'Use a non-negative whole-number seed.';
+    errors.seed = 'seed.invalid';
   }
 
   return errors;
@@ -92,7 +102,7 @@ export function validateSimulationFormValues(
     !errors.players &&
     !(ITERATION_OPTIONS as readonly number[]).includes(params.players)
   ) {
-    errors.players = en.simulation.invalidIteration;
+    errors.players = 'players.preset';
   }
 
   return errors;

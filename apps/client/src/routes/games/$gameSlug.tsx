@@ -32,12 +32,7 @@ function GameDetailRoute() {
     case 'not-found':
       return <GameDetailNotFound slug={gameSlug} />;
     case 'unavailable':
-      return (
-        <GameDetailUnavailable
-          message={analysis.message}
-          onRetry={analysis.retry}
-        />
-      );
+      return <GameDetailUnavailable onRetry={analysis.retry} />;
     case 'invalid':
       return <GameDetailInvalid onRetry={analysis.retry} />;
     case 'ready':

@@ -28,7 +28,7 @@ describe('validateBettingStrategyConfig', () => {
     (baseWager) => {
       expect(
         validateBettingStrategyConfig({ ...config, baseWager }).baseWager,
-      ).toMatch(/above/i);
+      ).toBe('baseWager.invalid');
     },
   );
 
@@ -37,7 +37,7 @@ describe('validateBettingStrategyConfig', () => {
     (tableMaxBet) => {
       expect(
         validateBettingStrategyConfig({ ...config, tableMaxBet }).tableMaxBet,
-      ).toMatch(/at least equal/i);
+      ).toBe('tableMaxBet.invalid');
     },
   );
 
@@ -65,7 +65,7 @@ describe('validateBettingStrategyConfig', () => {
           ...config,
           strategy: strategy as StrategyId,
         }).strategy,
-      ).toMatch(/supported/i);
+      ).toBe('strategy.unsupported');
     },
   );
 
@@ -75,7 +75,7 @@ describe('validateBettingStrategyConfig', () => {
         ...config,
         tableMaxBet: null as unknown as number,
       }).tableMaxBet,
-    ).toMatch(/at least equal/i);
+    ).toBe('tableMaxBet.invalid');
   });
 });
 
@@ -92,17 +92,17 @@ describe('shared simulation validation', () => {
   it('applies strategy rules in the simulation validator', () => {
     expect(
       validateSimulationParams({ ...params, tableMaxBet: 9 }).tableMaxBet,
-    ).toMatch(/at least equal/i);
+    ).toBe('tableMaxBet.invalid');
     expect(
       validateSimulationParams({ ...params, strategy: 'unknown' as StrategyId })
         .strategy,
-    ).toMatch(/supported/i);
+    ).toBe('strategy.unsupported');
   });
 
   it('retains the base wager versus bankroll rule', () => {
     expect(
       validateSimulationParams({ ...params, baseWager: 101 }).baseWager,
-    ).toMatch(/cannot exceed/i);
+    ).toBe('baseWager.exceedsBankroll');
   });
 });
 
@@ -127,7 +127,7 @@ describe('interactive form validation', () => {
   it('rejects an iteration count outside the presets', () => {
     expect(
       validateSimulationFormValues({ ...formParams, players: 3_000 }).players,
-    ).toMatch(/1,000, 10,000, 25,000, or 50,000/i);
+    ).toBe('players.preset');
   });
 
   it('keeps the engine validator permissive for direct runs', () => {

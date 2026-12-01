@@ -11,6 +11,11 @@ The app has three routes:
 - `/games` — searchable, filterable game catalog.
 - `/games/$gameSlug` — game detail and the interactive simulation workspace.
 
+Simulation and analytics surfaces support English and Khmer through a header
+language switcher. The choice persists locally, and numeric, currency, percent,
+and chart-axis values follow the selected locale while keeping the monospace
+data style.
+
 There is no authentication, persistent database, or HTTP API yet. Game
 analysis is served by a frontend adapter over the static catalog in
 `src/lib/game-data.ts`, consumed through `useGameAnalysis()`.

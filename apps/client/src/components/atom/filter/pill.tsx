@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
+import { useLanguage } from '@/i18n';
+import { formatCount } from '@/lib/format';
 
 export type FilterPillActiveVariant = 'dark' | 'action';
 
@@ -69,6 +71,8 @@ export const FilterPill: React.FC<FilterPillProps> = ({
   children,
   ...props
 }) => {
+  const { language } = useLanguage();
+
   return (
     <button
       type={type}
@@ -97,7 +101,7 @@ export const FilterPill: React.FC<FilterPillProps> = ({
               : 'bg-subtle text-ink-muted',
           )}
         >
-          {count}
+          {formatCount(count, language)}
         </span>
       )}
       {children}

@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { RotateCcw } from 'lucide-react';
 import { cn } from 'cn';
-import { getTranslation } from '@/i18n';
+import { useLanguage } from '@/i18n';
+import { formatCount } from '@/lib/format';
 import { Button } from '@/components/atom';
 
 export interface FilterSummaryBannerProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -11,7 +12,6 @@ export interface FilterSummaryBannerProps extends React.HTMLAttributes<HTMLDivEl
   hasActiveFilters?: boolean;
   entityName?: string;
   clearLabel?: string;
-  language?: 'km' | 'en';
 }
 
 export const FilterSummaryBanner: React.FC<FilterSummaryBannerProps> = ({
@@ -21,11 +21,10 @@ export const FilterSummaryBanner: React.FC<FilterSummaryBannerProps> = ({
   hasActiveFilters,
   entityName,
   clearLabel,
-  language = 'en',
   className,
   ...props
 }) => {
-  const dict = getTranslation(language);
+  const { dict, language } = useLanguage();
   const isFiltered = hasActiveFilters ?? filteredCount !== totalCount;
 
   const defaultEntity = dict.list.countLabel;
@@ -47,11 +46,11 @@ export const FilterSummaryBanner: React.FC<FilterSummaryBannerProps> = ({
         <span>
           {dict.list.showing}{' '}
           <strong className="font-mono font-semibold text-ink">
-            {filteredCount.toLocaleString()}
+            {formatCount(filteredCount, language)}
           </strong>{' '}
           {dict.common.of}{' '}
           <strong className="font-mono font-semibold text-ink">
-            {totalCount.toLocaleString()}
+            {formatCount(totalCount, language)}
           </strong>{' '}
           {resolvedEntity}
         </span>

@@ -1,5 +1,6 @@
 import { cn, SECTION_LABEL_CLASS } from '@/lib/utils';
-import { en } from '@/i18n';
+import { interpolate, useLanguage } from '@/i18n';
+import { formatPercentValue } from '@/lib/format';
 
 export interface HouseEdgeRow {
   label: string;
@@ -12,6 +13,7 @@ export interface HouseEdgeCardProps {
 }
 
 export function HouseEdgeCard({ rows, className }: HouseEdgeCardProps) {
+  const { dict, language } = useLanguage();
   const maxEdge = Math.max(...rows.map((row) => row.value), 1);
 
   return (
@@ -22,13 +24,13 @@ export function HouseEdgeCard({ rows, className }: HouseEdgeCardProps) {
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className={SECTION_LABEL_CLASS}>{en.landingHero.houseEdgeTitle}</p>
+        <p className={SECTION_LABEL_CLASS}>{dict.landingHero.houseEdgeTitle}</p>
       </div>
 
       <div
         className="mt-6 space-y-4"
         role="region"
-        aria-label={en.landingHero.houseEdgeTitle}
+        aria-label={dict.landingHero.houseEdgeTitle}
       >
         {rows.map((row) => (
           <div
@@ -41,7 +43,9 @@ export function HouseEdgeCard({ rows, className }: HouseEdgeCardProps) {
               aria-valuenow={row.value}
               aria-valuemin={0}
               aria-valuemax={maxEdge}
-              aria-label={`${row.label} house edge`}
+              aria-label={interpolate(dict.landingHero.houseEdgeRowAria, {
+                game: row.label,
+              })}
               className="h-2.5 overflow-hidden bg-line"
             >
               <span
@@ -53,7 +57,7 @@ export function HouseEdgeCard({ rows, className }: HouseEdgeCardProps) {
               />
             </div>
             <span className="text-right font-mono text-[11px] tabular-nums text-ink-muted">
-              {row.value.toFixed(2)}%
+              {formatPercentValue(row.value, 2, language)}
             </span>
           </div>
         ))}
@@ -61,7 +65,7 @@ export function HouseEdgeCard({ rows, className }: HouseEdgeCardProps) {
 
       <div className="mt-6 border-t border-line-strong pt-3">
         <p className="text-[11px] leading-relaxed font-bold text-ink-muted">
-          {en.landingHero.houseEdgeNote}
+          {dict.landingHero.houseEdgeNote}
         </p>
       </div>
     </div>

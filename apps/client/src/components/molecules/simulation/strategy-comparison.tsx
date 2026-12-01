@@ -1,14 +1,17 @@
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
+import { formatCount, formatPercentValue } from '@/lib/format';
 import type { StrategySummary } from '@/lib/simulation/types';
 import { SECTION_LABEL_CLASS } from '@/lib/utils';
-import { STRATEGY_OPTIONS } from './types';
+import { getStrategyOptions } from './types';
 
 export interface StrategyComparisonProps {
   summaries: StrategySummary[];
 }
 
 export function StrategyComparison({ summaries }: StrategyComparisonProps) {
-  const text = en.simulationComparison;
+  const { dict, language } = useLanguage();
+  const text = dict.simulationComparison;
+  const strategyOptions = getStrategyOptions(dict);
 
   return (
     <div className="mt-5 border-t border-line pt-4">
@@ -48,25 +51,25 @@ export function StrategyComparison({ summaries }: StrategyComparisonProps) {
               >
                 <th scope="row" className="px-2 py-2 font-normal">
                   {
-                    STRATEGY_OPTIONS.find(
+                    strategyOptions.find(
                       (option) => option.value === summary.strategy,
                     )?.label
                   }
                 </th>
                 <td className="px-2 py-2 text-right font-mono">
-                  {summary.runs.toLocaleString('en-US')}
+                  {formatCount(summary.runs, language)}
                 </td>
                 <td className="px-2 py-2 text-right font-mono">
-                  {summary.bankruptCount.toLocaleString('en-US')}
+                  {formatCount(summary.bankruptCount, language)}
                 </td>
                 <td className="px-2 py-2 text-right font-mono">
-                  {summary.cappedCount.toLocaleString('en-US')}
+                  {formatCount(summary.cappedCount, language)}
                 </td>
                 <td className="px-2 py-2 text-right font-mono">
-                  {summary.completedCount.toLocaleString('en-US')}
+                  {formatCount(summary.completedCount, language)}
                 </td>
                 <td className="px-2 py-2 text-right font-mono">
-                  {summary.ruinRate.toFixed(1)}%
+                  {formatPercentValue(summary.ruinRate, 1, language)}
                 </td>
               </tr>
             ))}

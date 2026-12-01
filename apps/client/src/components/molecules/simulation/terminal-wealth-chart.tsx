@@ -1,10 +1,11 @@
-import { getTranslation, type SupportedLanguage } from '@/i18n';
+import { plural, useLanguage } from '@/i18n';
 import type { SimulationResult } from '@/lib/simulation/types';
 import {
   formatCompactCurrency,
+  formatCount,
   formatCurrency,
   formatFractionPercent,
-} from '@/lib/simulation/format';
+} from '@/lib/format';
 import { ChartAxes } from './chart-axes';
 import { ChartFrame } from './chart-frame';
 import {
@@ -22,14 +23,11 @@ const MAX_BAR_WIDTH = 48;
 
 export interface TerminalWealthChartProps {
   result: SimulationResult;
-  language?: SupportedLanguage;
 }
 
-export function TerminalWealthChart({
-  result,
-  language = 'en',
-}: TerminalWealthChartProps) {
-  const text = getTranslation(language).terminalWealthChart;
+export function TerminalWealthChart({ result }: TerminalWealthChartProps) {
+  const { dict, language } = useLanguage();
+  const text = dict.terminalWealthChart;
   const bins = result.terminalWealthBins;
   const players = Math.max(1, result.params.players);
   const ruinShare = result.terminalRuinCount / players;
@@ -50,7 +48,7 @@ export function TerminalWealthChart({
   const yTicks = ticks(0, yMax, 4);
   const ruinX = plotLeft + RUIN_SLOT_WIDTH / 2;
   const ruinBarWidth = Math.min(MAX_BAR_WIDTH, RUIN_SLOT_WIDTH - 16);
-  const ruinPercent = formatFractionPercent(ruinShare, 1);
+  const ruinPercent = formatFractionPercent(ruinShare, 1, language);
 
   const tickIndices = new Set<number>();
   const tickStep = Math.max(1, Math.ceil(bins.length / 5));
@@ -68,12 +66,12 @@ export function TerminalWealthChart({
   const formatX = (tick: number) => {
     const bin = bins[tickIndexByStart.get(tick) ?? 0];
     return bin?.overflow
-      ? `${text.overflowPrefix} ${formatCompactCurrency(bin.start)}`
-      : formatCompactCurrency(tick);
+      ? `${text.overflowPrefix} ${formatCompactCurrency(bin.start, language)}`
+      : formatCompactCurrency(tick, language);
   };
 
   const noSurvivors = bins.length === 0;
-  const description = `${text.description} ${text.ruinDefinition} ${text.ruinLegend}: ${ruinPercent}. ${text.medianFinal}: ${formatCurrency(result.summary.medianFinal)}.${noSurvivors ? ` ${text.noSurvivors}` : ''}`;
+  const description = `${text.description} ${text.ruinDefinition} ${text.ruinLegend}: ${ruinPercent}. ${text.medianFinal}: ${formatCurrency(result.summary.medianFinal, 0, language)}.${noSurvivors ? ` ${text.noSurvivors}` : ''}`;
 
   return (
     <ChartFrame
@@ -99,7 +97,7 @@ export function TerminalWealthChart({
           xForTick={xForTick}
           yForTick={y}
           formatX={formatX}
-          formatY={(tick) => formatFractionPercent(tick, 1)}
+          formatY={(tick) => formatFractionPercent(tick, 1, language)}
           xLabel={text.axisBankroll}
         />
 
@@ -112,7 +110,7 @@ export function TerminalWealthChart({
           fillOpacity={0.9}
         >
           <title>
-            {`${text.ruinLegend}: ${ruinPercent} (${result.terminalRuinCount.toLocaleString('en-US')} ${text.players})`}
+            {`${text.ruinLegend}: ${ruinPercent} (${formatCount(result.terminalRuinCount, language)} ${plural(result.terminalRuinCount, text.playerNoun)})`}
           </title>
         </rect>
         <text
@@ -150,8 +148,8 @@ export function TerminalWealthChart({
             const center = wealthLeft + slotWidth * (index + 0.5);
             const barWidth = Math.min(MAX_BAR_WIDTH, slotWidth * 0.8);
             const range = bin.overflow
-              ? `${text.overflowPrefix} ${formatCurrency(bin.start)}`
-              : `${formatCurrency(bin.start)}–${formatCurrency(bin.end)}`;
+              ? `${text.overflowPrefix} ${formatCurrency(bin.start, 0, language)}`
+              : `${formatCurrency(bin.start, 0, language)}–${formatCurrency(bin.end, 0, language)}`;
 
             return (
               <rect
@@ -164,7 +162,7 @@ export function TerminalWealthChart({
                 fillOpacity={0.75}
               >
                 <title>
-                  {`${range}: ${formatFractionPercent(share, 1)} (${bin.count.toLocaleString('en-US')} ${text.players})`}
+                  {`${range}: ${formatFractionPercent(share, 1, language)} (${formatCount(bin.count, language)} ${plural(bin.count, text.playerNoun)})`}
                 </title>
               </rect>
             );

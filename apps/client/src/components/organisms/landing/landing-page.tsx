@@ -9,7 +9,7 @@ import {
   SampleGamesTable,
   ValuePropositionStrip,
 } from '@/components/molecules/landing';
-import { en } from '@/i18n';
+import { useLanguage } from '@/i18n';
 import { games, getGameBySlug } from '@/lib/games';
 
 const landingGames = [
@@ -32,6 +32,8 @@ const houseEdgeRows = landingGames.map(({ game, shortLabel }) => ({
 }));
 
 export function LandingPage() {
+  const { dict } = useLanguage();
+
   return (
     <div className="min-h-screen bg-surface text-ink">
       <SiteHeader variant="landing" />
@@ -39,16 +41,16 @@ export function LandingPage() {
       <main>
         <section
           id="overview"
-          aria-label="Overview"
+          aria-label={dict.landingNav.overview}
           className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pt-20"
         >
           <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
             <div>
               <h1 className="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
-                {en.landingHero.title}
+                {dict.landingHero.title}
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted">
-                {en.landingHero.description}
+                {dict.landingHero.description}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -56,7 +58,7 @@ export function LandingPage() {
                   to="/games"
                   className={buttonVariants({ className: 'px-4 text-xs' })}
                 >
-                  {en.landingHero.exploreGames}
+                  {dict.landingHero.exploreGames}
                 </Link>
                 <a
                   href="#methodology"
@@ -65,7 +67,7 @@ export function LandingPage() {
                     className: 'px-4 text-xs',
                   })}
                 >
-                  {en.landingHero.readMethodology}
+                  {dict.landingHero.readMethodology}
                 </a>
               </div>
             </div>
