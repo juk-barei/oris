@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { cn } from 'cn';
-import { Badge, FilterSelect, buttonVariants } from '@/components/atom';
-import { useLanguage, type SupportedLanguage } from '@/i18n';
+import { Badge, buttonVariants } from '@/components/atom';
+import { useLanguage } from '@/i18n';
 
 export interface SiteHeaderProps {
   active?: 'games' | 'overview';
@@ -14,18 +14,46 @@ const activeNavLinkClassName = 'text-xs font-semibold text-action';
 
 function LanguageSwitcher() {
   const { language, dict, setLanguage } = useLanguage();
+  const isKhmer = language === 'km';
+  const currentLabel = isKhmer ? dict.language.khmer : dict.language.english;
 
   return (
-    <FilterSelect
-      aria-label={dict.language.label}
-      value={language}
-      onChange={(value) => setLanguage(value as SupportedLanguage)}
-      options={[
-        { value: 'en', label: dict.language.english },
-        { value: 'km', label: dict.language.khmer },
-      ]}
-      wrapperClassName="shrink-0"
-    />
+    <div className="flex items-center gap-1.5" data-slot="language-switcher">
+      <span
+        aria-hidden="true"
+        className={cn(
+          'text-[10px] font-semibold',
+          isKhmer ? 'text-ink-subtle' : 'text-ink',
+        )}
+      >
+        EN
+      </span>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isKhmer}
+        aria-label={`${dict.language.label}: ${currentLabel}`}
+        onClick={() => setLanguage(isKhmer ? 'en' : 'km')}
+        className="relative inline-flex h-5 w-10 shrink-0 cursor-pointer items-center rounded-full border border-line-strong bg-line p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            'block h-4 w-4 rounded-full bg-action transition-transform duration-100',
+            isKhmer ? 'translate-x-5' : 'translate-x-0.5',
+          )}
+        />
+      </button>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'text-[10px] font-semibold',
+          isKhmer ? 'text-ink' : 'text-ink-subtle',
+        )}
+      >
+        ខ្មែរ
+      </span>
+    </div>
   );
 }
 

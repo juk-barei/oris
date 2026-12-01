@@ -63,10 +63,10 @@ describe('application language', () => {
     });
 
     expect(document.documentElement.lang).toBe('km');
-    const selector = screen.getByRole('combobox', {
-      name: km.language.label,
-    }) as HTMLSelectElement;
-    expect(selector.value).toBe('km');
+    const switcher = screen.getByRole('switch', {
+      name: new RegExp(km.language.label),
+    }) as HTMLButtonElement;
+    expect(switcher.getAttribute('aria-checked')).toBe('true');
     expect(
       screen.getByRole('heading', { name: km.simulation.configuration }),
     ).toBeTruthy();
@@ -102,12 +102,13 @@ describe('application language', () => {
     await user.clear(bankroll);
     await user.type(bankroll, '2500');
 
-    await user.selectOptions(selector, 'en');
+    await user.click(switcher);
 
     await waitFor(() => {
       expect(document.documentElement.lang).toBe('en');
     });
     expect(localStorage.getItem(LANGUAGE_KEY)).toBe('en');
+    expect(switcher.getAttribute('aria-checked')).toBe('false');
     expect(
       screen.getByRole('heading', { name: en.simulation.configuration }),
     ).toBeTruthy();
@@ -156,10 +157,10 @@ describe('application language', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(
       (
-        screen.getByRole('combobox', {
-          name: en.language.label,
-        }) as HTMLSelectElement
-      ).value,
-    ).toBe('en');
+        screen.getByRole('switch', {
+          name: new RegExp(en.language.label),
+        }) as HTMLButtonElement
+      ).getAttribute('aria-checked'),
+    ).toBe('false');
   });
 });

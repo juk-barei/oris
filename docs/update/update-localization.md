@@ -10,9 +10,9 @@ pedagogical explanations.
   `oris.language` preference, exposes the active dictionary through
   `useLanguage`, updates `document.documentElement.lang`, and persists explicit
   changes. English is the fallback when no valid preference exists.
-- Both header variants render a native language selector. The options are
-  language autonyms (`English`, `ខ្មែរ`) so the control remains recognizable
-  from either language.
+- Both header variants render a two-state language toggle. The visible labels
+  are `EN` and `ខ្មែរ`, and the switch exposes the current language through an
+  accessible name and `aria-checked`.
 - Components read the active dictionary from the provider. Module-level
   translated constants were removed, so a language switch does not need a page
   reload.
