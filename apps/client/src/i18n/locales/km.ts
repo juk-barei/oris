@@ -187,6 +187,10 @@ export const km: TranslationSchema = {
     netPerUnit: 'ចំណេញសុទ្ធក្នុង 1 ដុល្លារភ្នាល់',
     theoretical: 'ទ្រឹស្តី',
     perPlayer: 'ក្នុងមួយអ្នកលេង',
+    roundNumber: 'លេខជុំ (t)',
+    bankrollAxis: 'ទុន (Sₜ)',
+    startingBankrollReference: 'ទុនដើម (S₀)',
+    absoluteRuin: 'អស់ទុន (S = 0)',
     chartTitle: 'ផ្លូវទុនគំរូ',
     chartDescription:
       'ចន្លោះដែលមានស្រមោលគឺជាចន្លោះភាគរយទី 10–90។ បន្ទាត់រឹងគឺមេដ្យាន ហើយបន្ទាត់ដាច់ៗគឺមធ្យមតាមទ្រឹស្តីមុនពេលទុនមិនគ្រប់។',
@@ -218,14 +222,10 @@ export const km: TranslationSchema = {
     bankrollLabel: 'ទុន',
     baseWagerLabel: 'ប្រាក់ភ្នាល់គោល',
     pedagogicalTitle: 'តើនេះបង្ហាញអ្វី',
-    pedagogicalNoRuin:
-      'គ្មានអ្នកលេងដែលបានសាកល្បងណាម្នាក់ជួបទុនមិនគ្រប់ក្នុងរយៈពេលនេះទេ។',
-    pedagogicalEveryRuin:
-      'អ្នកលេងដែលបានសាកល្បងទាំងអស់បានជួបទុនមិនគ្រប់ក្នុងរយៈពេលនេះ។',
     pedagogicalSomeRuin:
       '{ruinPercent} នៃអ្នកលេងដែលបានសាកល្បងបានជួបទុនមិនគ្រប់មុនពេលរយៈពេលបញ្ចប់។',
     pedagogicalBody:
-      'ក្នុងចំណោម {players} {playerNoun} ដែលមានទុន {bankroll} និងប្រាក់ភ្នាល់គោល {baseWager} លើ {variant}, {ruinSentence} ទុនចុងក្រោយមេដ្យានគឺ {median} (ភាគរយទី 10–90: {p10}–{p90})។ ផលត្រឡប់ពីការសាកល្បងគឺ {empiricalRtp} ធៀបនឹង RTP តាមទ្រឹស្តី {theoreticalRtp} ដែលជាចំណេញសុទ្ធ {netPerUnit} ក្នុង 1 ដុល្លារភ្នាល់។',
+      'ក្នុងចំណោម {players} {playerNoun} ដែលមានទុន {bankroll} និងប្រាក់ភ្នាល់គោល {baseWager} លើ {variant} ដោយប្រើ {strategy}, {ruinSentence} ទុនចុងក្រោយមេដ្យានគឺ {median} (ភាគរយទី 10–90: {p10}–{p90})។ ផលត្រឡប់ពីការសាកល្បងគឺ {empiricalRtp} ធៀបនឹង RTP តាមទ្រឹស្តី {theoreticalRtp} ដែលជាចំណេញសុទ្ធ {netPerUnit} ក្នុង 1 ដុល្លារភ្នាល់។ ចំណេញសុទ្ធតាមទ្រឹស្តីគឺ {theoreticalNetPerUnit} ក្នុង 1 ដុល្លារភ្នាល់។ លំដាប់ការភ្នាល់មិនអាចដកចេញផលចំណេញមេបានទេ; គំរូមានកំណត់អាចខុសពីការរំពឹងទុកនេះ។',
   },
   terminalWealthChart: {
     title: 'ការចែកចាយទុនចុងក្រោយ',

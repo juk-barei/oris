@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { SimulationResult } from '@/lib/simulation/types';
 import { formatCompactCurrency, formatCompactNumber } from '@/lib/format';
 import { useLanguage } from '@/i18n';
@@ -19,13 +20,14 @@ export interface SamplePathChartProps {
 
 export function SamplePathChart({ result }: SamplePathChartProps) {
   const { dict, language } = useLanguage();
+  const [activeRound, setActiveRound] = useState<number | null>(null);
   const { rounds, p10, p50, p90 } = result.percentiles;
   const text = dict.simulationSummary;
   const theoreticalPath = result.theoreticalPath;
   const lastRound = rounds[rounds.length - 1] ?? 1;
 
   let minWealth = 0;
-  let maxWealth = 100;
+  let maxWealth = Math.max(100, result.params.bankroll);
   for (const value of p90) maxWealth = Math.max(maxWealth, value);
   for (const path of result.samplePaths) {
     for (const value of path.wealth) maxWealth = Math.max(maxWealth, value);
@@ -90,19 +92,58 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
           yForTick={y}
           formatX={(tick) => formatCompactNumber(tick, language)}
           formatY={(tick) => formatCompactCurrency(tick, language)}
-          xLabel={text.axisRounds}
+          xLabel={text.roundNumber}
         />
 
-        <path d={bandPath} fill={CHART_COLORS.band} />
+        <text
+          x={CHART_PADDING.left}
+          y={12}
+          className="fill-ink-muted"
+          fontSize={12}
+        >
+          {text.bankrollAxis}
+        </text>
 
-        {result.samplePaths.map((path) => (
+        <path d={bandPath} fill={CHART_COLORS.band} />
+        {[
+          {
+            value: result.params.bankroll,
+            label: text.startingBankrollReference,
+          },
+          { value: 0, label: text.absoluteRuin },
+        ].map(({ value, label }) => (
+          <g key={label}>
+            <line
+              x1={CHART_PADDING.left}
+              x2={CHART_WIDTH - CHART_PADDING.right}
+              y1={y(value)}
+              y2={y(value)}
+              stroke={CHART_COLORS.text}
+              strokeDasharray="3 3"
+            />
+            <text
+              x={CHART_WIDTH - CHART_PADDING.right}
+              y={y(value) - 4}
+              textAnchor="end"
+              className="fill-ink-muted"
+              fontSize={10}
+            >
+              {label}
+            </text>
+          </g>
+        ))}
+
+        {result.samplePaths.slice(0, 5).map((path, index) => (
           <path
             key={path.index}
             d={buildLinePath(path.wealth, x, y)}
             fill="none"
-            stroke={CHART_COLORS.gray}
+            stroke={
+              ['#374151', '#6b7280', '#111827', '#9ca3af', '#4b5563'][index]
+            }
+            aria-label={`${text.individualPaths} ${index + 1}`}
             strokeWidth={0.8}
-            strokeOpacity={0.55}
+            strokeOpacity={0.85}
           />
         ))}
 
@@ -120,7 +161,77 @@ export function SamplePathChart({ result }: SamplePathChartProps) {
           stroke={CHART_COLORS.primary}
           strokeWidth={2}
         />
+        <rect
+          x={CHART_PADDING.left}
+          y={CHART_PADDING.top}
+          width={CHART_WIDTH - CHART_PADDING.left - CHART_PADDING.right}
+          height={CHART_HEIGHT - CHART_PADDING.top - CHART_PADDING.bottom}
+          fill="transparent"
+          tabIndex={0}
+          role="slider"
+          aria-label={text.roundNumber}
+          aria-valuemin={0}
+          aria-valuemax={lastRound}
+          aria-valuenow={activeRound ?? 0}
+          onPointerMove={(event) => {
+            const bounds = event.currentTarget.getBoundingClientRect();
+            setActiveRound(
+              Math.max(
+                0,
+                Math.min(
+                  lastRound,
+                  Math.round(
+                    ((event.clientX - bounds.left) / bounds.width) * lastRound,
+                  ),
+                ),
+              ),
+            );
+          }}
+          onPointerLeave={() => setActiveRound(null)}
+          onFocus={() => setActiveRound(0)}
+          onBlur={() => setActiveRound(null)}
+          onKeyDown={(event) => {
+            if (
+              ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+            ) {
+              event.preventDefault();
+              setActiveRound(
+                event.key === 'Home'
+                  ? 0
+                  : event.key === 'End'
+                    ? lastRound
+                    : Math.max(
+                        0,
+                        Math.min(
+                          lastRound,
+                          (activeRound ?? 0) +
+                            (event.key === 'ArrowRight' ? 1 : -1),
+                        ),
+                      ),
+              );
+            }
+          }}
+        />
       </svg>
+      {activeRound !== null && (
+        <div
+          role="tooltip"
+          className="border border-line bg-surface p-2 text-xs"
+        >
+          <span>{text.roundNumber}: </span>
+          <span className="font-mono">{activeRound}</span>
+          {result.samplePaths.slice(0, 5).map((path, index) => (
+            <div key={path.index}>
+              <span>
+                {text.individualPaths} {index + 1}:{' '}
+              </span>
+              <span className="font-mono">
+                {formatCompactCurrency(path.wealth[activeRound], language)}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </ChartFrame>
   );
 }

@@ -1,4 +1,10 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SamplePathChart } from '@/components/molecules/simulation/sample-path-chart';
 import { SimulationSummary } from '@/components/molecules/simulation/simulation-summary';
@@ -84,6 +90,29 @@ describe('sample path chart', () => {
     ).toBeTruthy();
     expect(screen.getByText(en.simulationSummary.theoreticalMean)).toBeTruthy();
     expect(screen.getByText(en.simulationSummary.percentileBand)).toBeTruthy();
+
+    expect(screen.getByText(en.simulationSummary.bankrollAxis)).toBeTruthy();
+    expect(screen.getByText(en.simulationSummary.roundNumber)).toBeTruthy();
+    expect(
+      screen.getByText(en.simulationSummary.startingBankrollReference),
+    ).toBeTruthy();
+    expect(screen.getByText(en.simulationSummary.absoluteRuin)).toBeTruthy();
+    const paths = document.querySelectorAll('path[stroke-width="0.8"]');
+    expect(paths.length).toBe(5);
+    expect(
+      new Set(Array.from(paths, (path) => path.getAttribute('stroke'))).size,
+    ).toBe(5);
+
+    const slider = screen.getByRole('slider');
+    fireEvent.focus(slider);
+    expect(screen.getByRole('tooltip').textContent).toContain('0');
+    fireEvent.keyDown(slider, { key: 'End' });
+    expect(slider.getAttribute('aria-valuenow')).toBe('20');
+    expect(
+      screen.getByRole('tooltip').querySelectorAll('.font-mono').length,
+    ).toBe(6);
+    fireEvent.blur(slider);
+    expect(screen.queryByRole('tooltip')).toBeNull();
 
     const dashed = document.querySelector('path[stroke-dasharray="5 4"]');
     expect(dashed).not.toBeNull();

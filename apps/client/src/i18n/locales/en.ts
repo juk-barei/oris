@@ -187,6 +187,10 @@ export const en = {
     netPerUnit: 'Net per $1 staked',
     theoretical: 'theoretical',
     perPlayer: 'per player',
+    roundNumber: 'Round number (t)',
+    bankrollAxis: 'Bankroll (Sₜ)',
+    startingBankrollReference: 'Starting bankroll (S₀)',
+    absoluteRuin: 'Absolute ruin (S = 0)',
     chartTitle: 'Sample bankroll paths',
     chartDescription:
       'The shaded band is the 10th–90th percentile envelope; the solid line is the median. The dashed line is the theoretical mean before ruin.',
@@ -215,12 +219,10 @@ export const en = {
     bankrollLabel: 'bankroll',
     baseWagerLabel: 'base wager',
     pedagogicalTitle: 'What this shows',
-    pedagogicalNoRuin: 'No simulated player hit ruin in this horizon.',
-    pedagogicalEveryRuin: 'Every simulated player hit ruin in this horizon.',
     pedagogicalSomeRuin:
       '{ruinPercent} of simulated players hit ruin before the horizon ended.',
     pedagogicalBody:
-      'Across {players} {playerNoun} with a {bankroll} bankroll and a {baseWager} base wager on {variant}, {ruinSentence} The median ending bankroll was {median} (10th–90th percentile: {p10}–{p90}). The empirical return was {empiricalRtp} versus the {theoreticalRtp} theoretical RTP, a net of {netPerUnit} per $1 staked.',
+      'Across {players} {playerNoun} with a {bankroll} bankroll and a {baseWager} base wager on {variant} using {strategy}, {ruinSentence} The median ending bankroll was {median} (10th–90th percentile: {p10}–{p90}). The empirical return was {empiricalRtp} versus the {theoreticalRtp} theoretical RTP, a net of {netPerUnit} per $1 staked. The theoretical net is {theoreticalNetPerUnit} per $1 staked. Betting progressions cannot remove the house edge; a finite sample can differ from this expectation.',
   },
   terminalWealthChart: {
     title: 'Terminal wealth distribution',

@@ -5,8 +5,9 @@ import {
   formatCount,
   formatCurrency,
   formatFractionPercent,
-  formatSignedFractionPercent,
+  formatSignedCurrency,
 } from '@/lib/format';
+import { getStrategyOptions } from './types';
 
 export interface PedagogicalNoteProps {
   result: SimulationResult;
@@ -20,13 +21,13 @@ export function PedagogicalNote({
   const { summary, params } = result;
   const { dict, language } = useLanguage();
   const text = dict.simulationSummary;
+  const strategyLabel =
+    getStrategyOptions(dict).find((option) => option.value === params.strategy)
+      ?.label ?? params.strategy;
   const ruin = formatFractionPercent(summary.ruinProbability, 1, language);
-  const ruinSentence =
-    summary.ruinProbability === 0
-      ? text.pedagogicalNoRuin
-      : summary.ruinProbability >= 1
-        ? text.pedagogicalEveryRuin
-        : interpolate(text.pedagogicalSomeRuin, { ruinPercent: ruin });
+  const ruinSentence = interpolate(text.pedagogicalSomeRuin, {
+    ruinPercent: ruin,
+  });
   const strategyNotes: Record<SimulationResult['params']['strategy'], string> =
     {
       FLAT: dict.simulation.flatNote,
@@ -44,6 +45,7 @@ export function PedagogicalNote({
           bankroll: formatCurrency(params.bankroll, 0, language),
           baseWager: formatCurrency(params.baseWager, 0, language),
           variant: variantLabel,
+          strategy: strategyLabel,
           ruinSentence,
           median: formatCurrency(summary.medianFinal, 0, language),
           p10: formatCurrency(summary.p10Final, 0, language),
@@ -58,9 +60,10 @@ export function PedagogicalNote({
             2,
             language,
           ),
-          netPerUnit: formatSignedFractionPercent(
-            summary.meanNetPerUnit,
-            2,
+          netPerUnit: formatSignedCurrency(summary.meanNetPerUnit, 4, language),
+          theoreticalNetPerUnit: formatSignedCurrency(
+            result.theoretical.netPerUnit,
+            4,
             language,
           ),
         })}
