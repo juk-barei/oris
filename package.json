@@ -11,13 +11,16 @@
   "scripts": {
     "dev": "npm run dev -w @repo/client",
     "build": "npm run build -w @repo/client",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev",
     "lint": "npm run lint -w @repo/client",
     "typecheck": "npm run typecheck -w @repo/client",
     "test": "npm run test -w @repo/client",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\""
   },
   "devDependencies": {
-    "prettier": "^3.6.2"
+    "prettier": "^3.6.2",
+    "wrangler": "^4.169.1"
   },
   "engines": {
     "node": ">=22"
